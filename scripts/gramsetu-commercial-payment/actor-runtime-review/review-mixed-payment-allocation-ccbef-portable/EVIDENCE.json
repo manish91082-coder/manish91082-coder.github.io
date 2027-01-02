@@ -1,0 +1,32 @@
+{
+  "baseSource": "ccbef46f28315c0eec73a9c640e77781ff9c5298",
+  "baseTree": "c8a99ee97d3db2e303617ac9e3159fe5d3f9f3bb",
+  "baseArchiveSha256": "52e4f31ff26a4d84c00378307ee0266de28376d8b2216eabccbee9535fc47ae1",
+  "baseManifestSha256": "30d559e0a9fb780142e922dd046021737f5f72f54ee3e9431f6f665702d52915",
+  "terminalRc": 0,
+  "nativeRawLogSha256": "e7208b79a0c3be2fb7751f03adb61169ceb3d1e4f6e29883e754a2bdfbd2da59",
+  "firstFailureRc": 1,
+  "firstFailureRawLogSha256": "b4355d182b74ded7d1167d60654840140e50c615f85f0cdcc5543c4a68f1ce33",
+  "firstFailureReason": "PL/pgSQL local variable vs unqualified merchant mode column ambiguous, before any new payment. Qualified exact merchant alias; no change to assertions or authorization.",
+  "scope": "LOCAL_DISPOSABLE_SIGNED_TEST_ONLY",
+  "productionReady": false,
+  "deployable": false,
+  "assertions": [
+    "Exact 132 canonical migrations, 0205\u20130247 and existing mixed/declaration prerequisites; only prior disposable HOME three-branch guard derivative, new payment schema leaves canonical definitions/RLS/ACL unchanged",
+    "Owner-only group projection current per-line canonical status and exact original fees, pending seller/declined/cancelled/unresolved/payable/captured buckets sum original 6200. No aggregate charge allowed; private merchant/provider/identity details not returned",
+    "Independent signed test per-line confirmation profile binds exact owner/session/group/order/merchant scope/account/amount, nonce and fresh role; no raw generic payment privilege, no automatic same claim repeat",
+    "Both pending orders not payable, exact foreign no match and invalid scope/session/MAC/expiry/reviewer/current confirmation denied",
+    "HOME seller declined, pickup separately accepted: actual canonical pickup claim+verified mock capture 3000, HOME no payment and exact order/intent/journal unchanged",
+    "Both accepted: pickup separately claimed then canonical ambiguous REVIEW, status-only no repeat while independently payable HOME3200 captures in other merchant, pickup full state unchanged",
+    "Both separately accepted, nested branch actual one independently confirmed canonical claim/capture per merchant 3000+3200, distinct two merchant accounts and two exact journals; wrong merchant/amount/foreign/false consent/duplicate provider evidence/claim replay denied or rolled-back review, zero payouts/settlement allocation",
+    "All nested branch and full outer rollback; original HOME refusal and mixed second-lane failure, both independent seller accepts still pass"
+  ],
+  "limitations": [
+    "Actual native PGlite serial disposable data + mock provider evidence, no provider network/merchant credentials/genuine TEST provider/actual hosted identity or real funds",
+    "No browser/host mixed allocation UI or live payment route; this schema is default-empty no actual login/service grant and no production mount",
+    "Exact ccbef historical base and private disposable derivatives, not current root successor claim",
+    "No actual mixed PG17 concurrent stress or end-to-end real combined checkout/payment, multi-merchant aggregate charge not supported",
+    "HOME COD coexistence deliberately denied; no actual settlement/payout/refund or real aftercare in this payment lane. Earlier separate refund and delivery proofs remain separate",
+    "Unrelated public disclosure/POS dashboards and downstream historical payment fixture not run in this new lane."
+  ]
+}

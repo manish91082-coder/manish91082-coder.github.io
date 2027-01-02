@@ -1,0 +1,4 @@
+9c2711b7219ceac03242bce7b4c5bbbeaee99f1251dc817bf907ad7f5df2ee8c  README.md
+1f7b8b960b7f60f42a07a12d45c9607279e5b2c19902a00d0705db3fbb570200  current-runtime.patch
+2b0ff03be6bf05d4ca7f76b82c4f47520abc63bf6cede45543906090ea73af58  source-overlay/gramsetu/marketplace/city-commercial-catalogue.js
+37b3069bc43042bfd16d6551d1c29eb08e89ab4fb93359e500cb5aead42e5885  tests/seller-draft-fence.mjs

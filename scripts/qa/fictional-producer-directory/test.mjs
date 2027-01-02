@@ -1,0 +1,28 @@
+import assert from 'node:assert/strict';
+import {decide,project,simulatePrivateClaimIntent,SCOPE} from './decision.mjs';
+import {fixtures,A,B,C,D,E} from './fixtures.mjs';
+import {render} from './render.mjs';
+let tests=0;function test(name,fn){fn();tests++;console.log('PASS '+name)}
+const visible='VISIBLE_FABRICATED_INACTIVE';const inactive=x=>{assert.equal(x.commercialState,'INACTIVE');assert.equal(x.orderability,'NOT_ORDERABLE')};
+const alter=(row,p)=>({...row,...p});
+test('A unregistered approved synthetic maker visible inactive',()=>{const x=decide(A);assert.equal(x.decision,visible);inactive(x.publicCard);assert.match(x.publicCard.registrationLabel,/अपंजीकृत/)});
+test('B registered approved synthetic maker visible inactive same gates',()=>{const x=decide(B);assert.equal(x.decision,visible);inactive(x.publicCard);assert.match(x.publicCard.registrationLabel,/^पंजीकृत/)});
+test('C public consent absent withheld',()=>assert.equal(decide(C).reason,'PUBLIC_CONSENT_NOT_ESTABLISHED'));
+test('D conflicting geography withheld',()=>assert.equal(decide(D).reason,'GEOGRAPHY_UNKNOWN_OR_CONFLICT'));
+test('E local/private draft withheld',()=>assert.equal(decide(E).reason,'PRIVATE_DRAFT_OR_NONREFERENCE'));
+test('unknown geography withheld',()=>assert.equal(decide(alter(A,{geography:{...A.geography,evidence:'UNKNOWN'}})).reason,'GEOGRAPHY_UNKNOWN_OR_CONFLICT'));
+test('unknown product withheld',()=>assert.equal(decide(alter(A,{product:{...A.product,evidence:'UNKNOWN'}})).reason,'PRODUCT_EVIDENCE_NOT_ESTABLISHED'));
+test('no approved fields withheld',()=>assert.equal(decide(alter(B,{publicFields:'PENDING'})).reason,'PUBLIC_FIELDS_NOT_APPROVED'));
+test('unknown registration does not become registered',()=>assert.equal(decide(alter(A,{registration:'UNKNOWN'})).reason,'REGISTRATION_UNKNOWN'));
+test('real or missing scope/source is not processed',()=>{for(const x of [undefined,{},alter(A,{scope:'REAL'}),alter(A,{provenance:{kind:'ACTUAL_SOURCE',asOf:'2027-01-01'}})])assert.equal(decide(x).reason,'OUT_OF_SCOPE')});
+test('unapproved fake name and out-of-fixture geography withheld',()=>{assert.equal(decide(alter(A,{displayName:'NOT_FABRICATED'})).reason,'INVALID_FIXTURE_PUBLIC_FIELDS');assert.equal(decide(alter(A,{geography:{locality:'NOT_A_FIXTURE',evidence:'VERIFIED_SYNTHETIC'}})).reason,'INVALID_FIXTURE_PUBLIC_FIELDS')});
+test('A–E only A/B; private values not projected; no commercial state override',()=>{const p=project(fixtures);assert.equal(p.cards.length,2);assert.equal(p.withheldCount,3);for(const c of p.cards){inactive(c);assert.deepEqual(Object.keys(c).sort(),['displayName','product','category','locality','registrationLabel','sourceLabel','evidenceLabel','sourceDate','commercialState','orderability'].sort())}assert.doesNotMatch(JSON.stringify(p),/FICTIONAL_PRIVATE|"stock"|"price"|"contact"|"id"/i)});
+test('valid simulated private claim pending only; public projection unchanged',()=>{const before=JSON.stringify(project(fixtures));for(const r of [A,B]){const result=simulatePrivateClaimIntent(r,'SIMULATED_PRIVATE_INTENT_ONLY');assert.equal(result.decision,'PRIVATE_INTENT_PENDING_REVIEW');assert.equal(result.stored,false);assert.equal(result.reviewed,false);inactive(result)}assert.equal(JSON.stringify(project(fixtures)),before)});
+test('withheld records cannot produce even simulated pending intent',()=>{for(const r of [C,D,E]){const result=simulatePrivateClaimIntent(r,'SIMULATED_PRIVATE_INTENT_ONLY');assert.equal(result.reason,'CLAIM_INTENT_NOT_ELIGIBLE');inactive(result)}assert.equal(simulatePrivateClaimIntent(A,'ACTIVATE').reason,'CLAIM_INTENT_NOT_ELIGIBLE')});
+test('empty or invalid synthetic source remains empty',()=>{assert.deepEqual(project([]).cards,[]);assert.deepEqual(project(null).cards,[]);assert.equal(project([]).status,'EMPTY_SYNTHETIC_ONLY')});
+const html=render(fixtures);
+test('renderer always reprojects input; arbitrary public-card object remains empty',()=>{assert.match(render([{displayName:'NOT_A_FIXTURE',contact:'FICTIONAL_PRIVATE_CONTACT'}]),/दिखने वाले काल्पनिक संदर्भ: 0/);assert.doesNotMatch(render([{displayName:'NOT_A_FIXTURE',contact:'FICTIONAL_PRIVATE_CONTACT'}]),/NOT_A_FIXTURE|FICTIONAL_PRIVATE_CONTACT/)});
+test('actual static synthetic preview contains two visible cards and no withheld names/private data',()=>{assert.equal((html.match(/<article class="card">/g)||[]).length,2);for(const r of [A,B])assert.ok(html.includes(r.displayName));for(const r of [C,D,E])assert.ok(!html.includes(r.displayName));assert.doesNotMatch(html,/FICTIONAL_PRIVATE|<form|<button|<script|https?:\/\/|href=|src=/i)});
+test('responsive design controls present: 1440 two cards, <=600 single column via CSS; actual viewport NOT_RUN',()=>{assert.match(html,/grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);assert.match(html,/@media\(max-width:600px\).*?\.cards\{grid-template-columns:minmax\(0,1fr\)\}/);assert.match(html,/name="viewport"/);assert.match(html,/overflow-wrap:anywhere/)});
+test('no fake service or claim link: public default explicitly unchanged',()=>{assert.match(html,/वर्तमान सार्वजनिक सेवा अभी खाली और असंयोजित है/);assert.match(html,/इस पेज से कोई दावा, पंजीकरण, ऑर्डर या भुगतान नहीं होता/);assert.match(html,/INACTIVE · NOT_ORDERABLE/)});
+console.log(`PASS ${tests} synthetic module/render controls; actual browser/real data/live/public/claim/activation NOT_RUN`);

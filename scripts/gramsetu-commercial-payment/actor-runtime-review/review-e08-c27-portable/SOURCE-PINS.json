@@ -1,0 +1,873 @@
+{
+  "commit": "c27ff918b2b34c17dae3c031d73fb3840ea9b86b",
+  "files": [
+    {
+      "path": "gramsetu/marketplace/city-commercial-center-cash.js",
+      "sha256": "7dceda8d7ee75b0777b44f9ee110743b41d069d868963c88349709db95321b33"
+    },
+    {
+      "path": "gramsetu/marketplace/db/migrations/0001_marketplace_core.sql",
+      "sha256": "543607a61bf95727dfd12848bc30b2e4dff123067a689a28e060a3299fffb439"
+    },
+    {
+      "path": "gramsetu/marketplace/db/migrations/0002_public_listing_release_gates.sql",
+      "sha256": "73e57d17786733218ac0377b2818e58d74de31d4630f65b49eaac1b475fc7c04"
+    },
+    {
+      "path": "gramsetu/marketplace/db/migrations/0003_migration_ledger.sql",
+      "sha256": "35c6ffd8ae44ebb912e712b3c9c02bfeb67835f1886165173af9eb16bd648a77"
+    },
+    {
+      "path": "gramsetu/marketplace/db/migrations/0004_registration_intake.sql",
+      "sha256": "bd05d9f26be2f3ff1738f8d1f02c05dde4fa9382ec71f6be2c6b283c09e92f6f"
+    },
+    {
+      "path": "gramsetu/marketplace/db/migrations/0005_registration_submission_rpc.sql",
+      "sha256": "8ecfefd349f6e668258d84ad36362778c2c293029c595c39419dd2f474fd1df9"
+    },
+    {
+      "path": "gramsetu/marketplace/db/migrations/0006_registration_form_allowlist_alignment.sql",
+      "sha256": "693f5d1101ce931597875e97891e2db9645e8018cd72d94a906bed660bd4d61a"
+    },
+    {
+      "path": "gramsetu/marketplace/db/migrations/0007_registration_consent_snapshot_binding.sql",
+      "sha256": "480ee429342c22f22f7d7e43295f1601389bc0043883d3440995fa5f3c6144e7"
+    },
+    {
+      "path": "gramsetu/marketplace/db/migrations/0008_public_discovery_catalogue.sql",
+      "sha256": "dcd2709b842dc743c631782e6eee9c7dfe2968901e4d94071866b1c5cd9e9f55"
+    },
+    {
+      "path": "gramsetu/marketplace/db/migrations/0009_reviewer_queue_and_decision_rpc.sql",
+      "sha256": "d5ff53c70860345e236abf30f0d26f52dfdb690aa918b1e83d34dcfd392ab0c9"
+    },
+    {
+      "path": "gramsetu/marketplace/db/migrations/0010_rls_auth_identity_helper.sql",
+      "sha256": "49946f6440ef3df0197e1a640806e1fa97ac1b2641aab369445dbc77f2184739"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0011_stock_reservations.sql",
+      "sha256": "5f3d1bb2da632c78e2c2dbfded2bf95b13b1ca93f0cc6c93b2e3c1103a9c4227"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0012_fulfilment_candidate_selection.sql",
+      "sha256": "aadcbaa9e9128f537bbe37ad923d9ed37fdbbc0edcc134b195ddec9d025468f3"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0013_atomic_fulfilment_holds.sql",
+      "sha256": "6b778ce093c949d46a68694698e01cb1c0ef43153e610ae2e470466faadc3108"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0014_sandbox_payment_event_reconciliation.sql",
+      "sha256": "ce7a449f5b2983a263e0d7cff2f5169bf28896adad1760e5d348f34a6dffbf96"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0015_sandbox_capture_journal.sql",
+      "sha256": "ff667bc8063b6cd03bfd03042c03779802dcdae7b1459eff4c92c4a5da6aae48"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0016_sandbox_refund_reconciliation.sql",
+      "sha256": "34a1ef8cf65f89ca1c684407b86e54d848efe489dda0a10897d148f66e6f354f"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0019_return_receipt_quarantine.sql",
+      "sha256": "a67a94b1a31e8095508995ff0e06522cbbdecd9d50af623f73ffd981d21220f2"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0021_inventory_transfer_custody.sql",
+      "sha256": "b19636ac9804be3edc89b0a63ac151d85f1adeceda775ee1cc5cbf6d26906841"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0022_assisted_pickup_handover.sql",
+      "sha256": "1396ae772007dce6a78fff53b0c0e881e8906dbbe7ccdfaf18288e4e234afd34"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0024_partner_pickup_allocation.sql",
+      "sha256": "8ed2f4c3d93283c180da1af61d31ac22e4b7ecc3eb751816f1ba32453a7f5863"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0025_gaon_saathi_request_eligibility.sql",
+      "sha256": "b3614cfa4ceead3e856099c4fb8f3c7ba86885f542cb4cdb8b22b376da09ee3c"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0026_gaon_saathi_consented_draft.sql",
+      "sha256": "5fe381924cc809edb740bc1a40f079cc0594994d62e94032d269f3b589c14fff"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0027_support_ticket_triage.sql",
+      "sha256": "f1cd9bee6f191668014ab935b7543586499bc8c3fa73c01d1c87ba8c84910a18"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0030_inventory_transfer_discrepancies.sql",
+      "sha256": "3cd73b60d51e02b04578f47d4b38d3fa1bf0367ad65d50cb850a825e61c0ee54"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0031_inventory_transfer_reconciliation.sql",
+      "sha256": "9782b23abd98381c623013cc2c357b05e99f3d578c06549876700fcf5cd4768f"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0032_listing_draft_review.sql",
+      "sha256": "803e24fbc6bf3b4075d9e8a44de9205eccc7fe36149edd87287cac5be3adcffd"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0033_listing_draft_queue.sql",
+      "sha256": "e2f5e74204dbafb1878b24eff36b02bef7dbf58293c61b734146e648f93b4948"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0034_listing_draft_site_roster.sql",
+      "sha256": "a92ff4563cff3a54da55ef43efc218c406e2ba74b85d3bb7142f794179c403f2"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0035_listing_review_selection.sql",
+      "sha256": "dd2273a5ee99e52d4e5b29c291403d3dc9bcaf6b2ff5e9266b394f7e2bace316"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0036_listing_correction_selection.sql",
+      "sha256": "a41d6caa5bf9a700693760dd3c8f3dc5c7418f5e6888d2daf28727b09e6b1ee1"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0043_sandbox_pickup_capture_readiness.sql",
+      "sha256": "c7bd4f7bec36220b36dff6b91fd1c1a2e6ba895298412fad908b4f16e440d125"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0044_gaon_saathi_checkout_review.sql",
+      "sha256": "e4d0b3db75771d91222bbe46188d1863c83e8cc8ef82cb7a678ea588317f2e18"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0045_gaon_saathi_order_draft_handoff.sql",
+      "sha256": "bc3e8cca57c206c42ecbf831a3ab2f765255014dc82c26c87592f57c70d52cbf"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0046_gaon_saathi_sandbox_order_submission.sql",
+      "sha256": "a639b03dd4b1e4b50b3cea5eed429f1f214dd19a1f4c9640f1dfe7530cb73456"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0048_gaon_saathi_sandbox_lifecycle.sql",
+      "sha256": "8f33278ccc4f10e36e276258c7df1c100ad5ffe7262756ec15f0ee938a180b67"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0050_franchise_sandbox_pickup_quote.sql",
+      "sha256": "741578dee57b9b8a33d9d4698d1dde4c5d645024bb9241c9c0106ca87009048a"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0051_franchise_sandbox_pickup_submission.sql",
+      "sha256": "ff86ad1a6541b0013dd79a9f6d084c822c060fa58a9cb9c29fb7f30ed1022ee9"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0053_franchise_sandbox_pickup_lifecycle.sql",
+      "sha256": "43a47b2934f8900450158a0b795ad0db90eb98f45c06989365f5c5a8c5e20b9c"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0054_franchise_sandbox_pickup_returns.sql",
+      "sha256": "545ef95ca01851a01add9859b637258d1fd75e91ff32795a1009176cc5099ad8"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0055_franchise_sandbox_return_work_queue.sql",
+      "sha256": "b5062a9b578254d07a04591451e906f1726f028973d0679193b19de5803f3652"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0065_public_catalogue_current_price.sql",
+      "sha256": "9d93d7af356830067f60b1537a3a970dcf1f9236f5c25c339224ecd94b7c00aa"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0066_checkout_current_price.sql",
+      "sha256": "ab8ac9a1696398b87bb3afdc3db609742796870606bfd6acbcd491b9b22e973b"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0067_checkout_current_seller_compliance.sql",
+      "sha256": "8b43bbdff3c479304551e09cff1b595d8856e75faaf38ac4661164901eba43b8"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0068_franchise_checkout_current_origin.sql",
+      "sha256": "fafd405e7c60faa4ea8b3aedb2010cbe67f193c425b22b7fa8908a8093652cfe"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0069_pickup_current_product_specification.sql",
+      "sha256": "7c305c303aa8c7724c03ff2a00e6c6e45f5af203faa853b3ca05e7321df0a783"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0070_sandbox_payment_aware_stock_expiry.sql",
+      "sha256": "d268cc9e421736b72211e36dc39a6217d35d6c97057c198db4f587197801b461"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0087_franchise_reviewed_listing_handoff.sql",
+      "sha256": "ab43430f80237a61620bb9948e74425b5964c8a5f0fa5501cddab97ccebdb229"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0088_franchise_pickup_work_lookup.sql",
+      "sha256": "fae2ee27f5fe7fd5ee4fc042c9f63007680258714e6b3cb3608758d01253755d"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0093_franchise_p0_mvp.sql",
+      "sha256": "7e0f0e7489518bbea378273072b21d7d083f96a422a79329ebc485aee5d0b69a"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0094_franchise_p0_intake_documents.sql",
+      "sha256": "7211041af479c81e4075d40b3a2e4345a1004e69f2aba16158837cc7cdb26fa3"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0095_franchise_p0_workspaces.sql",
+      "sha256": "7bff8ac8902547150e7df43bfeda5f7bf0cfb0f440280e83f6e41f7ca1365186"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0102_p0_catalogue_packs.sql",
+      "sha256": "8431741a16e3d7a8b3d5115796fc0ef7c5d427a1cdd34269247bcd58f107caa1"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0123_city_offline_pos_stock_allotment.sql",
+      "sha256": "32d4b76a87af2e2009f6ec04b300cb59a19df11296f2af0b5593e4b30e78852c"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0124_city_p0_seller_admission.sql",
+      "sha256": "b0a3af03bddd360d84f2218ee7cbd9cefa59b23b2d6e48d642194ac8ecebc95c"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0125_city_pos_terminal_reconciliation.sql",
+      "sha256": "77f34e087f4ac86ecc3f6f22b62b4595f76fe321a9ccb8cf67b41d6eff404091"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0126_city_p0_seller_admission_workqueue.sql",
+      "sha256": "65987f160efb7bf3fb1b00a40c5e514ac7e2ded92588c20723e853a0f6d0c080"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0127_city_p0_seller_draft_site.sql",
+      "sha256": "d8699ed257901fcf369100fa0e8aaa66db1178baa99694432a64a6a1d3391044"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0128_city_p0_reviewed_variant_draft.sql",
+      "sha256": "265e370fa9ddf571049f8048eeb8563304fbeae6b3ba13d0f564aaedfd44e8ce"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0129_city_p0_draft_site_workflow.sql",
+      "sha256": "585868b7517f2b60d69e8e7bf0224256bad15b6de3bf947041f776a4f0c45018"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0130_city_p0_variant_evidence_publication.sql",
+      "sha256": "314c51208600ca63e069ce9c9c5c2409e0c52ab2cbc3b2dedf8e744ab5c9e715"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0131_city_p0_inbound_inventory.sql",
+      "sha256": "65dbd98ef10bc949a9fd721afdb3c039060b7b4d46331ce7abdeef1d204424d1"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0132_city_p0_variant_workqueue.sql",
+      "sha256": "f128f5aa6849fa95455486d3c43c8392ca7fb9e6e0589184563766b9e1252948"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0133_city_p0_variant_evidence_workqueue.sql",
+      "sha256": "8f7891c0b9ec82ecbc3dd02b1e66747796e89b2c7bf088ee2880c74053ceb1f6"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0134_city_p0_inbound_workqueue.sql",
+      "sha256": "5465813710592a9758c8f76b7c23edceeda472579c2a1319c766a7a6d20f4c1d"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0135_city_p0_multi_variant_handoff.sql",
+      "sha256": "bd1726b284b59e3322ffd52dd2c9a1c1014e51569b7dc6be5eaa3d51e3d13855"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0136_city_p0_dynamic_operational_catalogue.sql",
+      "sha256": "bcdeac96bb3a46b2cc4cc04ec917cc8586a8496ec311715e6768473743916f95"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0137_city_p0_franchise_admission.sql",
+      "sha256": "9107be55fdc9234d626f69d04e7a98dee6420d211fb61476a94db3af6b33fbf7"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0138_city_p0_test_payment_statement.sql",
+      "sha256": "e7efda9a2f4ea6cab2c0a936f5bf02de947515d4d9b510c5220538474cef4722"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0139_city_p0_franchise_workqueue.sql",
+      "sha256": "320e2fd50a96b95c6bf1bcbaf8236f0f116bdc742941e93ff5926b9f9191abd3"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0140_city_p0_distributor_pending_admission.sql",
+      "sha256": "76f7fb507f31be28fc173a293eac44971179f970148bae4a2c66ebfd4a10ec9f"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0142_city_pos_test_reconciliation_work.sql",
+      "sha256": "9115f0ccd5bf9367eba9318ed93570fbb7382a6287dc13d8fa31b1ff99481779"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0143_city_commercial_enrollment.sql",
+      "sha256": "63db81dc64157625e0b11dee1b6d7689b2d4beebf2717a542832fcff09b47aba"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0144_commercial_payment_bridge.sql",
+      "sha256": "ac245f410bcdbd7416f1ab4430633a5e0b6e2c57bc55a0785af6081efe76db19"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0145_city_inventory_custody_gateway.sql",
+      "sha256": "870319fb6b850c95835f0f490705f8985742f26298b459a722bdd3048f765db6"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0146_city_commercial_actor_activation.sql",
+      "sha256": "3d4e1dbbc2950899244cd99a859046216de92e37535cacd761d74fee0d0b7af1"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0147_city_commercial_pickup_lifecycle.sql",
+      "sha256": "e045a6dc3f2f8a35acd68fe760597724eef369ca4655ae09250246bc7ef26162"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0148_city_commercial_offer_scope.sql",
+      "sha256": "b86ee11f52000358d7ea9a4a09d1ef702eda0336396d5fad289f653ec11066db"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0149_city_commercial_pickup_checkout.sql",
+      "sha256": "38075d3a8486d575989135042761f86b4f1c5dd177f579bada1581d5c702b235"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0150_city_commercial_pickup_operator_workqueue.sql",
+      "sha256": "ab415fd98552b2e0aa35716dc215a575b5c40e39565ac207706721ae2c8264f6"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0151_commercial_payment_runtime_boundary.sql",
+      "sha256": "793efdef35e6e6214039fe54ab195e01aa6a027599cbee23370f3611fc298367"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0152_city_commercial_pickup_returns.sql",
+      "sha256": "d96b1124236eefa8d4dcaf3a19da239f847f9eb834131df1a8014c4a805a479d"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0153_city_commercial_refund_authorization.sql",
+      "sha256": "dabb90b30ded4b72560688d2db9ea1935db2727517985fa131daf9ccdd241021"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0154_city_commercial_franchise_retail_scope.sql",
+      "sha256": "f2b2b3f398cade058bb26a8c1d3739ca4bf48b9aefd1d33076e6489e383f7c88"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0155_city_commercial_buyer_workflow.sql",
+      "sha256": "f887a6b2c72fbe1a396926b4f21e3669af8b8c9783226e40d3e5a0d5b60f3bf3"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0156_city_commercial_wholesale_title.sql",
+      "sha256": "4c67be6d921a5f771bab27aa9ff317a558c4bb0a7b5218a454fa721b5ce4f64c"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0157_city_commercial_return_workqueue.sql",
+      "sha256": "98c04b3ffc09dc39ff47e7489cee2a2208a782d9fd9b877816417638504d0c54"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0158_commercial_runtime_rate_limits.sql",
+      "sha256": "168cf1e5d9bc641896a29af6748cab0ac735df097c0f42fa2dc05c6d309c1407"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0159_city_commercial_franchise_owned_retail.sql",
+      "sha256": "eed4255c1ea0625524b85b2daf468daf74d8340b25d4b68c1f22ccde90d54e42"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0160_city_commercial_pickup_cancellation.sql",
+      "sha256": "3914076bc930dde18865aaa2fd5dd5131505155462a965abb26ddf2229fb4d2f"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0161_city_commercial_catalogue_publication.sql",
+      "sha256": "5279a96d188e1485dde8d00ca0a5bc57b2ff0b9eb5866648af24299e0b0c5430"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0162_city_commercial_stock_dashboard.sql",
+      "sha256": "e1eaa8edda26c72ed32701f393d89b0da1e4b3e7aaab9852d546a3177be43219"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0163_city_commercial_catalogue_authorized_context.sql",
+      "sha256": "a7730b3214a82abc581b24e1de4293f32fda83bf69bd94d4938421118c602864"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0164_city_commercial_cancel_refund_authorization.sql",
+      "sha256": "d37ccf1980398e463e3228db1ee0b07fc0d3d7fe4578b42f24bcae5c8646ddca"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0165_city_commercial_delivery_admission.sql",
+      "sha256": "b24c0b64d6351a6511a783bd7399bb1b805c6ebc5bed65f843188a3be7b74ea5"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0166_city_commercial_settlement_accounting.sql",
+      "sha256": "fba19b4107860ff11032219217ea7bf98f1f694ac0a6da980dd8fd454e8546a4"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0167_city_commercial_pickup_reauth_runtime.sql",
+      "sha256": "b0aa28a37b7eaf74852cdff2028c0fae3b17dccda0b4c3ad7cd67afef3555408"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0168_city_commercial_home_delivery_quote.sql",
+      "sha256": "258dbae0793a29cc0ad1d2e5fa9f0b514c01156f1d59a2cfd21ef691557298bb"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0169_city_commercial_catalogue_evidence_runtime.sql",
+      "sha256": "0efd04ae5426f56c2adfb92ee66359c44db34d6f6ae8f24f7e1131a014e1a391"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0170_city_commercial_settlement_review_packets.sql",
+      "sha256": "1a70bb1f529139af9467686470f408fcab8975ee1f8e21643ddbd87e186df4d9"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0171_city_commercial_home_reservation_test.sql",
+      "sha256": "2e9ada3f3d58fcf3ce80fffd0195f830ca01d8e5bf05974a4d335b677fd2e548"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0172_city_commercial_home_order_provenance.sql",
+      "sha256": "4d7616c40b171683981cc9d542f49d3f10ce06986ee26210ca82d96089c738c5"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0173_city_commercial_pickup_batch.sql",
+      "sha256": "8ae94869a9993a5a36458d315f3be9366297567e5e1753df9a2c4a2a7409a7c1"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0174_city_commercial_home_payment_adapter.sql",
+      "sha256": "e2c2fb7fefbb64bcedab233c4f6908fa8390e0fb33f3117b04035bd65aec024f"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0175_city_commercial_home_fulfilment_test.sql",
+      "sha256": "09c95016ef93ea40b9b5af6e35cd2527332ce7aac187eda1221b0614cccc23bc"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0176_city_commercial_public_media.sql",
+      "sha256": "391082498e39c4e2688a0c8db704e21e9e76fe34e0f04f9a9d149917bbd1ce52"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0177_city_commercial_home_ui_readback.sql",
+      "sha256": "9e3c189d88ff68a9067f753d2514bb9bd46988d4dc51a9d35b874fcac8d1cda1"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0178_city_commercial_home_settlement.sql",
+      "sha256": "a9a768fc0628662ee7627884bc9772964d526d1dc91a0b8be18fe5237bd95d19"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0179_city_commercial_support.sql",
+      "sha256": "74cd5182df015d2e025d2a6e152c0eabab95eacb9059a7e6d659f6d0b41f51f2"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0180_city_commercial_home_return_refund.sql",
+      "sha256": "c6137b7d5f24d965a2ac44873ccf059f23b3563d07ea9eacb4ebdfa01247f8d9"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0181_city_commercial_title_pos_test.sql",
+      "sha256": "52af7549c91a089a959fa6cb9be3fc80bf224165dcc7b8e617e0bb0d790680c2"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0182_city_commercial_membership_documents.sql",
+      "sha256": "4e16ed0d524a56d30f3ff1bd1bb541f4a954e87cd6e26fb4d2b330d189a76b64"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0183_city_commercial_center_cash_test.sql",
+      "sha256": "6f2e5d98a13af09a001bce4fc6c53155f69d0ae71dc91b9504735763d26e6c11"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0184_city_commercial_private_evidence_intake.sql",
+      "sha256": "75aca00dc2be3fd75dc32106d80a80b51242332f991a251ed8f775afef2688e1"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0185_city_commercial_home_return_review_packets.sql",
+      "sha256": "b3bb74f3a2c8d56ae57429a0771e741df18077322c9e3698382c5f4539807460"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0186_city_commercial_center_cash_ui_packets.sql",
+      "sha256": "5a8f89486cecab8bcad72cf95e9e3b9184e1c91302a5b191e9211897c07c39a1"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0187_city_commercial_private_evidence_rate.sql",
+      "sha256": "7c0c21abaf54bfca14720c9bda59d9bc304cd48cfbb9eb8777100f4c1c170b85"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0188_city_commercial_ops_health.sql",
+      "sha256": "b86d1d32fd652a6a2bf2e23a8de9adeb169b6b3d859bb0051a9a41fd1de46441"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0190_city_commercial_center_cash_release_contract.sql",
+      "sha256": "c356665b08bff119ba1393c3f772267f9849dea3d6d69766e51ae2c95e3dc6cd"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0191_city_commercial_home_release_contract.sql",
+      "sha256": "620446f2d91625564bbfe9df91397b63f5ddb5d7a9c0f1647ec334af38e7b2ca"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0192_city_commercial_public_disclosure.sql",
+      "sha256": "0352fbb9cc980e64a24ebc660d7b1d16af2844aee2502f66b30ce48ce2d136af"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0193_city_commercial_live_launch_gate.sql",
+      "sha256": "25cae88fca01039f48319bbf89ab2f5ac0ff17385de9da1d452ec26ad52c2c34"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0194_city_commercial_live_existing_payment_gate.sql",
+      "sha256": "fede53dae2a30818bf26638c68d8e61907cc65348a22de25d3fdd2f9921abea3"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0195_city_commercial_customer_receipts.sql",
+      "sha256": "aa9a03c8b3ffa9aad6138bbf679b6ed279e87eaba7afdcbc83696f17ad439823"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0196_city_commercial_enrollment_review_workqueue.sql",
+      "sha256": "154b098417a4172dbb86e57f5d1ec2edf134d9c942f29977391803a70aeb9193"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0197_city_commercial_pickup_aftercare_recovery.sql",
+      "sha256": "a0dcc35cbb79f116b7296598ed26dea80b7281ab9beb9563fad54e6503f2dfb4"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0198_city_commercial_live_pickup_action_packets.sql",
+      "sha256": "2e75fed6da6414fe83da8d89b561c91fde33981ad8238952477e8c7695acc84f"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0199_city_commercial_live_receipt_readback.sql",
+      "sha256": "9969d95cc71cfb57360b5b00498ca80998dbd154592c3f282a89fd1d1cb04780"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0200_city_commercial_fiscal_qa_contract.sql",
+      "sha256": "d4555b15ddf7bd013433a13bed616060a0a9bb7d5bad188ff79a02cd42825035"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0201_city_commercial_owner_aftercare_read.sql",
+      "sha256": "d8c324b3ca891e1016f062ecb788fd6a5a02c3773861af5aea52a3564e9419ed"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0202_city_commercial_external_fiscal_admission.sql",
+      "sha256": "d26e633e67b08666a85b340cb5578758824e521f5266decc35bdbb574adf070a"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0203_city_commercial_collection_browse.sql",
+      "sha256": "64d94de51ad96a34433e0080cb2941f9113e43ee0ab4743987904f27b4922605"
+    },
+    {
+      "path": "gramsetu/marketplace/db/proposed/0204_city_commercial_membership_request_binding.sql",
+      "sha256": "557256bdc966bec14ef726c840d7b633d9f315d37d00e85c98a45d2407d27939"
+    },
+    {
+      "path": "gramsetu/marketplace/ops-route-arg-shapes-0212.mjs",
+      "sha256": "4cce5cf6e971435e3be7363de88caeea1fdba9c26201750f9de32a3599b76b70"
+    },
+    {
+      "path": "gramsetu/marketplace/rich-shell-binding-v4.mjs",
+      "sha256": "5a271c6826a632e2bfd92e1ea8c1c8cdaeccbdd6db32bffd3b6e5486502b3cc9"
+    },
+    {
+      "path": "gramsetu/marketplace/route-arg-shapes.mjs",
+      "sha256": "853b29a1661422b640ff47bc456e28b360678f4fbd5919d8f21bceb42d89f886"
+    },
+    {
+      "path": "gramsetu/marketplace/route-inventory.mjs",
+      "sha256": "6222d3c66611364d1bb4894946538b35693f0b17abd6be1b06f008968c2a6bee"
+    },
+    {
+      "path": "gramsetu/marketplace/village-city-browser-bridge-v4.mjs",
+      "sha256": "dfed566db8c8ab2397ff7885abb12be9c9b1f89268e04a0168764e1c0a7e5ec1"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0205_city_commercial_server_actor_runtime.sql",
+      "sha256": "e2c0d0cc5ac015e1b5959044d48ece432a8244600a41a643e73cab2cc745c470"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0206_city_commercial_core_actor_wiring.sql",
+      "sha256": "632ca4bde5d4c4d97b277d19e292f31e42abeb262f38bb055e41932d67438173"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0207_city_commercial_delivery_membership_documents.sql",
+      "sha256": "651309c40e2958c639611acfb5ed5817623b31f0fea902d6d8fa5db1464790c6"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0208_city_commercial_source_inbound.sql",
+      "sha256": "aef9d4f703fca828d0160b5f1d2b806f25914cf28e8447d53a10663f653b73fb"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0209_city_operational_actor_runtime.sql",
+      "sha256": "51c1ceed15ff0d71cae177c70bca4637707a0393a56e06bc79fbe6d9f07630e4"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0210-local-db-adapter.mjs",
+      "sha256": "30397a3c678e0fbc47abd5693788983213917e05d48196258888461e2d2b6920"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0210_city_operational_actor_wiring.sql",
+      "sha256": "6a1f4769b011d5e00df29beab247459aae250ce3e5bd281392db34a978aad317"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0211_city_commercial_home_online_admission_foundation.sql",
+      "sha256": "06637a04f0e627fd227d8aaa2d4ed99ada4736b04cd00be585ba47378e0a65de"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0212_city_catalogue_stock_operational_wiring.sql",
+      "sha256": "14cc1f8c1fbfbdf2286dbcaf3e8106e4ae4d2fd22cbbf82207c1f84f183fcfcd"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0246_city_seller_decline_test.sql",
+      "sha256": "638eb9bd5180c746295f9892eb3d20b695de9f231a311f151f9225397202adeb"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/baseline-sha256.json",
+      "sha256": "c27335e2dd0a4f88341c8015e51904dda4bc1cb781a2929623df84d7c3c00290"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/gramsetu_city_commercial_delivery_admission_test.py",
+      "sha256": "87838ea09396faec8798a972d257032ff901c38c930b5117c5fc1edd0b001ff0"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/gramsetu_city_commercial_fixture.py",
+      "sha256": "2d992870887b59134809c81ab1b96af1b777f8e8b1707ab7d27778576e8e3509"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/0213_city_payment_buyer_preflight.sql",
+      "sha256": "3ad0d30ed33619f7402f189cf41167763b9ec482efb53e5dc2f3e20587b0bf4f"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/0214_city_commercial_home_admission_null_safe.sql",
+      "sha256": "8982209aeb19ec05cc96c7f7fdba2c7390b03a1ca543dd16f8d24e3e1d49ebc2"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_center_cash_packet_test.py",
+      "sha256": "af6f3efcd41e425d6982e2a1ff3f3fdb4eb665fb9dbaf361579a058f83313ed0"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_center_cash_release_test.py",
+      "sha256": "66ba255a98e6f84caf12702239d2ab90ef6888a0650a9f1cd74c98408d520061"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_customer_receipt_test.py",
+      "sha256": "8a6a720255140cfc7c1c6e6705c274751b4b1b52f9ccc2f08bab40942c670a4e"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_fixture.py",
+      "sha256": "2d992870887b59134809c81ab1b96af1b777f8e8b1707ab7d27778576e8e3509"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_franchise_owned_retail_test.py",
+      "sha256": "9b112ff3b37c69accc1313ef9271e9585f94365c8954b03453d45dd24d790cf9"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_home_checkout_test.py",
+      "sha256": "0f7538076adf6554b99b383bab911aa64ca49909462b2682578efcde53523a42"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_home_fulfilment_test.py",
+      "sha256": "d4c65e673369ce941aef098e414dacf705ac6c8b09816c4f818118e4c7fe3159"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_home_payment_test.py",
+      "sha256": "f7ea88d5a29d2077473733ca2e7b44a46a7ac223869f5dcb411fe1d6fd8345e4"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_home_quote_test.py",
+      "sha256": "c393d4e22c45ee159f81c349ef7f600988b49ce4c9e345bfcb29712fda421403"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_home_release_test.py",
+      "sha256": "8f230ff32adf39e53a5c12d5c60658cf65808b716fba3f878ffbcda3fe2bc49b"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_home_reservation_test.py",
+      "sha256": "05f618b1cd7f060e555e506dd263e0e4ce9ee17a8ebe3bb6b36c02c8906d5e65"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_home_return_refund_test.py",
+      "sha256": "c94d819ef339e425ecfc0400ca2cd5afff690c3cfe1effe8f67af0946085d615"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_home_settlement_test.py",
+      "sha256": "6e0f30be9bec1a294db2a143bb5dd551dc78f8e0ab26160356a7c54737a6f5d3"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_live_existing_payment_gate_test.py",
+      "sha256": "aad5181449f88d0cf135167d30eb5a1dc6daee9e66e8011519670cb64ee32126"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_live_launch_gate_test.py",
+      "sha256": "d7f66351587b994893e97a42139cc56e17606696ca066cd0f4eaaa90723f87b7"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_live_receipt_readback_test.py",
+      "sha256": "43cab4129d12b5ebfabc86e9b81e481d43f850d08364f725812f5768e674f465"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_ops_health_test.py",
+      "sha256": "d54cbff1c4baeeeeceead46ce864fbfeaa24ec686d3b94ffee4c7463729e8174"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_pickup_aftercare_recovery_test.py",
+      "sha256": "521ffc02f2e1a1dc4b505c07c2a335e12e5a1591789adc9a2c52d8546b722aab"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_public_disclosure_test.py",
+      "sha256": "31e13686034d4a0e998afba11a28dd318b2fb2aa7bcc1062b5822f9ff3bbddef"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_refund_test.py",
+      "sha256": "229de1fb3f00c62ee192dedfa124001f84a4c93a552628dc5bff734f534d5f91"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_return_test.py",
+      "sha256": "f9af59c194439c7b37e7f8c85105502b0cd86aa6d5fffc097e3b48d967ddf334"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/gramsetu_city_commercial_settlement_test.py",
+      "sha256": "9cd9fc5fa0d46aa3761c244070155716edb49325145ae4f81e22bc32322b25e4"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0215-0217/0215_city_reviewed_packet_actions.sql",
+      "sha256": "0f25fe6ecf9a9de5f6cbeba116f6d177ee9358c3c4bc56b4241f54d17f4af059"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0215-0217/0216_city_commercial_cash_channels_foundation.sql",
+      "sha256": "928212bd09d9d8ad14d740b8d2ba1a5e07ee1119c195fae7a0659cbb58f98f91"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0215-0217/0217_city_refund_status_runtime.sql",
+      "sha256": "ed603ce00f8a8ed207be61ecccf40a98b475e2c61526b1813e2811fa6fda07b9"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0215-0217/gramsetu_city_commercial_center_cash_release_test.py",
+      "sha256": "36b1d96a4a957bd9cd88e92bc4ce7e43ae7c5916e3a8a54731e2ab266b5438d8"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0215-0217/gramsetu_city_commercial_home_release_test.py",
+      "sha256": "ed29ea379bbbe1e55f9ef3f03b36fed46cb50817453e9763ad44d524c2efa555"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0218/0218_city_reviewed_packet_atomic_guard.sql",
+      "sha256": "2ee78f63fe3438ec7f061be4548cebf4b31684d24a64f8c1c099865b14a0fb48"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0219/0219_city_commercial_home_failed_attempt_test.sql",
+      "sha256": "db9afeb87fd50e8d2835cc5fbcc1f32a4e1be43e8b3b2185fb151b1de46f7b2c"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0219/gramsetu_city_commercial_center_cash_release_test.py",
+      "sha256": "889e6f720681c805cbf152030e82b749352f76c6b28549ef293bf0ddfea0a00d"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0219/gramsetu_city_commercial_franchise_owned_retail_test.py",
+      "sha256": "d7959dbafdd74514444c456541b5925aa1609f33de37f0b144c5173aa1f0f13f"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0219/gramsetu_city_commercial_home_fulfilment_test.py",
+      "sha256": "3f48b99b9156ca4960485129c73c6ece40e95e118bbd445546080fceb703e42b"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0219/gramsetu_city_commercial_home_release_test.py",
+      "sha256": "2a959486efdb84dc29c33a9ab98424c5f2a5bef49500bba15adc38a58b1b807f"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0220/0220_city_packet_read_committed_guard.sql",
+      "sha256": "5868f8c70b62d9755432a0b69bdca9a6e4d18b19cf53990ddaf073efd2308863"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0221/0221_city_commercial_collection_page.sql",
+      "sha256": "a63745d72b9f80f51dd59e03063430bd8f4b7ea159e571950112f9a4b039ba15"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0222/0222_city_refund_status_discovery.sql",
+      "sha256": "e26d47c776c68e939ecea52351391793e652ac753ed59cf88ec0f60e622564d8"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0223/0223_city_test_aftercare_typed.sql",
+      "sha256": "bd0b23cb3fae16e65feb5a6eefd33bd8dde4c4a9e29228ac3e10691fe8fbfe83"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0224/0224_city_commercial_public_collection_runtime.sql",
+      "sha256": "7559229a03a06893242b6360f98b8a132d12cb19a694b304dad581dc5dddd8cd"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0225/0225_city_signed_test_profile.sql",
+      "sha256": "2634a6def32f39a260c43fcca670367495b469cf619b348352ab3862de954616"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0226/0226_city_signed_test_payment_aftercare.sql",
+      "sha256": "08eeb3ef1e491918292438619af3d14e78f7d848f034ed5bc5f26038ac07af82"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0227/0227_city_delivery_test_operational.sql",
+      "sha256": "45158d05eb88bedd627072e669e4d6a5dae08af0f456f4bba0d33810e5ceefb8"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0228/0228_city_catalogue_current_dashboard_scope.sql",
+      "sha256": "adc7d6f50b577138d574dcdfb013569666a1f92bfe4e9451eeb6404a8f77f736"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0229/0229_city_signed_test_beneficiary_statements.sql",
+      "sha256": "d88ba91b40161b7b55b359ea0f4559c93a1f6314c383e42a22817514cb181616"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0230/0230_city_delivery_assigned_worklist_test.sql",
+      "sha256": "44e1945aefe409a7befff0eb3fd7bc30c8428117ec5144e2b1381bf9ac2e0205"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0231/0231_city_test_return_grant_issuer.sql",
+      "sha256": "3aa772900ec4a71f181db4e4faddaaf4411e94ff88864c328c730d3c830c571d"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0232/0232_city_test_pickup_coverage_projection.sql",
+      "sha256": "f5220d591f8da78f8b0e14c410eaa3fefc42052abc6d607f3fa49d3e3cf077e6"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0233/0233_city_test_offer_box_preview.sql",
+      "sha256": "d55da0cdf9d709006a7d4cb3413d94ccf1e971b4ad0f1697af9ff92c1e58dc03"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0234/0234_city_test_profile_pickup_coverage_scope.sql",
+      "sha256": "749e3720a216626b7836c3e27b3a3b1f511ab539c41eca75e77538abae081c68"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0235/0235_city_test_saved_address_read.sql",
+      "sha256": "5e3936006cf76416f3bedf384045e071e1a38f88b408c3a33f33d0a235863333"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0236/0236_city_signed_test_ops_health.sql",
+      "sha256": "a58824c7a5e7002bdbd926caa8308db8d9c80c370675591080602ac0db369699"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0237/0237_city_test_wishlist.sql",
+      "sha256": "79c9c27c89bd0555a4996fa7d34a7b60d59658bf80ba46742d71f8c1dbeb8b32"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0238/0238_city_signed_test_ops_work_read.sql",
+      "sha256": "6011cc333cc898e230956e4b893e79cb3efc234f1646bfe6a867218de2a632da"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0239/0239_city_test_ops_media_metadata.sql",
+      "sha256": "465a4e554a77fb531f5018682d37d6532d1518adfd8294aa6b28e610b4b7f224"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0240/0240_city_signed_test_ops_audit.sql",
+      "sha256": "a3c02f796dfd694017ade2e1d18ccfb5a104ebcd959a6dee878ae2f9d12c1f98"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0241/0241_city_ops_end_profile_expiry.sql",
+      "sha256": "1d0a05838b9d3d4f9c5f40cb2cd7b7c06026dee3e80fbd27982e6a10d65743be"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0242/0242_city_test_training_assessment.sql",
+      "sha256": "8212c801c02c8a8257342f001895d6c2e0bd6a7c6960fe0d1a71d59bda8483b6"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0243/0243_city_signed_test_ops_system.sql",
+      "sha256": "7c7532ad11da73f941b2083d95488f836fc5f8a9d334544ad7782b19b91d8438"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0244/0244_city_signed_test_ops_ai_experiment.sql",
+      "sha256": "37ba47405ad470bb8ed746bd575d7cd81afc9305a09d6c5d029a2ed5ead0bc71"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0245/0245_city_test_legacy_image_metadata.sql",
+      "sha256": "f8d456ae6475738bc337b69203c6947ab4915fc03fd1f9a0638b0c5e3a93bd80"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/package-lock.json",
+      "sha256": "333c10ba7359a41236aaf715d190c0eefd6dc1b6bb1e1a0276fc2a42a30546ca"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/package.json",
+      "sha256": "6a88f281bf87c40bb3525ee4feb9dc52084d57cf3d14e429788fcf6b30a79db8"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review_bridge.py",
+      "sha256": "dabaedfbf9d497c4d0729d77398b354897afd253f62e10734a4e3c36458fb651"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review_local_errors.py",
+      "sha256": "6ad607f8bca62acbe32ce823fdd64fd914bf5fdf0ca1e6ec9424370960909195"
+    },
+    {
+      "path": "scripts/gramsetu-commercial-payment/neon-auth.mjs",
+      "sha256": "7d6d8d4a210840fc4ca5d7f7ee53daf89923c8612c4a1d404da44af49de7778e"
+    }
+  ]
+}

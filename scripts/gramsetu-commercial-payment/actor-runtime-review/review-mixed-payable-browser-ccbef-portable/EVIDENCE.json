@@ -1,0 +1,29 @@
+{
+  "baseSource": "ccbef46f28315c0eec73a9c640e77781ff9c5298",
+  "baseTree": "c8a99ee97d3db2e303617ac9e3159fe5d3f9f3bb",
+  "baseArchiveSha256": "52e4f31ff26a4d84c00378307ee0266de28376d8b2216eabccbee9535fc47ae1",
+  "baseManifestSha256": "30d559e0a9fb780142e922dd046021737f5f72f54ee3e9431f6f665702d52915",
+  "privateOverlayManifestSha256": "fac8d0110a5407ed7e632e600efecf0f6461f6785d9a56afdb0acdbc36983de9",
+  "priorMixedPaymentsNativeLogSha256": "e7208b79a0c3be2fb7751f03adb61169ceb3d1e4f6e29883e754a2bdfbd2da59",
+  "priorNativeInitialFailureLogSha256": "b4355d182b74ded7d1167d60654840140e50c615f85f0cdcc5543c4a68f1ce33",
+  "terminalRc": 0,
+  "rawLogSha256": "d76b37acc6d5ceb5213be7f1df8fdd3e29786e2dfba6a60a6b43df78da30e084",
+  "productionReady": false,
+  "deployable": false,
+  "scope": "LOCAL_DISPOSABLE_SIGNED_TEST_PRIVATE_ORIGINAL_RICH_SHELL_DERIVATIVE",
+  "verified": [
+    "Exact closed base source archive, independent privately reviewed derivative includes dedicated default-null mixed payable mount; previous atomic/mixed legacy/payment operational flags remain null",
+    "Real local HTTPS Chromium desktop original rich-shell orders derivative with existing managed auth verifier and synthetic signed local issuer; typed status and per-line claim only",
+    "Actual current canonical group status and separate line amounts pickup3000 fee0, HOME3200 fee700; explicit checkbox for selected line only, other line action remains disabled before its own confirmation",
+    "One canonical signed TEST pickup claim marked ambiguous REVIEW, intentional lost acknowledgement; UI removes its submit and requires explicit server status. Pickup remains STATUS_ONLY_UNKNOWN3000; no second claim",
+    "HOME3200 remains independently payable; its separate explicit confirmation creates only that canonical mock capture. Full pickup canonical order/payment/intent/journal state unchanged, no aggregate charge/payout",
+    "Fresh mobile owner synthetic managed session performs exact group status read, correct unresolved/captured amounts; different valid synthetic owner NO_MATCH. Exactly two typed claims, no real provider operation",
+    "Joined local browser/native group nested rollback; original native pending/declined HOME/unknown/dual independent mock capture tests, wrong scopes/amounts/replay, earlier mixed atomic and HOME seller decline all passed, full outer rollback"
+  ],
+  "limitations": [
+    "Native PGlite, synthetic locally signed managed identity, actual local HTTPS only; no genuine managed host/actual provider TEST/real money/merchant settlement/payout or production deployment",
+    "Browser desktop positive separate confirmations, mobile fresh readback and foreign denial; pending/declined states tested separately in native branch, not browser negative UI branch",
+    "No actual PG17 mixed concurrent stress, physical delivery, real cash or actual field/device proof; HOME COD coexistence separately gated",
+    "Private overlay not part of canonical production build and not claim of base committed shell capability; no live/production flags or newly authorized host actions"
+  ]
+}

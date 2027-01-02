@@ -1,0 +1,26 @@
+// Detached local TEST finite read handler. No actual DB role or host assumed.
+// Independently reviewed assignment verifier and native read are trusted seams.
+import {createHash,sign,verify} from 'node:crypto';
+import {validateReverseCostRead,reverseCostPaths} from './rich-reverse-cost-read.mjs';
+const ORIGIN='https://gs-reverse-cost.invalid',P='/api/gramsetu/local-test/reverse-cost/',U=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/,H=/^[a-f0-9]{64}$/,C=/^[a-f0-9]{40}$/,exact=(x,k)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===k.length&&k.every(n=>Object.hasOwn(x,n)),need=x=>{if(!x)throw Error('closed')},hash=x=>createHash('sha256').update(x).digest('hex'),json=(v,status=200)=>Response.json(v,{status,headers:{'Cache-Control':'private,no-store'}});
+const scopeKeys=['version','mode','actor','role','path','origin','sourceSha','routeManifestSha256','reviewSha256','sessionSha256','assignmentId','returnId','orderId','evidenceSha256','expiresAtMs'];
+const scopedigest=s=>hash(JSON.stringify(scopeKeys.map(k=>s[k])));
+const bounded=async fn=>{let t;const controller=new AbortController();try{return await Promise.race([Promise.resolve().then(()=>fn(controller.signal)),new Promise((_,rej)=>{t=setTimeout(()=>{controller.abort();rej(Error('closed'))},3000)})])}finally{clearTimeout(t)}};
+export function createReverseCostHandler({enabled=false,localTest=false,build,auth,issuerKey,issuerPublicKey,verifyAssignment,readAssigned,clock=Date.now}={}){
+ if(enabled!==true||localTest!==true)return async()=>json({error:'closed'},503);
+ need(build?.origin===ORIGIN&&build.mode==='test'&&C.test(build.sourceSha)&&H.test(build.routeManifestSha256)&&H.test(build.reviewSha256)&&auth?.currentSession&&issuerKey&&issuerPublicKey&&typeof verifyAssignment==='function'&&typeof readAssigned==='function');
+ async function session(r){const s=await auth.currentSession(r);need(s&&U.test(s.userId)&&s.userId===r.headers.get('x-gramsetu-expected-actor')&&typeof s.sessionId==='string'&&s.sessionId.length>0&&s.expiresAtMs>clock());return{actor:s.userId,sid:hash(s.sessionId)}}
+ async function scope(s,path){const role=reverseCostPaths.get(path);need(role);const a=await bounded(signal=>verifyAssignment({actor:s.actor,role,path,sessionSha256:s.sid},{signal}));need(exact(a,scopeKeys)&&a.version==='GS_REVERSE_COST_ASSIGNMENT_V1'&&a.mode==='test'&&a.actor===s.actor&&a.role===role&&a.path===path&&a.origin===ORIGIN&&a.sourceSha===build.sourceSha&&a.routeManifestSha256===build.routeManifestSha256&&a.reviewSha256===build.reviewSha256&&a.sessionSha256===s.sid&&['assignmentId','returnId','orderId'].every(k=>U.test(a[k]))&&H.test(a.evidenceSha256)&&Number.isSafeInteger(a.expiresAtMs)&&a.expiresAtMs>clock()&&a.expiresAtMs<=clock()+300000);return structuredClone(a);}
+ function cap(a,nonce){const p={version:'GS_REVERSE_COST_READ_CAP_V1',mode:'test',actor:a.actor,role:a.role,path:a.path,origin:ORIGIN,sourceSha:a.sourceSha,routeManifestSha256:a.routeManifestSha256,reviewSha256:a.reviewSha256,sessionSha256:a.sessionSha256,scopeSha256:scopedigest(a),nonce,expiresAtMs:a.expiresAtMs},payload=JSON.stringify(p);return{payload,signature:sign(null,Buffer.from(payload),issuerKey).toString('hex')};}
+ return async r=>{try{const url=new URL(r.url);need(url.origin===ORIGIN&&!url.search&&r.method==='POST'&&r.headers.get('origin')===ORIGIN&&r.headers.get('sec-fetch-site')==='same-origin'&&!r.headers.has('authorization')&&!r.headers.has('forwarded')&&!r.headers.has('x-forwarded-for')&&/^application\/json(?:;\s*charset=utf-8)?$/i.test(r.headers.get('content-type')||''));
+ const op=url.pathname.slice(P.length);need(url.pathname.startsWith(P)&&['AUTHORIZE','READ'].includes(op));const s=await session(r);
+ const rd=r.body.getReader(),chunks=[];let n=0;try{for(;;){const q=await rd.read();if(q.done)break;n+=q.value.length;if(n>4096){await rd.cancel();throw Error('size')}chunks.push(Buffer.from(q.value))}}finally{rd.releaseLock()}const b=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Buffer.concat(chunks,n)));
+ if(op==='AUTHORIZE'){need(exact(b,['path','nonce'])&&H.test(b.nonce));const a=await scope(s,b.path);const fresh=await session(r);need(fresh.actor===s.actor&&fresh.sid===s.sid);return json(cap(a,b.nonce))}
+ need(exact(b,['capability'])&&exact(b.capability,['payload','signature'])&&typeof b.capability.payload==='string'&&b.capability.payload.length<=3000&&/^[a-f0-9]{128}$/.test(b.capability.signature)&&verify(null,Buffer.from(b.capability.payload),issuerPublicKey,Buffer.from(b.capability.signature,'hex')));
+ const p=JSON.parse(b.capability.payload);need(p.actor===s.actor&&p.sessionSha256===s.sid&&H.test(p.nonce)&&p.expiresAtMs>clock());
+ const a=await scope(s,p.path);need(cap(a,p.nonce).payload===b.capability.payload);
+ const record=validateReverseCostRead(await bounded(signal=>readAssigned({actor:a.actor,role:a.role,returnId:a.returnId,orderId:a.orderId,assignmentId:a.assignmentId,sessionSha256:s.sid},{signal})),a.role);
+ const fresh=await session(r);need(fresh.actor===s.actor&&fresh.sid===s.sid&&scopedigest(await scope(fresh,p.path))===scopedigest(a));
+ return json({mode:'test',actor:s.actor,role:a.role,scopeSha256:scopedigest(a),record});
+ }catch{return json({error:'denied'},403)}};
+}

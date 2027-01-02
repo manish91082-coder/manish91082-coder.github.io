@@ -1,0 +1,63 @@
+name: GramSetu Q98 HOME reverse availability review
+# Exact historical HOME delivered synthetic order, zero-charge read-only
+# availability projection. No actual booking, courier, provider or host.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/gramsetu-home-reverse-availability-review.yml'
+      - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reverse-availability-39decd-v2-portable/**'
+      - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-home-reveal-timing-39decd-portable/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gramsetu-home-reverse-availability-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pinned-review:
+    name: Exact historical HOME forward chain and reverse eligibility review (booking closed)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate exact archived HOME source, overlays and native projection
+        shell: bash
+        env:
+          EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+          S=39decd8fe7eca5fa67db680830ea5000cacdbf33
+          test "$(git rev-parse "$S^{tree}")" = 399ff2b0f7f08fe8519e43fffce354f24ec73f27
+          P="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          Q=$(mktemp -d)
+          trap 'rm -rf "$Q"' EXIT
+          mkdir -p "$Q/source" "$Q/extract" "$Q/tmp"
+          export TMPDIR="$Q/tmp"
+          git archive "$S" gramsetu/marketplace scripts/gramsetu-commercial-payment scripts/package_gramsetu_rich_city_closed_v5_1.py scripts/rich-city-closed-source-allowlist-v5-1.json | tar -x -C "$Q/source"
+          python3 "$Q/source/scripts/package_gramsetu_rich_city_closed_v5_1.py" --repo "$GITHUB_WORKSPACE" --sha "$S" --out "$Q/review.zip"
+          printf '%s  %s\n' 00d7e2c4cdea51c0929092ab1aa041f7694730d58126d3ab9a105626259bbc8d "$Q/review.zip" | sha256sum -c -
+          python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
+          for spec in 'review-home-signed-buyer-39decd-v3-portable 6653fb0543a8c4b27564627841b5e7ad142d1b2530dc1c352aff7e4ed8e73265' 'review-home-signed-staff-39decd-v1-portable 6212d1455c3b535f6d4877067e9c8b4e1f9679175c7d2c9596e49caf7a93ab93' 'review-home-signed-staff-39decd-v2-portable 83b859099811c2c5a7eb70ee9ce8c9e405c6be6b363f7081bb465f90cb00f54b' 'review-home-reverse-availability-39decd-v2-portable 3b37a033d16ea186eab35db5c6a9dd7fa250c1d8b3644092f6e16d1b5e7b092d'; do
+            read -r name digest <<< "$spec"
+            R="$P/$name"
+            (cd "$R"; printf '%s  SHA256SUMS\n' "$digest" | sha256sum -c -; sha256sum -c SHA256SUMS)
+            cp -a "$R/source-overlay/." "$Q/source/"
+          done
+          H="$Q/source/scripts/gramsetu-commercial-payment/actor-runtime-review/review-0255/browser-home.mjs"
+          printf '%s  %s\n' 665fec46bf5d2c40cfac62f0d9124572b8becbf7df6fa0436513727b2f98f2d6 "$H" | sha256sum -c -
+          R="$P/review-home-reveal-timing-39decd-portable"
+          (cd "$R"; echo "f2c14ece72540280935a0661d8412f5697c1f6a6178239b3470541602a179c63  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+          cp -a "$R/source-overlay/." "$Q/source/"
+          printf '%s  %s\n' 5f2fd1b8fcdcc72190bc727b5bc6c1a186dc25be80eaf1699561910c349dd4f2 "$H" | sha256sum -c -
+          (cd "$Q/source/gramsetu/marketplace/e2e"; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
+          cd "$Q/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          npm ci --ignore-scripts --no-audit --no-fund
+          GS_CLOSED_ROOT="$Q/extract/gramsetu/marketplace" node review-0255/verify.mjs

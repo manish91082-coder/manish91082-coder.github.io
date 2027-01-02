@@ -1,0 +1,4 @@
+8838d5d125a5921d7091bcec0d31a52f53201ae4abe01b7a95cc1eabecfda217  candidate-test-slot-reader.sql
+0c0be3f9de97577f4d1b2f8f5c2c697d27f973bb67987c14b129a3a3462e89a3  native-slot-hook.py
+b9d59db93e3d0d97e1e2601c48305719a8cbfe58063d8d29654a6bf4ee5077f8  run-candidate.mjs
+6c44bc080c45b6e97df000bbf703950ceabe5e65937b902b05748d6e59de0d43  README.md

@@ -1,0 +1,15 @@
+{
+  "name": "gramsetu-actor-runtime-review",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node --test core-contract.test.mjs native-acl.local-test.mjs parity.local.mjs allowlist-parity.local.mjs 0205-quota-v2-local-test.mjs",
+    "test:baseline": "node 0205-native-local-test.mjs",
+    "test:wiring-closed": "node 0206-native-closed-test.mjs",
+    "test:combined": "node combined-closed-and-synthetic.test.mjs"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4"
+  }
+}

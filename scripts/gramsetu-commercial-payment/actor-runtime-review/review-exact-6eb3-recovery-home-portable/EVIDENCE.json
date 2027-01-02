@@ -1,0 +1,54 @@
+{
+  "sourceSha": "6eb3f10a0b12686c86c6b6815a8db04aa4592bb6",
+  "treeSha": "f5058fa49b1e730d15738db0b643de56ae9a95f0",
+  "selectedSourceTarSha256": "e162419730f11ed08c34bed69a9d50af7a53a9adb5cd1bf5170134c66ef37539",
+  "archiveSha256": "9a1c7e816183effc46d3e89799bc287f1c0e46365551389aa4019227196cb429",
+  "closedManifestSha256": "c606473add93df2f2aadab5b4532fd7748be33d4941828164271ee7cda7922aa",
+  "closedSourceFiles": 145,
+  "closedArchiveFilesBeforeManifest": 145,
+  "buyerModuleSha256": "975659ee209c215b860d27641338563c545f25f7883bc1e3e3f7786f196dbeb2",
+  "mode": "LOCAL_DISPOSABLE_SIGNED_SYNTHETIC_ONLY",
+  "production_ready": false,
+  "deployable": false,
+  "recovery": {
+    "rc": 0,
+    "originalRawLogSha256": "6190e0286f5d1c978c34e0baac58a965b040c8d04e9e7825582177036209e58b",
+    "priorNativeQuoteRaceFailureLogSha256": "49136d83d7641692e76a61919d2226f0f474d165d6ef1850110ca0041308db94",
+    "assertions": [
+      "exact canonical 132 and review 0205–0246 compile/default closed",
+      "one canonical order, deliberately lost acknowledgement, fresh owner request-only readback",
+      "one canonical intent and verified simulated payment capture; lost acknowledgement, status-only known capture",
+      "foreign actor, amount, session, revocation deny",
+      "all joined changes rolled back; original signed 0231 packet-grant-return and issuer/nonce/replay/expiry denials passed; fixture100 full rollback"
+    ]
+  },
+  "homeCod": {
+    "rc": 0,
+    "originalRawLogSha256": "acf8d19e2a1823dc27fafed3c7c5ea45c38f1097e1e03afff27a2252d889a73c",
+    "assertions": [
+      "same exact source but separate producer/seller/buyer/courier/Finance fixture; actual canonical producer consent/custody",
+      "signed HOME explicit buyer checkout, separate seller accept, no raw grants",
+      "TEST COD independent signed intent, pack, offer, custody, collect/handover, immutable receipt, deposit, count, Finance; actual TEST_DISCREPANCY_OPEN then independent exact matching case TEST_MATCHED_NOT_SETTLED",
+      "atomic receipt/handover replay; COD complete rollback; no provider payment",
+      "separate canonical online TEST mock capture; full paid sealed pack, minimal assigned address, courier custody, exact proof, one delivered dispatch and capacity consume",
+      "owner receipt and separate reviewed seller/courier liabilities; no payout; wrong actor/role/amount/mode/revocation denied",
+      "return received at actual source center, quarantine, independent Finance/Ops mock refund and delivery allocation; correction review after allocated settlement, no automatic refund",
+      "full disposable fixture rollback"
+    ],
+    "skipped": [
+      "unrelated public disclosure browser (twice)",
+      "unrelated POS and browser stock dashboards; native custody verified",
+      "duplicate browser BUYER; signed actual browser buyer and native checkout covered separately",
+      "separate prior multi-order daily COD native proof; this lane exact same-order signed COD and independent Finance branches only",
+      "duplicate browser FULFILMENT; exact direct native paid online fulfillment, not the separate actual joined browser COD lane",
+      "unrelated alternate fee rule; earlier canonical fixture preserved"
+    ]
+  },
+  "limitations": [
+    "PGlite local disposable native SQL, scoped locally signed fixture sessions and local Chromium; not managed hosted identity or actual PostgreSQL17 server evidence",
+    "No real seller, stock, buyer identity, delivery address or customer data",
+    "No genuine Razorpay TEST merchant or provider network, no live payments, physical cash, real refund, bank transfer or payout",
+    "No hosting/protected/public release or flag activation; all original default closed gates remain",
+    "Separate E02–E09 fresh actor fixture and these HOME/COD and recovery fixtures must not be described as one fresh-actor chain."
+  ]
+}

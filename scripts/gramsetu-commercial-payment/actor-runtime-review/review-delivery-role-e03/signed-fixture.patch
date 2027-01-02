@@ -1,0 +1,78 @@
+--- increment-0227/actual-delivery.py
++++ increment-0227/actual-delivery.py
+@@ -126,6 +126,9 @@
+ VER='gs_ops_verifier_rpc';OPS='gs_ops_activator_rpc';keys={l:secrets.token_bytes(32) for l in (APP,VER,OPS)}
+ contract.update({
+ 'submit_city_commercial_delivery_enrollment':{'resource_kind':'enrollment_policy','resource_key':'p_policy_id'},'read_my_city_commercial_delivery_status':{'resource_kind':'self_list','resource_key':None},'approve_my_city_commercial_delivery_assignment':{'resource_kind':'assignment','resource_key':'p_assignment'},'act_my_city_commercial_enrollment_review':{'resource_kind':'assignment','resource_key':'p_assignment'},'issue_my_city_commercial_membership_document':{'resource_kind':'enrollment_document_policy','resource_key':'p_enrollment_id'},'read_my_city_commercial_membership_document':{'resource_kind':'document','resource_key':'p_document_id'},'list_my_city_commercial_membership_documents':{'resource_kind':'self_list','resource_key':None}})
++extra=json.loads((D.parent/'0210-operational-external-routes.json').read_text())
++for method in ('read_city_commercial_enrollment_policy','list_my_city_commercial_enrollment_review_work'):
++ contract[method]=extra[method]
+ try:
+  assert val('SELECT current_database()')=='gramsetu_stock_test_918273645abc'
+  db.execute('BEGIN ISOLATION LEVEL READ COMMITTED')
+@@ -140,7 +143,7 @@
+  for j,l in enumerate(actors):
+   allow=val('SELECT gramsetu_actor_private.effective_allowlist_sha(%s)',l)
+   lane_pins[l]={'key_id':'localkey'+str(j),'transport_review_sha256':digest('local transport'),'role_review_sha256':digest(l),'allowlist_sha256':allow,'key_sha256':hashlib.sha256(keys[l]).hexdigest() if l in keys else digest('issuer-no-hmac'),'actors':[str(x) for x in actors[l]]}
+- manifest={'mode':'test','profile_id':str(profid),'project':'synthetic-local','branch':'br-localfixture','database':val('SELECT current_database()'),'hostname':'ep-localreview.c-5.ap-southeast-1.aws.neon.tech','origin':'https://protected.example.invalid','auth_issuer':'https://ep-localreview.neonauth.c-5.ap-southeast-1.aws.neon.tech','auth_audience':'https://ep-localreview.neonauth.c-5.ap-southeast-1.aws.neon.tech','auth_base':'https://ep-localreview.neonauth.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_918273645abc/auth','source_sha':digest('local source')[:40],'archive_sha256':digest('local archive'),'deployment_id':'dpl_LOCALONLY','backend_binding_sha256':digest('local backend'),'offer_scope_id':str(offer_id),'pickup_slot_id':str(slot_id),'merchant_account_id':str(merchant_id),'provider_account_id':account,'max_quantity':1,'valid_from':now,'valid_until':until,'lanes':lane_pins}
++ manifest={'mode':'test','profile_id':str(profid),'project':'synthetic-local','branch':'br-localfixture','database':val('SELECT current_database()'),'hostname':'ep-localreview.c-5.ap-southeast-1.aws.neon.tech','origin':'https://protected.example.invalid','auth_issuer':'https://ep-localreview.neonauth.c-5.ap-southeast-1.aws.neon.tech','auth_audience':'https://ep-localreview.neonauth.c-5.ap-southeast-1.aws.neon.tech','auth_base':'https://ep-localreview.neonauth.c-5.ap-southeast-1.aws.neon.tech/gramsetu_stock_test_918273645abc/auth','source_sha':'9a8b83769c7b2040bcc2af29f41da68c66013416','archive_sha256':digest('local archive'),'deployment_id':'dpl_LOCALONLY','backend_binding_sha256':digest('local backend'),'offer_scope_id':str(offer_id),'pickup_slot_id':str(slot_id),'merchant_account_id':str(merchant_id),'provider_account_id':account,'max_quantity':1,'valid_from':now,'valid_until':until,'lanes':lane_pins}
+  def insert_profile(m,corrupt=False):
+   h=digest(jsoncanon(m));message='GS-TEST-PROFILE-v1|'+h+'|'+str(authority_ids[0])+'|'+str(authority_ids[1])
+   mac=[hmac.new(k,message.encode(),hashlib.sha256).hexdigest() for k in authority_keys]
+@@ -150,7 +153,10 @@
+  for l in [APP,VER,OPS]:
+   pin=lane_pins[l];db.execute("""INSERT INTO gramsetu_ops_private.lane_binding(lane,project_id,branch_id,database_name,deployment_id,key_id,key_material,transport_review_sha256,role_review_sha256,allowlist_sha256,valid_from,valid_until) VALUES(%s,%s,%s,%s,%s,%s,decode(%s,'hex'),%s,%s,%s,to_timestamp(%s),to_timestamp(%s))""",(l,manifest['project'],manifest['branch'],manifest['database'],manifest['deployment_id'],pin['key_id'],keys[l].hex(),pin['transport_review_sha256'],pin['role_review_sha256'],pin['allowlist_sha256'],now,until))
+ 
+- notice='GRAMSETU-REGISTRATION-PRIVACY-1.0';terms=digest('terms');privacy=digest('privacy')
++ notice='GRAMSETU-REGISTRATION-PRIVACY-1.0'
++ terms_text='केवल काल्पनिक परीक्षण: ग्रामसेतु डिलीवरी पार्टनर की स्वीकृत शर्तें। वास्तविक काम, माल या भुगतान सक्रिय नहीं।'
++ privacy_text='काल्पनिक निजता सूचना। वास्तविक पहचान या बैंक विवरण न दें।'
++ terms=hashlib.sha256(terms_text.encode()).hexdigest();privacy=hashlib.sha256(privacy_text.encode()).hexdigest()
+  policy=val("INSERT INTO marketplace.city_commercial_enrollment_policies(role,terms_version,terms_sha256,privacy_version,privacy_sha256,business_approval_sha256,effective_at,enabled) VALUES('DELIVERY','QA-DELIVERY-1',%s,%s,%s,%s,clock_timestamp(),true) RETURNING id",terms,notice,privacy,digest('approval'))
+  form={'application_type':'DELIVERY','schema_version':'gramsetu-registration/1.2','client_state':'SUBMITTED','organisation':{'organisation_type':'LOCAL_PARTNER','public_name':'QA delivery partner'},'applicant':{'representative_name':'QA synthetic driver'},'operating_site':{'site_name':'QA delivery base','village':'QA village','state':'Madhya Pradesh','district':'Ujjain','pincode':'456001'},'profile':{'partner_type':'DELIVERY'},'evidence':{'upload_status':'NOT_ENABLED_PRIVATE_EVIDENCE_REQUIRED'},'consent':{'notice_version':notice,'application_processing':True,'accuracy_declaration':True,'approval_boundary_acknowledged':True}}
+  consent={'privacy_notice_version':notice,'application_processing':True,'accuracy_declaration':True,'approval_boundary_acknowledged':True}
+@@ -159,27 +165,21 @@
+  assert rpc(applicant,APP,submit,args,role='DELIVERY',policy=policy,expire=True,error=('42501',)) is None
+  rpc(applicant,APP,submit,args,role='BUYER',policy=policy,error=('42501',))
+  rpc(applicant,APP,submit,args,role='DELIVERY',policy=policy,override={**args,'p_terms_sha256':digest('wrong')},error=('42501',))
+- eid=rpc(applicant,APP,submit,args,role='DELIVERY',policy=policy);assert rpc(applicant,APP,submit,args,role='DELIVERY',policy=policy)==eid
+- assert rpc(applicant,APP,read,{},role='DELIVERY')[0]['admission_id'] is None
+- assert rpc(outsider,APP,read,{},role='DELIVERY')==[]
+- docs={kind:val("INSERT INTO marketplace.city_commercial_membership_document_policies(enrollment_policy_id,kind,template_version,template_sha256,business_approval_sha256,enabled,effective_at,expires_at) VALUES(%s,%s,'QA-DELIVERY-DOC-1',%s,%s,true,clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id",policy,kind,digest(kind+' template'),digest(kind+' approval')) for kind in ('AGREEMENT_RECEIPT','ROLE_CARD','MEMBERSHIP_CERTIFICATE')}
+- def issueargs(k):return dict(p_enrollment_id=eid,p_document_policy_id=docs[k],p_request_id=uuid4(),p_confirmed=True)
+- agreement=rpc(applicant,APP,issue,issueargs('AGREEMENT_RECEIPT'),role='DELIVERY',policy=policy,aux=docs['AGREEMENT_RECEIPT']); assert rpc(applicant,APP,docread,{'p_document_id':agreement})['status']=='ACCEPTANCE_RECEIPT'
+- rpc(applicant,APP,issue,issueargs('ROLE_CARD'),role='DELIVERY',policy=policy,aux=docs['ROLE_CARD'],error=('55000',))
+- manifest_id=val("INSERT INTO marketplace.city_commercial_evidence_manifests(enrollment_id,manifest_sha256,private_storage_reference,expires_at) VALUES(%s,%s,%s,clock_timestamp()+interval '1 day') RETURNING id",eid,digest('manifest'),uuid4())
+- val("INSERT INTO marketplace.city_commercial_identity_proofs(enrollment_id,verified_user_id,identity_manifest_sha256,private_identity_reference,verified_at,expires_at) VALUES(%s,%s,%s,%s,clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id",eid,applicant,digest('identity'),uuid4())
+- ass=val("INSERT INTO marketplace.city_commercial_enrollment_review_assignments(enrollment_id,evidence_manifest_id,reviewer_id,operations_id,private_review_evidence_sha256,expires_at) VALUES(%s,%s,%s,%s,%s,clock_timestamp()+interval '1 day') RETURNING id",eid,manifest_id,verifier,ops,digest('review'))
+- r=lambda action:dict(p_assignment=ass,p_request_id=uuid4(),p_action=action,p_confirmed=True)
+- rpc(verifier,VER,act,r('ATTEST'));rpc(ops,OPS,act,r('BIND_PENDING'))
+- val("INSERT INTO marketplace.city_commercial_activation_site_reviews(enrollment_id,evidence_manifest_id,verifier_id,site_evidence_sha256,site_name,state,district,village,pincode,verified_at,expires_at) VALUES(%s,%s,%s,%s,'QA delivery base','Madhya Pradesh','Ujjain','QA village','456001',clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id",eid,manifest_id,verifier,digest('site'))
+- ap=dict(p_assignment=ass,p_request_id=uuid4(),p_confirmed=True)
+- rpc(ops,OPS,approve,ap,role='DELIVERY',error=('55000',));rpc(verifier,VER,approve,ap,role='DELIVERY',error=('42501',));rpc(ops,OPS,approve,{**ap,'p_assignment':uuid4()},role='DELIVERY',error=('42501',))
+- val("INSERT INTO marketplace.city_commercial_delivery_transport_reviews(enrollment_id,evidence_manifest_id,verifier_id,transport_mode,safety_training_evidence_sha256,applicable_document_review_sha256,motor_document_evidence_sha256,private_transport_reference,max_load_grams,max_daily_deliveries,max_route_km,verified_at,expires_at) VALUES(%s,%s,%s,'MOTOR_TWO_WHEELER',%s,%s,%s,%s,5000,10,15,clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id",eid,manifest_id,verifier,digest('safety'),digest('docs'),digest('motor docs'),uuid4())
+- result=rpc(ops,OPS,approve,ap,role='DELIVERY');assert result['home_delivery_active'] is False
+- assert result==rpc(ops,OPS,approve,ap,role='DELIVERY')
+- for kind in ('ROLE_CARD','MEMBERSHIP_CERTIFICATE'):
+-  doc=rpc(applicant,APP,issue,issueargs(kind),role='DELIVERY',policy=policy,aux=docs[kind]);m=rpc(applicant,APP,docread,{'p_document_id':doc});assert m['role']=='DELIVERY' and m['status']=='CURRENT_GRAMSETU_ROLE' and not m['official_government_credential'];assert rpc(outsider,APP,docread,{'p_document_id':doc}) is None
+- assert rpc(applicant,APP,read,{},role='DELIVERY')[0]['admission_current'] is True
+- print('PASS signed TEST typed delivery applicant replay, independent assigned verifier+Ops, admission only after exact transport/site/identity, private agreement/card/certificate, foreign/expired/wrong scope denials; no home activation')
+- admin();db.execute('ROLLBACK');assert val('SELECT count(*) FROM marketplace.city_commercial_delivery_admissions')==0;print('PASS all fixture state rolled back')
++
++ # Actual browser must submit and drive every permitted role mutation.
++ template_text={k:'केवल काल्पनिक परीक्षण · ग्रामसेतु डिलीवरी '+v+'। सरकारी प्रमाणपत्र या लाइसेंस नहीं; काम, नकद या भुगतान की मंज़ूरी नहीं।' for k,v in [('AGREEMENT_RECEIPT','समझौते की पावती'),('ROLE_CARD','भूमिका कार्ड'),('MEMBERSHIP_CERTIFICATE','सदस्यता प्रमाणपत्र')]}
++ docs={kind:val("INSERT INTO marketplace.city_commercial_membership_document_policies(enrollment_policy_id,kind,template_version,template_sha256,business_approval_sha256,enabled,effective_at,expires_at) VALUES(%s,%s,'QA-DELIVERY-DOC-1',%s,%s,true,clock_timestamp(),clock_timestamp()+interval '1 day') RETURNING id",policy,kind,hashlib.sha256(text.encode()).hexdigest(),digest(kind+' approval')) for kind,text in template_text.items()}
++ sys.path.insert(0,str(D.parent/'review-delivery-browser-native'))
++ from native_browser import exercise
++ eid,admission,docs_issued=exercise({'APPLICANT':applicant,'OUTSIDER':outsider,'VERIFIER':verifier,'OPS':ops},{'APP':APP,'VERIFIER':VER,'OPS':OPS},policy,terms_text,privacy_text,docs,template_text,form,consent,rpc,db,val,admin,digest)
++ assert val('SELECT count(*) FROM marketplace.city_commercial_delivery_admissions')==1
++ assert val('SELECT count(*) FROM marketplace.city_commercial_membership_documents')==3
++ assert val("SELECT count(*) FROM marketplace.audit_events WHERE action='CITY_COMMERCIAL_MEMBERSHIP_DOCUMENT_ISSUED'")==3
++ assert val('SELECT count(*) FROM marketplace.orders')==0 and val('SELECT count(*) FROM marketplace.payments')==0
++ assert val('SELECT gramsetu_actor_private.reviewed_actor_wiring() OR gramsetu_ops_private.reviewed_wiring() OR gramsetu_actor_private.live_core_cutover_enabled()') is False
++ db.execute("INSERT INTO gramsetu_test_private.profile_revocations(profile_id) VALUES(%s)",(profid,))
++ rpc(applicant,APP,read,{},role='DELIVERY',error=('42501','P0002'))
++ admin();db.execute('ROLLBACK')
++ assert val('SELECT count(*) FROM marketplace.city_commercial_delivery_admissions')==0 and val('SELECT count(*) FROM marketplace.city_commercial_membership_documents')==0 and val('SELECT count(*) FROM gramsetu_test_private.profiles')==0
++ print('PASS exact delivery browser/native rollback; zero admission, documents, profiles; no home route/service/payment activation')
+ finally:db.close()

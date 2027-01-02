@@ -1,0 +1,42 @@
+{
+  "archive_count": 155,
+  "archive_sha256": "a8322d45530938d203856967eddffa7efe4708fd25dfa1b103f3c27896cb413d",
+  "automated_home_wcag_widths": [
+    390,
+    1440
+  ],
+  "closed_widths": [
+    320,
+    390,
+    1440
+  ],
+  "deployment_ready": false,
+  "discovery_widths": [
+    320,
+    360,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "evidence_log_sha256": {
+    "address": "aa8569d99cf72af9d1e01331478281a8594c2d8bb2f4575bc5006d516eb26c8d",
+    "archive": "fe1a8dfbd94da11704305cadcb37865d09be5759bd0136cffeaba59461f4b042",
+    "closed": "e55240ccee0655d187241e7c7dc98e8df88e217a7af23973c76c4e2d8577aaa1",
+    "packaging": "ca4bfecbe2118804411449c02c16f3571024e7fb06b34fcd7c69c479d5c0941d"
+  },
+  "existing_historical_tests_preserved": true,
+  "independent_admission_verified": false,
+  "inventory_count": 2333,
+  "manifest_sha256": "2bbb9296a09f97661275e3c815b336230bf7d7dd33200a5e7bc99d6d2f94139a",
+  "null_flags": 43,
+  "packager_test_groups_passed": 3,
+  "saved_address_widths": [
+    1440,
+    390
+  ],
+  "source_count": 154,
+  "source_sha": "69760bb827be632bc938cfd7fbb9a1b1cfaf0719",
+  "source_tree": "990376f572c973b76eaeb9242a5af330c8f93450",
+  "version": "GS_V61_COMBINED_LOCAL_CLOSED_REVIEW_V1"
+}

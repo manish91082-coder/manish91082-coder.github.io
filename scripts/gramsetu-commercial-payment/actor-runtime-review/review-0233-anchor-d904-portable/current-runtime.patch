@@ -1,0 +1,41 @@
+--- a/scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0233/offer-box-preview.mjs
++++ b/scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0233/offer-box-preview.mjs
+@@ -21,6 +21,9 @@
+ }
+ function resultOK(v,scope){
+  if(!exact(v,['testOnly','base','offers','selected','checkoutAllowed'])||v.testOnly!==true||v.checkoutAllowed!==false||!(v.base===null||componentOK(v.base))||!Array.isArray(v.offers)||v.offers.length>6||!v.offers.every(optionOK)||new Set(v.offers.map(x=>x.handle)).size!==v.offers.length||v.offers.filter(x=>x.kind==='OFFER').length>3||v.offers.filter(x=>x.kind==='BOX').length>3||v.base===null&&v.offers.length!==0)return false;
++ // Canonical 0233 SQL emits the same public_quote(q) for the base and every
++ // campaign. Reject a misbound quote even when its own discount arithmetic is valid.
++ if(v.offers.some(x=>x.kind==='OFFER'&&JSON.stringify(canon(x.components[0]))!==JSON.stringify(canon(v.base))))return false;
+  return scope.action==='LIST'?v.selected===null:optionOK(v.selected)&&v.selected.handle===scope.handle&&v.selected.quoteHash===scope.quoteHash&&v.offers.some(x=>JSON.stringify(canon(x))===JSON.stringify(canon(v.selected)));
+ }
+ export function createOfferPreviewReader({enabled=false,pin,reviewPin,proofKey,connect,clock=Date.now}={}){
+--- a/scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0233/offer-box-preview.test.mjs
++++ b/scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0233/offer-box-preview.test.mjs
+@@ -45,3 +45,26 @@
+  assert.equal(reads,0);
+  for(const fresh of [null,{...actor,sessionId:'replacement_session'},{...actor,userId:u(9)},{...actor,expiresAtMs:clock()}]){let i=0;const h=createOfferPreviewHandler({enabled:true,pin,currentSession:async()=>i++===0?actor:fresh,readPreview:async()=>out,limitRequest:async()=>true,clock});assert.equal((await h(req())).status,403);}
+ });
++
++test('campaign quote must match exact current cart anchor on LIST and APPLY, including the handler boundary',async()=>{
++ const reordered=Object.fromEntries(Object.entries(base).reverse());
++ const keyOrderOnly={...offer,components:[reordered]};
++ assert.deepEqual(await native({res:{...out,result:{...result,offers:[keyOrderOnly]}}}).reader({...scope,signal:new AbortController().signal}),{...out,result:{...result,offers:[keyOrderOnly]}});
++ for(const component of [{...base,productName:'different SKU label'},{...base,unitMinor:2400,taxMinor:100},{...base,pickupMinor:400,taxMinor:100},{...base,unitMinor:2600,totalMinor:3100}]){
++  const mismatch={...offer,components:[component],baseMinor:component.totalMinor,previewMinor:component.totalMinor-offer.discountMinor};
++  const bad={...result,offers:[mismatch],selected:null};
++  const n=native({res:{...out,result:bad}});
++  assert.equal(await n.reader({...scope,signal:new AbortController().signal}),null);
++  assert.equal(n.calls.includes('COMMIT'),false);
++  const host=createOfferPreviewHandler({enabled:true,pin,currentSession:async()=>actor,readPreview:async()=>({...out,result:bad}),limitRequest:async()=>true,clock});
++  assert.equal((await host(req())).status,403);
++  const pick={...scope,action:'APPLY',handle:mismatch.handle,quoteHash:mismatch.quoteHash},chosen={authorized:true,...pick,result:{...bad,selected:mismatch}};
++  delete chosen.handle;delete chosen.quoteHash;
++  const a=native({input:pick,res:chosen});
++  assert.equal(await a.reader({...pick,signal:new AbortController().signal}),null);
++  const apply=createOfferPreviewHandler({enabled:true,pin,currentSession:async()=>actor,readPreview:async()=>chosen,action:'APPLY',limitRequest:async()=>true,clock});
++  assert.equal((await apply(req({body:{handle:offer.handle,quoteHash:offer.quoteHash,confirmed:true}}))).status,403);
++ }
++ // Boxes are distinct compositions, not campaign discounts: preserve valid box-only preview.
++ assert.deepEqual(await native({res:{...out,result:{...result,offers:[box]}}}).reader({...scope,signal:new AbortController().signal}),{...out,result:{...result,offers:[box]}});
++});

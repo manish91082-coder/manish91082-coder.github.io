@@ -1,0 +1,18 @@
+{
+  "base_source": "72975fa90604c6e550518d8f64f4971e88adb976",
+  "base_tree": "caf459d7ce14472e4fabc8337dc3ca220e65d72e",
+  "archive_sha256": "03f4b68e25f1123a061949b4ebf72acdfe92c4485059fa225192f58360e26fb7",
+  "closed_manifest_sha256": "23d9880cd9bf99dfc9dc12f34a92b9ec9db5a9bd5c8d2b3c3b83b117b5e09241",
+  "overlay_manifest_sha256": "bfe966f3dc9e650a7665f023f49b34fa9374752fe61f6397988663ee2c2250c2",
+  "native_browser_actual_rc": 0,
+  "log_sha256": "d95c5c5a6cd6a86c322049856c6688c247d490a53013beb08452a9db389619ea",
+  "scope": "actual local TLS original rich shell overlay + canonical signature-verified synthetic managed session + native disposable PGlite",
+  "evidence": [
+    "seller read-only, foreign empty",
+    "canonical close committed once; HTTP ACK withheld, UI unknown locked",
+    "fresh signed Ops mobile readback-only actual closed stock",
+    "independent seller lot unchanged, zero payment, full rollback",
+    "prior exact native failure/revoke/replay/stale sale coverage preserved"
+  ],
+  "actual_host_or_provider": false
+}

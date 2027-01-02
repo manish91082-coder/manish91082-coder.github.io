@@ -1,0 +1,21 @@
+{
+  "native": {
+    "historical_source": "72975fa90604c6e550518d8f64f4971e88adb976",
+    "archive_sha256": "03f4b68e25f1123a061949b4ebf72acdfe92c4485059fa225192f58360e26fb7",
+    "terminal_rc": 0,
+    "log_sha256": "820ebcaddbed50d8321a004da51486635120ff98f273c362b7546e24934c3f09"
+  },
+  "browser": {
+    "source": "77813e1d35cb6e5778e09ac3d8d9ad3f3db41d6d",
+    "archive_sha256": "6ced5b2a80d0218f4acd178ebc5949be728751160d4608f672840cebc6b3fedf",
+    "manifest_sha256": "bcf1dc33bc532455bf284603085c06bc9a1927534c5665d4aefa271a1c163ec2",
+    "mode": "synthetic modeled native, actual Chrome TLS",
+    "terminal_rc": 0,
+    "logs": {
+      "ROLLED_BACK": "698e697c616c5918d686868b318f56d6edfdf85ce2538ece4ae374b269732082",
+      "COMMITTED": "ae97a1a27af7f4c716a2cb8e2228a998b1ab2dad07e451ff26aa4cc7a27bbade"
+    }
+  },
+  "actual_host": false,
+  "live_payments": false
+}

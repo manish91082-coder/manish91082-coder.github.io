@@ -1,0 +1,85 @@
+--- a/gramsetu/marketplace/rich-city-shell.js
++++ b/gramsetu/marketplace/rich-city-shell.js
+@@ -115,7 +115,7 @@
+ export async function createRichCityShell(){
+  // Only reviewed new config is accepted by the manifest binding. Neither
+  // rejected config nor legacy direct transport may fall back to private APIs.
+- let audience='unavailable',cfg=null,current=null,binding=null,bindPending=null,artifactLoaders=null;
++ let audience='unavailable',cfg=null,current=null,binding=null,bindPending=null,bindPendingEpoch=-1,bindEpoch=0,artifactLoaders=null;
+  const opsUi=reviewedOpsUi(RICH_CITY_BUILD,RICH_CITY_OPS_UI_BUILD),catalogueStockUi=reviewedCatalogueStockUi(RICH_CITY_BUILD,RICH_CITY_CATALOGUE_STOCK_BUILD),packetUi=reviewedPacketUi(RICH_CITY_BUILD,RICH_CITY_PACKET_UI_BUILD),careUi=reviewedAftercare(RICH_CITY_BUILD,RICH_CITY_AFTERCARE_UI_BUILD),refundUi=reviewedRefundUi(RICH_CITY_BUILD,RICH_CITY_REFUND_UI_BUILD),collectionUi=reviewedCollectionUi(RICH_CITY_COLLECTION_UI_BUILD,RICH_CITY_BUILD);
+  let collectionClient=null,collectionMount=null,collectionHost=null,collectionKey=null,collectionPin='',checkoutPin='';try{if(collectionUi)collectionClient=createCollectionPageClient({origin:collectionUi.origin,mode:collectionUi.mode});}catch{}
+  let e08CashClient=null,e08SuccessorClient=null;
+@@ -233,8 +233,8 @@
+  const dashboardRoute=(p,n)=>n==='list_my_city_commercial_operations_work'?(p==='/workspace/seller/overview'?routeAllowed('private',n)&&!routeAllowed('aftercare',n):p==='/workspace/franchise/overview'&&routeAllowed('aftercare',n)):routeAllowed('operations',n);
+  const packetAllowed=p=>!!(packetUi&&privateAllowed()&&actorValid(current?.actor)&&packetRoutes.has(p)&&routeAllowed('operations','list_my_reviewed_packet_actions')&&routeAllowed('packet','action')&&typeof cfg.listApprovedStockPackets==='function'&&typeof cfg.actApprovedStockPacket==='function');
+  function disposePanel(){for(const x of homeMounts)x.dispose?.();homeMounts=[];panelMount?.dispose?.();panelMount=null;}
+- function clearPrivate(reason){
+-  serial++;checkoutPin='';collectionMount?.clearCheckout?.();disposePanel();packetPending=new Set();titleViews=new Map();e08CashClient=null;e08SuccessorClient=null;buyerMount?.dispose?.();buyerMount=null;buyerHost=null;current=null;cfg=null;artifactLoaders=null;financeSettlementClients=new Map();statementReaders=new Map();savedAddressReader=null;opsHealthReader=null;wishlistClient=null;opsWorkClient=null;mediaMetadataReader=null;opsAuditReader=null;trainingReceiptClient=null;opsSystemReader=null;opsAIReader=null;legacyMetadataReader=null;audience='unavailable';configureCityCommercialSupport({enabled:false});configureCityCommercialCatalogue({enabled:false});configureCityCommercialEnrollment({enabled:false});configureCityCommercialEnrollmentReview({enabled:false});configureCityCommercialMembershipDocuments({enabled:false});
++ function clearPrivate(reason,retainUnpublishedBind=false){
++  if(!retainUnpublishedBind)bindEpoch++;configureCityCommercialBuyer(null);serial++;checkoutPin='';collectionMount?.clearCheckout?.();disposePanel();packetPending=new Set();titleViews=new Map();e08CashClient=null;e08SuccessorClient=null;buyerMount?.dispose?.();buyerMount=null;buyerHost=null;current=null;cfg=null;artifactLoaders=null;financeSettlementClients=new Map();statementReaders=new Map();savedAddressReader=null;opsHealthReader=null;wishlistClient=null;opsWorkClient=null;mediaMetadataReader=null;opsAuditReader=null;trainingReceiptClient=null;opsSystemReader=null;opsAIReader=null;legacyMetadataReader=null;audience='unavailable';configureCityCommercialSupport({enabled:false});configureCityCommercialCatalogue({enabled:false});configureCityCommercialEnrollment({enabled:false});configureCityCommercialEnrollmentReview({enabled:false});configureCityCommercialMembershipDocuments({enabled:false});
+   // Clear credentials, receipts, custody proof and any private panel immediately,
+   // not only on the next RPC. No cached view is restored without fresh bind.
+   if(mountedHost?.isConnected){mountedHost.replaceChildren(node('p',reason==='private_request_denied'?'निजी रिकॉर्ड उपलब्ध नहीं हैं। अनुमति या खाते की स्थिति फिर जाँचें।':'खाते की स्थिति फिर जाँची जा रही है।',{role:'status'}));if(reason==='private_request_denied'){const retry=node('button','स्थिति फिर जाँचें',{class:'gs-action',type:'button'});retry.addEventListener('click',()=>window.dispatchEvent(new Event('gramsetu:staging-session-changed')));mountedHost.append(retry);}}
+@@ -249,12 +249,19 @@
+  window.addEventListener('focus',()=>{if(!document.hidden){clearPrivate();refresh();}});
+  window.addEventListener('pageshow',e=>{if(e.persisted){clearPrivate();refresh();}});
+  window.addEventListener('pagehide',()=>{clearPrivate();channel?.close();},{once:true});
+- try{binding=await (RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v8'?bindV8:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v7'?bindV7:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v6'?bindV6:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v5'?bindV5:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v4'?bindV4:bindV3)({config:RICH_CITY_BUILD,onClearPrivate:clearPrivate,localPaymentApproval:localBuild.RICH_CITY_LOCAL_TEST_PAYMENT_UI_BUILD??null});}catch{}
++ try{binding=await (RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v8'?bindV8:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v7'?bindV7:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v6'?bindV6:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v5'?bindV5:RICH_CITY_BUILD?.rpcMode==='same_origin_village_city_v4'?bindV4:bindV3)({config:RICH_CITY_BUILD,onClearPrivate:reason=>clearPrivate(reason,reason!=='private_request_denied'&&current===null&&!!bindPending),localPaymentApproval:localBuild.RICH_CITY_LOCAL_TEST_PAYMENT_UI_BUILD??null});}catch{}
+  async function ensureBinding(){
++  if(bindPending){
++   const previous=bindPending,previousEpoch=bindPendingEpoch,requestedEpoch=bindEpoch;
++   const completed=await previous;if(completed&&completed===current)return completed;
++   if(document.hidden||requestedEpoch!==bindEpoch||requestedEpoch<=previousEpoch)return null;
++   if(bindPending)return bindPending; // newer mount already started its fresh bind
++  }
+   if(current)return current;if(!binding)return null;
+-  if(!bindPending)bindPending=(async()=>{try{const v=await binding.bind();if(document.hidden)return null;current=v;audience=v.audience;cfg=v.config;if(cfg.enabled){const approval=reviewedBuild.RICH_CITY_SLOT_REPLACEMENT_UI_BUILD??null;let slotCfg=approval===null?{}:{slotReplacementEnabled:true};if(approval!==null&&v.audience==='protected'&&actorValid(v.actor)){try{slotCfg=await createSlotReplacementClient({build:RICH_CITY_BUILD,approval,actor:v.actor,getSession:v.config.getSession});}catch{}}let pickupRequestRecovery=null;const recoveryApproval=reviewedBuild.RICH_CITY_PICKUP_REQUEST_RECOVERY_UI_BUILD??null;if(recoveryApproval&&v.audience==='protected'&&actorValid(v.actor)){try{pickupRequestRecovery=await createPickupRequestRecoveryClient({build:RICH_CITY_BUILD,approval:recoveryApproval,actor:v.actor,getSession:v.config.getSession,isCurrent:()=>current===v&&!document.hidden});}catch{}}if(current!==v||document.hidden)return null;configureCityCommercialBuyer({...cfg,...slotCfg,pickupRequestRecovery,pickupCheckoutEnabled:checkoutReady(),pickupCheckoutSignInRequired:checkoutNeedsSignIn()});}
++  const attempt=bindEpoch;bindPendingEpoch=attempt;
++  const work=Promise.resolve().then(async()=>{try{const v=await binding.bind();if(attempt!==bindEpoch||document.hidden)return null;current=v;audience=v.audience;cfg=v.config;if(cfg.enabled){const approval=reviewedBuild.RICH_CITY_SLOT_REPLACEMENT_UI_BUILD??null;let slotCfg=approval===null?{}:{slotReplacementEnabled:true};if(approval!==null&&v.audience==='protected'&&actorValid(v.actor)){try{slotCfg=await createSlotReplacementClient({build:RICH_CITY_BUILD,approval,actor:v.actor,getSession:v.config.getSession});}catch{}}let pickupRequestRecovery=null;const recoveryApproval=reviewedBuild.RICH_CITY_PICKUP_REQUEST_RECOVERY_UI_BUILD??null;if(recoveryApproval&&v.audience==='protected'&&actorValid(v.actor)){try{pickupRequestRecovery=await createPickupRequestRecoveryClient({build:RICH_CITY_BUILD,approval:recoveryApproval,actor:v.actor,getSession:v.config.getSession,isCurrent:()=>current===v&&!document.hidden});}catch{}}if(attempt!==bindEpoch||current!==v||document.hidden)return null;configureCityCommercialBuyer({...cfg,...slotCfg,pickupRequestRecovery,pickupCheckoutEnabled:checkoutReady(),pickupCheckoutSignInRequired:checkoutNeedsSignIn()});}
+     if(opsUi&&v.audience==='protected'&&actorValid(v.actor)){
+-      try{const loaders=await createOperationalArtifactLoader({...opsUi.artifactConfig,sourceSha:RICH_CITY_BUILD.sourceSha,origin:RICH_CITY_BUILD.origin,mode:'test',expectedActor:v.actor,getSession:v.config.getSession});if(current===v&&!document.hidden)artifactLoaders=loaders;}catch{artifactLoaders=null;}
++      try{const loaders=await createOperationalArtifactLoader({...opsUi.artifactConfig,sourceSha:RICH_CITY_BUILD.sourceSha,origin:RICH_CITY_BUILD.origin,mode:'test',expectedActor:v.actor,getSession:v.config.getSession});if(current===v&&!document.hidden)artifactLoaders=loaders;}catch{if(attempt===bindEpoch&&current===v)artifactLoaders=null;}
+     }
+     if(reviewedBuild.RICH_CITY_FINANCE_SETTLEMENT_UI_BUILD&&v.audience==='protected'&&actorValid(v.actor)){const clients=new Map();try{const only=await createFinanceSettlementClient({build:RICH_CITY_BUILD,approval:reviewedBuild.RICH_CITY_FINANCE_SETTLEMENT_UI_BUILD,actor:v.actor,getSession:v.config.getSession});clients.set(only.path,only);}catch{}if(current===v&&!document.hidden)financeSettlementClients=clients;}
+     if(reviewedBuild.RICH_CITY_STATEMENT_UI_BUILD&&v.audience==='protected'&&actorValid(v.actor)){const readers=new Map();for(const role of statementRoutes.values()){try{readers.set(role,await createBeneficiaryStatementClient({build:RICH_CITY_BUILD,approval:reviewedBuild.RICH_CITY_STATEMENT_UI_BUILD,role,actor:v.actor,getSession:v.config.getSession}));}catch{}}if(current===v&&!document.hidden)statementReaders=readers;}
+@@ -273,8 +280,8 @@
+     if(reviewedBuild.RICH_CITY_OPS_SYSTEM_UI_BUILD&&v.audience==='protected'&&actorValid(v.actor)){try{const reader=await createOpsSystemClient({build:RICH_CITY_BUILD,approval:reviewedBuild.RICH_CITY_OPS_SYSTEM_UI_BUILD,actor:v.actor,getSession:v.config.getSession});if(current===v&&!document.hidden)opsSystemReader=reader;}catch{}}
+     if(reviewedBuild.RICH_CITY_OPS_AI_UI_BUILD&&v.audience==='protected'&&actorValid(v.actor)){try{const reader=await createOpsAIClient({build:RICH_CITY_BUILD,approval:reviewedBuild.RICH_CITY_OPS_AI_UI_BUILD,actor:v.actor,getSession:v.config.getSession});if(current===v&&!document.hidden)opsAIReader=reader;}catch{}}
+     if(reviewedBuild.RICH_CITY_LEGACY_METADATA_UI_BUILD&&v.audience==='protected'&&actorValid(v.actor)){try{const reader=await createLegacyImageMetadataClient({build:RICH_CITY_BUILD,approval:reviewedBuild.RICH_CITY_LEGACY_METADATA_UI_BUILD,actor:v.actor,getSession:v.config.getSession});if(current===v&&!document.hidden)legacyMetadataReader=reader;}catch{}}
+-    return current===v?v:null;}catch{clearPrivate();return null;}finally{bindPending=null;}})();
+-  return bindPending;
++    return attempt===bindEpoch&&current===v?v:null;}catch{if(attempt===bindEpoch)clearPrivate();return null;}finally{if(bindPending===work){bindPending=null;bindPendingEpoch=-1;}}});
++  bindPending=work;return work;
+  }
+  await ensureBinding();
+  function heading(host,title,detail){host.replaceChildren(node('h1',title),node('p',detail));}
+@@ -297,8 +304,8 @@
+  for(const [target,[,role,,label]] of e08Paths)if(id===role&&e08Allowed(target))card.append(link(target,label+' · नियंत्रित टेस्ट'));
+  if(id==='customer'&&e08RecoverAllowed())card.append(link(e08RecoveryPath,'पुराने अनिश्चित टेस्ट रिकॉर्ड की केवल पुष्टि'));
+  grid.append(card);}host.append(grid);}
+- async function mountOriginal(p,host){
+-  if(!host||p!==lastPath)return;mountedHost=host;await ensureBinding();if(!host.isConnected||p!==lastPath||document.hidden)return;const token=serial,active=()=>token===serial&&host.isConnected&&p===lastPath&&!document.hidden;for(const [path,client] of financeSettlementClients){if(!await client.check())financeSettlementClients.delete(path);}if(!active())return;if(p==='/workspaces'){titleViews=new Map();if(localBuild.RICH_CITY_FRANCHISE_TITLE_UI_BUILD&&current?.actor){const view=current;for(const path of titlePaths){const admitted=await titleAdmission(path,view);if(!active()||current!==view)return;if(admitted)titleViews.set(path,admitted);}}}
++ async function mountOriginal(p,host,reportMounted){
++  if(!host||p!==lastPath)return;mountedHost=host;const bound=await ensureBinding();if(bindPending||bound!==current||!host.isConnected||p!==lastPath||document.hidden)return;const token=serial,active=()=>!bindPending&&bound===current&&token===serial&&mountedHost===host&&host.isConnected&&p===lastPath&&!document.hidden;for(const [path,client] of financeSettlementClients){if(!await client.check())financeSettlementClients.delete(path);}if(!active())return;if(p==='/workspaces'){titleViews=new Map();if(localBuild.RICH_CITY_FRANCHISE_TITLE_UI_BUILD&&current?.actor){const view=current;for(const path of titlePaths){const admitted=await titleAdmission(path,view);if(!active()||current!==view)return;if(admitted)titleViews.set(path,admitted);}}}
+   try{
+   if(p==='/workspaces'||p==='/join'||p==='/franchise'){
+    heading(host,'GramSetu के कार्य क्षेत्र','हर भूमिका अलग सत्यापित अधिकारों से खुलेगी। आवेदन और कार्य अभी केवल स्वीकृत परीक्षण क्षमता में।');roleInfo(host);return;
+@@ -428,12 +435,13 @@
+    blocked(host,detail[1]+' की इस सुविधा का अलग सर्वर, पात्रता और ऑपरेशन सत्यापन बाकी है।');return;
+   }
+   blocked(host,'पंजीकरण और व्यवसाय सक्रियता की अलग जाँच बाकी है। जानकारी यहाँ से अनधिकृत रूप से नहीं ली जाएगी।');
+-  }finally{if(active())appendE08ToOriginal(host,p);}
++  }finally{if(active()){appendE08ToOriginal(host,p);if(active())reportMounted({token,view:bound,path:p,host});}}
+  }
+  async function mount(p,host){
+-  const token=serial;await mountOriginal(p,host);
+-  const view=current,scope=homeScopes[p],approval=reviewHomeApproval(RICH_CITY_BUILD,localBuild.RICH_CITY_HOME_READ_UI_BUILD,location.origin);
+-  const active=()=>token===serial&&p===lastPath&&host?.isConnected&&!document.hidden&&current===view&&privateAllowed()&&actorValid(view?.actor);
++  let mounted=null;await mountOriginal(p,host,value=>{mounted=value;});
++  if(!mounted||mounted.path!==p||mounted.host!==host)return;
++  const {token,view}=mounted,scope=homeScopes[p],approval=reviewHomeApproval(RICH_CITY_BUILD,localBuild.RICH_CITY_HOME_READ_UI_BUILD,location.origin);
++  const active=()=>!bindPending&&token===serial&&mountedHost===host&&p===lastPath&&host?.isConnected&&!document.hidden&&current===view&&privateAllowed()&&actorValid(view?.actor);
+   if(['/workspace/customer/orders','/workspace/seller/orders','/workspace/delivery/deliveries','/workspace/franchise/operations','/workspace/finance/settlements'].includes(p)&&localBuild.RICH_CITY_HOME_COD_TEST_UI_BUILD&&active()){
+    try{const section=node('section',null,{'data-rich-home-cod-test':'true','aria-label':'घर डिलीवरी का अलग नियंत्रित नकद परीक्षण'});host.append(section);
+     const m=await mountSignedHomeCod({panel:section,path:p,actor:view.actor,build:RICH_CITY_BUILD,approval:localBuild.RICH_CITY_HOME_COD_TEST_UI_BUILD,getSession:view.config.getSession,isCurrent:active});

@@ -1,0 +1,488 @@
+
+> gramsetu-marketplace-browser-qa@1.0.0 test
+> playwright test --config=playwright.config.cjs --list
+
+Listing tests:
+  [desktop-chromium] › city-catalogue-recovery.spec.cjs:3:1 › City catalogue read recovery is explicit, bounded and does not expose provider details
+  [desktop-chromium] › city-catalogue-recovery.spec.cjs:48:1 › City catalogue retry budget is exhausted without automatic retries
+  [desktop-chromium] › city-commercial-bag.spec.cjs:48:1 › default off, two in-memory items survive route mount and clear on account switch
+  [desktop-chromium] › city-commercial-bag.spec.cjs:56:1 › separate exact quote/terms, explicit confirmation, no charge, receipt and proof only packed owner
+  [desktop-chromium] › city-commercial-bag.spec.cjs:73:1 › unknown outcome requires explicit read then byte-identical retry, no new request
+  [desktop-chromium] › city-commercial-bag.spec.cjs:80:1 › incorrect artifact terms or malformed receipt never shows committed order
+  [desktop-chromium] › city-commercial-bag.spec.cjs:87:1 › actual disposable SQL bridge multi-item legal seller cart and exact fee receipt
+  [desktop-chromium] › city-commercial-catalogue-import.spec.cjs:19:1 › default off and role denial
+  [desktop-chromium] › city-commercial-catalogue-import.spec.cjs:20:1 › per-row validation, duplicate, invalid spreadsheet formula, explicit draft-only commit
+  [desktop-chromium] › city-commercial-catalogue-import.spec.cjs:26:1 › uncertain receipt reconciles same row without duplicate; account changes clear local input
+  [desktop-chromium] › city-commercial-catalogue-import.spec.cjs:30:1 › actual disposable bridge: two confirmed rows and unauthorized other account
+  [desktop-chromium] › city-commercial-enrollment-review.spec.cjs:18:1 › default off and exact reviewer explicit confirmation; no private keys
+  [desktop-chromium] › city-commercial-enrollment-review.spec.cjs:26:1 › Ops pending first, activate only after verified proof
+  [desktop-chromium] › city-commercial-enrollment-review.spec.cjs:30:1 › unknown response reconciles existing state without new write
+  [desktop-chromium] › city-commercial-evidence-intake.spec.cjs:25:1 › default off; owner only target and pending receipt, hash-only RPC
+  [desktop-chromium] › city-commercial-evidence-intake.spec.cjs:31:1 › unknown result recovered by owner receipt read without duplicate upload
+  [desktop-chromium] › city-commercial-evidence-intake.spec.cjs:34:1 › offline suspends explicit upload; no automatic replay
+  [desktop-chromium] › city-commercial-membership-documents.spec.cjs:26:1 › default-off and pending card/certificate never available
+  [desktop-chromium] › city-commercial-membership-documents.spec.cjs:30:1 › actual-shaped approved agreement receipt downloads safe printable HTML; owner switch clears
+  [desktop-chromium] › city-commercial-membership-documents.spec.cjs:41:1 › wrong approved artifacts refuse issuance; revoked card cannot be downloaded
+  [desktop-chromium] › city-commercial-membership-documents.spec.cjs:48:1 › immutable document metadata mismatches refuse preview and download
+  [desktop-chromium] › city-commercial-membership-documents.spec.cjs:60:1 › dedicated role document workspaces show and issue only that owner's selected role
+  [desktop-chromium] › city-commercial-public-disclosure.spec.cjs:23:1 › public business and exact offer fields, owner complaint private copy and no fake ack
+  [desktop-chromium] › city-commercial-public-disclosure.spec.cjs:28:1 › default off and missing/mismatched current approval fail closed
+  [desktop-chromium] › city-commercial-public-disclosure.spec.cjs:29:1 › officer acknowledgment requires explicit confirmation, denial not success
+  [desktop-chromium] › city-commercial-support.spec.cjs:32:1 › default-off and owner complaint with local-only image, history, account switch
+  [desktop-chromium] › city-commercial-support.spec.cjs:43:1 › unknown response no automatic retry, explicit fresh list and identical replay
+  [desktop-chromium] › city-commercial-support.spec.cjs:50:1 › Ops metadata only authorized staff and assigned support response
+  [desktop-chromium] › city-distributor-admission.spec.cjs:2:1 › protected synthetic distributor intake requires explicit terms, independent review and pending Operations admission
+  [desktop-chromium] › city-franchise-admission.spec.cjs:2:1 › protected synthetic franchise intake requires explicit terms, independent review and pending Operations admission
+  [desktop-chromium] › marketplace.spec.cjs:27:1 › Gaon Saathi collective written quote shows each farmer only their current terms
+  [desktop-chromium] › marketplace.spec.cjs:134:3 › launch catalogue placement › rule 65 paid-placement metadata does not change catalogue or search
+  [desktop-chromium] › marketplace.spec.cjs:181:1 › public shell, stylesheet, app, catalogue, manifest and service worker load
+  [desktop-chromium] › marketplace.spec.cjs:293:1 › 58-route browser acceptance: three divisions and all 55 district detail routes
+  [desktop-chromium] › marketplace.spec.cjs:321:1 › all six role workspaces render without pretending to authenticate
+  [desktop-chromium] › marketplace.spec.cjs:333:1 › all 47 workspace tabs use one canonical experience renderer
+  [desktop-chromium] › marketplace.spec.cjs:386:1 › all 47 workspace tabs expose named controls and explicit action contracts
+  [desktop-chromium] › marketplace.spec.cjs:466:1 › mobile workspace fields are tap-safe and reduced-motion preference is respected
+  [desktop-chromium] › marketplace.spec.cjs:492:1 › one demo journey connects producer, seller, operations, customer, partner and franchise workspaces
+  [desktop-chromium] › marketplace.spec.cjs:646:1 › legacy public application routes now resolve to the full registration wizard
+  [desktop-chromium] › marketplace.spec.cjs:658:1 › desktop keyboard search works and mobile viewport has no horizontal overflow
+  [desktop-chromium] › marketplace.spec.cjs:670:1 › global voice search starts only with on-device Hindi and discards the previous session
+  [desktop-chromium] › marketplace.spec.cjs:718:1 › local Hindi voice opens buyer routes and editable Gaon Saathi drafts
+  [desktop-chromium] › marketplace.spec.cjs:803:1 › institutional research drafts stay in the scoped Operations workspace
+  [desktop-chromium] › marketplace.spec.cjs:857:1 › reviewed pickup suggestions use only the current date, budget and preference
+  [desktop-chromium] › marketplace.spec.cjs:950:1 › test catalogue compares known pack units and reads the selected pack price locally
+  [desktop-chromium] › marketplace.spec.cjs:1022:1 › split pickup reads each portion in local Hindi without confirming checkout
+  [desktop-chromium] › marketplace.spec.cjs:1076:1 › private pickup ratings use on-device Hindi as an editable draft and discard speech on account change
+  [desktop-chromium] › marketplace.spec.cjs:1180:1 › read aloud declines remote and non-Hindi voices and cancels after leaving the page
+  [desktop-chromium] › marketplace.spec.cjs:1238:1 › Easy Mode can stop local Hindi guidance and ignores an older speech callback
+  [desktop-chromium] › marketplace.spec.cjs:1288:1 › home task buttons coexist with persistent shortcuts on narrow and desktop layouts
+  [desktop-chromium] › marketplace.spec.cjs:1321:1 › narrow Home starts the collections above the sticky shortcuts and keeps desktop order
+  [desktop-chromium] › marketplace.spec.cjs:1355:1 › P0 home links and persistent shortcuts click through on desktop and mobile
+  [desktop-chromium] › marketplace.spec.cjs:1386:1 › guest home guides follow the catalogue and open separate read-only Hindi pages
+  [desktop-chromium] › marketplace.spec.cjs:1429:1 › loopback screen pilot compares the Easy Mode link and rolls back without changing commerce
+  [desktop-chromium] › marketplace.spec.cjs:1501:1 › Easy Mode shows one task and shares the normal catalogue, cart and checkout gates
+  [desktop-chromium] › marketplace.spec.cjs:1562:3 › Easy Mode while catalogue loads › reloading an Easy Mode task keeps the keyboard on that task while the catalogue arrives
+  [desktop-chromium] › marketplace.spec.cjs:1603:1 › new local discovery stays separate from catalogue and shows only scoped server offers
+  [desktop-chromium] › marketplace.spec.cjs:1688:1 › Local Discovery returns to the same filtered catalogue without mixing results
+  [desktop-chromium] › marketplace.spec.cjs:1733:1 › pickup notice shows the selected channel preview before saving the buyer's choice
+  [desktop-chromium] › marketplace.spec.cjs:1815:1 › customer data requests require separate confirmation for the selected type and its owner receipt
+  [desktop-chromium] › marketplace.spec.cjs:1883:1 › City stock interest uses the exact PIN mapping and current test buyer
+  [desktop-chromium] › marketplace.spec.cjs:1979:3 › pilot pickup while catalogue loads › a PIN typed after reload stays focused when the catalogue arrives
+  [desktop-chromium] › marketplace.spec.cjs:2020:1 › guest pickup area checks accept Hindi and mixed PIN digits without an account
+  [desktop-chromium] › marketplace.spec.cjs:2056:1 › AI assistance, help, policy and verification pages render
+  [desktop-chromium] › marketplace.spec.cjs:2065:1 › accessibility audit evidence covers home, join, all five registration journeys and workspaces
+  [desktop-chromium] › marketplace.spec.cjs:2137:1 › V2.6 candidates appear in Operations with explicit decisions and working previews
+  [desktop-chromium] › marketplace.spec.cjs:2171:1 › an exact product image failure falls back to pending, never a generic illustration
+  [desktop-chromium] › marketplace.spec.cjs:2187:1 › all public, legacy, QA and V2.6 image assets are reachable and browser-decodable
+  [desktop-chromium] › marketplace.spec.cjs:2265:1 › all quarantined originals remain audit-only and every fallback retains display provenance
+  [desktop-chromium] › marketplace.spec.cjs:2328:1 › SKU-pending products show no guessed/category artwork and carry an honest pending state
+  [desktop-chromium] › marketplace.spec.cjs:2347:1 › Neon media manifest maps the stored concept only to its exact product ID
+  [desktop-chromium] › marketplace.spec.cjs:2377:1 › source-backed Hindi descriptions and evidence links are joined by exact product ID
+  [desktop-chromium] › marketplace.spec.cjs:2419:1 › consumer product cards use exact-SKU photos or honest pending states only
+  [desktop-chromium] › marketplace.spec.cjs:2465:1 › MP-0005 AI concept is exact-ID only and disclosure remains outside the image
+  [desktop-chromium] › marketplace.spec.cjs:2482:1 › example image disclosure supports keyboard and local Hindi without opening purchase
+  [desktop-chromium] › marketplace.spec.cjs:2539:1 › Alirajpur Mahua uses its own label-free concept and linked Hindi product evidence
+  [desktop-chromium] › marketplace.spec.cjs:2564:1 › product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 frame
+  [desktop-chromium] › marketplace.spec.cjs:2632:1 › regional reference photo credits show creator, source, licence and local identity gap
+  [desktop-chromium] › marketplace.spec.cjs:2666:1 › storefront image renderer release rotates the service-worker cache and precaches the updated bundle
+  [desktop-chromium] › marketplace.spec.cjs:2693:1 › a new worker precaches the active build over a warm HTTP asset cache
+  [desktop-chromium] › marketplace.spec.cjs:2748:1 › mutable marketplace JSON manifests revalidate network-first and fall back offline
+  [desktop-chromium] › marketplace.spec.cjs:2833:1 › catalogue images are precached and remain available offline outside the marketplace path
+  [desktop-chromium] › marketplace.spec.cjs:2914:1 › all five public registration journeys use mobile-readable inputs and 44px choice targets
+  [desktop-chromium] › marketplace.spec.cjs:2949:1 › offline workspace reload and navigation keep cached catalogue and MP reference data usable
+  [desktop-chromium] › marketplace.spec.cjs:2982:1 › rule 05 offline reference draft survives reconnect without an automatic commerce write
+  [desktop-chromium] › marketplace.spec.cjs:3020:1 › slow first-load network keeps navigation and a clear loading state visible
+  [desktop-chromium] › marketplace.spec.cjs:3050:1 › failed first catalogue load offers a persistent retry and recovers after refresh
+  [desktop-chromium] › marketplace.spec.cjs:3093:1 › optional image manifest failures do not block a usable Operations workspace
+  [desktop-chromium] › marketplace.spec.cjs:3119:1 › desktop and mobile layouts use the viewport efficiently without horizontal overflow
+  [desktop-chromium] › marketplace.spec.cjs:3167:1 › Operations image galleries show a shared fallback thumbnail once per source SKU
+  [desktop-chromium] › marketplace.spec.cjs:3205:1 › marketplace card information remains readable at desktop and mobile densities
+  [desktop-chromium] › marketplace.spec.cjs:3243:1 › every role tab opens a populated product-style screen
+  [desktop-chromium] › marketplace.spec.cjs:3262:1 › MP LGD master loads with complete district, development-block and sub-district mappings
+  [desktop-chromium] › marketplace.spec.cjs:3310:1 › all five registration journeys load MP districts and dependent block/tehsil master data
+  [desktop-chromium] › marketplace.spec.cjs:3340:1 › every customer, producer, seller, partner and franchise workspace receives MP locality defaults
+  [desktop-chromium] › marketplace.spec.cjs:3371:1 › owner admin master directory and franchise territory dashboards are populated and interactive
+  [desktop-chromium] › marketplace.spec.cjs:3413:1 › all 55 MP districts cascade exact LGD block and sub-district records in owner and franchise dashboards
+  [desktop-chromium] › marketplace.spec.cjs:3453:1 › mobile preview feedback remains clear of the fixed bottom navigation
+  [desktop-chromium] › marketplace.spec.cjs:3472:1 › compact owner dashboard keeps card density and avoids horizontal overflow
+  [desktop-chromium] › marketplace.spec.cjs:3500:1 › operations image review preserves 28 SKU records with unique shared-reference thumbnails
+  [desktop-chromium] › marketplace.spec.cjs:3540:1 › workspace registration starts with explicit required choices and district directory
+  [desktop-chromium] › marketplace.spec.cjs:3612:1 › utility navigation and regional default are present
+  [desktop-chromium] › marketplace.spec.cjs:3620:1 › GramSetu brand logo, approved palette and product photography appear on the real storefront
+  [desktop-chromium] › marketplace.spec.cjs:3663:1 › legacy 584-image Operations library searches, paginates and preserves unmatched SKUs
+  [desktop-chromium] › marketplace.spec.cjs:3848:1 › join hub exposes five independent registration links and each public route renders
+  [desktop-chromium] › marketplace.spec.cjs:3866:1 › Neon discovery catalogue is anonymous read-only, staged-only, and fails back to GitHub
+  [desktop-chromium] › marketplace.spec.cjs:3908:1 › Operations reviewer inbox is staging-only and delegates all decisions to role-gated RPCs
+  [desktop-chromium] › marketplace.spec.cjs:3945:1 › Neon staging Auth uses native Better Auth email-verification semantics
+  [desktop-chromium] › marketplace.spec.cjs:3964:1 › public application waits for the official MP master and populates Ujjain block choices
+  [desktop-chromium] › marketplace.spec.cjs:4002:3 › staging producer adds only reviewed on-device Hindi transcript to the draft
+  [desktop-chromium] › marketplace.spec.cjs:4082:3 › staging producer photo OCR stays local and adds only reviewed text
+  [desktop-chromium] › marketplace.spec.cjs:4002:3 › staging seller adds only reviewed on-device Hindi transcript to the draft
+  [desktop-chromium] › marketplace.spec.cjs:4082:3 › staging seller photo OCR stays local and adds only reviewed text
+  [desktop-chromium] › marketplace.spec.cjs:4002:3 › staging partner adds only reviewed on-device Hindi transcript to the draft
+  [desktop-chromium] › marketplace.spec.cjs:4082:3 › staging partner photo OCR stays local and adds only reviewed text
+  [desktop-chromium] › marketplace.spec.cjs:4002:3 › staging franchise adds only reviewed on-device Hindi transcript to the draft
+  [desktop-chromium] › marketplace.spec.cjs:4082:3 › staging franchise photo OCR stays local and adds only reviewed text
+  [desktop-chromium] › marketplace.spec.cjs:4136:1 › staging Delivery adds only reviewed and valid service PINs
+  [desktop-chromium] › marketplace.spec.cjs:4193:1 › staging Partner and Franchise keep shared capacity field drafts and pending voice separate
+  [desktop-chromium] › marketplace.spec.cjs:4248:1 › staging registration drafts autosave per account, restore step state, and demo-fill without accepting consent
+  [desktop-chromium] › marketplace.spec.cjs:4325:1 › all five application types support staging demo autofill, required-step navigation and reload resume
+  [desktop-chromium] › marketplace.spec.cjs:4393:1 › all five registration journeys validate every step and stay local-only
+  [desktop-chromium] › marketplace.spec.cjs:4440:1 › read-only applicant status integration is owner-scoped and exposes no form payload
+  [desktop-chromium] › marketplace.spec.cjs:4497:3 › Synthetic staging email verification › staging signup rejects an invalid dummy OTP and requires verification before password login
+  [desktop-chromium] › marketplace.spec.cjs:4599:1 › Producer workspace retries an empty staging lookup, restores intake after reload and hides it after sign-out
+  [desktop-chromium] › marketplace.spec.cjs:4652:1 › Producer staging stops retrying a failed intake read until Refresh
+  [desktop-chromium] › marketplace.spec.cjs:4707:1 › staging account switch isolates a pending registration and its receipt
+  [desktop-chromium] › marketplace.spec.cjs:4812:1 › staging reviewer controls submit decisions for the fictional intake
+  [desktop-chromium] › marketplace.spec.cjs:4827:1 › staging reviewer queue retries a missing SDK session with a fresh read
+  [desktop-chromium] › marketplace.spec.cjs:4873:1 › staging reviewer queue distinguishes a denied Data API session from sign-out
+  [desktop-chromium] › marketplace.spec.cjs:4899:1 › staging reviewer queue retries a denied read once for the same refreshed reviewer
+  [desktop-chromium] › marketplace.spec.cjs:4962:1 › staging reviewer queue discards a different session and waits for refresh
+  [desktop-chromium] › marketplace.spec.cjs:5016:1 › a denied decision clears the staging reviewer queue after role revocation
+  [desktop-chromium] › marketplace.spec.cjs:5036:1 › staging reviewer refreshes after conflicting evidence on a retried decision
+  [desktop-chromium] › marketplace.spec.cjs:5092:1 › staging reviewer controls stay unavailable to an ordinary applicant
+  [desktop-chromium] › marketplace.spec.cjs:5100:1 › workspace registration tabs open the same complete application wizards
+  [desktop-chromium] › marketplace.spec.cjs:5119:1 › compact marketplace layout restores tricolour stripe and five registration entry points
+  [desktop-chromium] › marketplace.spec.cjs:5136:1 › delivery partner vehicle-dependent compliance fields are conditional
+  [desktop-chromium] › marketplace.spec.cjs:5157:1 › local partner can select multiple vehicle types and preserves an array in its payload
+  [desktop-chromium] › marketplace.spec.cjs:5176:1 › franchise PINCODE territory requires requested PIN Codes only when selected
+  [desktop-chromium] › marketplace.spec.cjs:5194:1 › service district search preserves selected districts
+  [desktop-chromium] › marketplace.spec.cjs:5213:1 › registration payload schema is versioned for all five applicant types
+  [desktop-chromium] › marketplace.spec.cjs:5226:1 › all five registration forms expose every schema-required field and nested payload mapping
+  [desktop-chromium] › marketplace.spec.cjs:5264:1 › storefront category results paginate without losing their active filters
+  [desktop-chromium] › marketplace.spec.cjs:5282:1 › global catalogue search supports division and district filters with result paging
+  [desktop-chromium] › marketplace.spec.cjs:5302:1 › guest contextual references stay separate from exact search and do not change the bag
+  [desktop-chromium] › marketplace.spec.cjs:5349:1 › service-only catalogue records never appear as product search or district listings
+  [desktop-chromium] › marketplace.spec.cjs:5363:1 › district directory uses the official Narsinghpur spelling and exact-name counts
+  [desktop-chromium] › marketplace.spec.cjs:5377:1 › catalogue locality scope distinguishes district, cluster, regional, multi-location, pending and maker-bundle references
+  [desktop-chromium] › marketplace.spec.cjs:5395:1 › product detail application CTAs preserve the selected reference without asserting ownership
+  [desktop-chromium] › marketplace.spec.cjs:5416:1 › product detail exposes honest source provenance and its catalogue image
+  [desktop-chromium] › marketplace.spec.cjs:5443:1 › product detail makes missing source URLs explicit without suppressing owner-provided evidence
+  [desktop-chromium] › marketplace.spec.cjs:5455:1 › dated research evidence does not turn a product reference into a sellable listing
+  [desktop-chromium] › marketplace.spec.cjs:5472:1 › catalogue stock arrival guidance creates no alert, reservation or order
+  [desktop-chromium] › marketplace.spec.cjs:5501:3 › pending catalogue description › a research-pending reference shows no source evidence or sale offer
+  [desktop-chromium] › marketplace.spec.cjs:5525:1 › food references explain and read unverified allergen status without implying safety
+  [desktop-chromium] › marketplace.spec.cjs:5557:1 › catalogue image display has no rights-clearance or seller-photo gate
+  [desktop-chromium] › marketplace.spec.cjs:5570:1 › service-only catalogue reference does not gain a product detail listing
+  [desktop-chromium] › marketplace.spec.cjs:5578:1 › desktop homepage uses space efficiently and reveals category/product discovery earlier
+  [desktop-chromium] › marketplace.spec.cjs:5617:1 › premium homepage uses an editorial three-division catalogue photo stage
+  [desktop-chromium] › marketplace.spec.cjs:5629:1 › mobile homepage keeps all three discovery images in one compact readable strip
+  [desktop-chromium] › marketplace.spec.cjs:5668:1 › mobile masthead exposes search and retail typography remains readable
+  [desktop-chromium] › marketplace.spec.cjs:5682:1 › operations verification queue supports safe session-only review actions and audit events
+  [desktop-chromium] › marketplace.spec.cjs:5695:1 › operations catalogue moderation searches source references and adds a preview hold without editing source data
+  [desktop-chromium] › marketplace.spec.cjs:5710:1 › operations order and logistics scenarios support preview-only state transitions
+  [desktop-chromium] › marketplace.spec.cjs:5724:1 › operations finance and AI panels require human preview dispositions and show no fabricated amounts
+  [desktop-chromium] › marketplace.spec.cjs:5741:1 › operations review queues, exception paths, human dispositions, audit clear and reset are clickable
+  [desktop-chromium] › marketplace.spec.cjs:5799:1 › customer workspace wishlist and support previews update only session state
+  [desktop-chromium] › marketplace.spec.cjs:5815:1 › customer cart preview attaches to one cross-role demo lifecycle with read-only tracking, cancellation, return and support events
+  [desktop-chromium] › marketplace.spec.cjs:5935:1 › customer reference cart supports multi-item quantities, session persistence and non-submitted checkout review
+  [desktop-chromium] › marketplace.spec.cjs:5998:1 › catalogue cart add uses the shared catalogue while image manifests remain delayed
+  [desktop-chromium] › marketplace.spec.cjs:6037:1 › producer profile, product draft and verification checklist are interactive without approval
+  [desktop-chromium] › marketplace.spec.cjs:6056:1 › public Producer and Seller directories stay empty until consent, verification and publication gates pass
+  [desktop-chromium] › marketplace.spec.cjs:6075:1 › Producer and Seller local profile drafts remain unpublished and never appear in public directories
+  [desktop-chromium] › marketplace.spec.cjs:6109:1 › header exposes Producer and Seller directories as distinct public destinations
+  [desktop-chromium] › marketplace.spec.cjs:6123:1 › Producer and Seller public detail routes show not-published states and never reveal local drafts
+  [desktop-chromium] › marketplace.spec.cjs:6155:1 › legacy role resets replay isolated fixtures without clearing the shared journey or cart
+  [desktop-chromium] › marketplace.spec.cjs:6233:1 › seller product draft, synthetic inventory and order state transitions are clickable
+  [desktop-chromium] › marketplace.spec.cjs:6258:1 › listing queue fixture uses assigned sites, pages revisions and discards stale results
+  [desktop-chromium] › marketplace.spec.cjs:6313:1 › listing Seller fixture saves a correction and resubmits against the latest revision
+  [desktop-chromium] › marketplace.spec.cjs:6363:1 › listing verifier fixture opens and reviews only the selected revision
+  [desktop-chromium] › marketplace.spec.cjs:6438:1 › staging Producer review input stays in the shared listing draft and current account
+  [desktop-chromium] › marketplace.spec.cjs:6500:1 › Producer product-family draft and Seller review share one stable catalogue-linked demo ID
+  [desktop-chromium] › marketplace.spec.cjs:6679:1 › Producer source picker can find product references across the complete catalogue
+  [desktop-chromium] › marketplace.spec.cjs:6697:1 › a ready draft for another catalogue source cannot satisfy the active journey Seller transition
+  [desktop-chromium] › marketplace.spec.cjs:6747:1 › an unrelated incomplete Producer draft cannot rewind another product's Seller-reviewed journey
+  [desktop-chromium] › marketplace.spec.cjs:6794:1 › partner task lifecycle, proposed coverage and delivery handover checklist work in preview
+  [desktop-chromium] › marketplace.spec.cjs:6811:1 › franchise territory request and training progress never grant territory or commercial rights
+  [desktop-chromium] › marketplace.spec.cjs:6826:1 › Gaon Saathi Hindi assisted drafts review supplies and quotes locally
+  [desktop-chromium] › marketplace.spec.cjs:6895:1 › Gaon Saathi keeps keyboard focus above the bottom navigation
+  [desktop-chromium] › marketplace.spec.cjs:6935:1 › local Gaon Saathi fixture separates operator preparation from customer consent
+  [desktop-chromium] › marketplace.spec.cjs:7073:1 › Support requires explicit review and verifies the repair resolution read-back
+  [desktop-chromium] › marketplace.spec.cjs:7114:1 › local Hindi support triage handles scoped claims, retries and a stale queue
+  [desktop-chromium] › marketplace.spec.cjs:7233:1 › Hindi Operations shows synthetic notification escalation reasons without send controls
+  [desktop-chromium] › marketplace.spec.cjs:7313:1 › local transfer reconciliation hides obsolete rows and separates assigned sites
+  [desktop-chromium] › marketplace.spec.cjs:7367:1 › local transfer reconciliation pages through the assigned franchise site's records
+  [desktop-chromium] › marketplace.spec.cjs:7409:1 › local Operations hands off a return discrepancy once and clears the queue on account switch
+  [desktop-chromium] › marketplace.spec.cjs:7501:1 › assigned Support sees only return quantities and clears them on reassignment or account switch
+  [desktop-chromium] › marketplace.spec.cjs:7581:1 › Support shows only the selected private repair complaint and can dismiss it
+  [desktop-chromium] › marketplace.spec.cjs:7645:1 › Support clears other private ticket details on an explicit read denial
+  [desktop-chromium] › marketplace.spec.cjs:7720:1 › Operations looks up closed custody reconciliation by ticket and clears it on account switch
+  [desktop-chromium] › marketplace.spec.cjs:7789:1 › Gaon Saathi checkout reviews new terms, retries once and clears private details on switch
+  [desktop-chromium] › marketplace.spec.cjs:7996:1 › Gaon Saathi sandbox order reviews latest fees and recovers its reference after reload
+  [desktop-chromium] › marketplace.spec.cjs:8136:1 › Gaon Saathi pickup waitlist resumes after a busy panel or temporary outage
+  [desktop-chromium] › marketplace.spec.cjs:8223:1 › Gaon Saathi confirms the waitlist change from the buyer's read-back
+  [desktop-chromium] › marketplace.spec.cjs:8290:1 › Gaon Saathi clears stale buyer returns and revoked counter work
+  [desktop-chromium] › marketplace.spec.cjs:8368:1 › Gaon Saathi lifecycle shows role-scoped actions and clears order details on account switch
+  [desktop-chromium] › marketplace.spec.cjs:8558:1 › City role application documents clear immediately on a shared-browser account change
+  [desktop-chromium] › marketplace.spec.cjs:8626:1 › City checkout uses the catalogue comparison unit with the current quote price
+  [desktop-chromium] › marketplace.spec.cjs:8702:1 › City offer review keeps keyboard focus through an explicit choice and removal
+  [desktop-chromium] › marketplace.spec.cjs:8790:1 › Hindi franchise pickup rechecks changed fees and recovers a submitted order on retry
+  [desktop-chromium] › marketplace.spec.cjs:8908:1 › City counter checks the assigned handover before retrying after a lost response
+  [desktop-chromium] › marketplace.spec.cjs:8986:1 › City unpaid cancellation shows its impact and clears a stale action before retry
+  [desktop-chromium] › marketplace.spec.cjs:9067:1 › city pickup orders recover after reload and stay scoped to the signed-in buyer
+  [desktop-chromium] › marketplace.spec.cjs:9169:1 › city pickup window changes only after customer confirmation
+  [desktop-chromium] › marketplace.spec.cjs:9260:1 › city alternate pickup quote requires confirmation and preserves booking on failed move
+  [desktop-chromium] › marketplace.spec.cjs:9353:1 › city pickup return recovers after reload without exposing another buyer's return
+  [desktop-chromium] › marketplace.spec.cjs:9453:1 › buyer offer hub reads current pickup terms in local Hindi without selecting an offer
+  [desktop-chromium] › marketplace.spec.cjs:9524:1 › City seller Orders groups pending work by next action and opens the reviewed detail by keyboard
+  [desktop-chromium] › marketplace.spec.cjs:9583:1 › city return workspace scopes the seller reason and recovers an exact counter receipt
+  [desktop-chromium] › marketplace.spec.cjs:9678:1 › COD shift details and drafts clear when a different user opens the same workspace
+  [desktop-chromium] › marketplace.spec.cjs:9768:1 › pickup Finance keeps both directions distinct and clears amounts on account change
+  [desktop-chromium] › marketplace.spec.cjs:9823:1 › pickup Finance acknowledges only the current mismatch and verifies a newer matching statement
+  [desktop-chromium] › marketplace.spec.cjs:9900:1 › pickup Operations keeps route health separate and clears counts after access changes
+  [desktop-chromium] › marketplace.spec.cjs:9963:1 › wholesale RFQ keeps seller quotes private and compares them for the buyer
+  [desktop-chromium] › marketplace.spec.cjs:10043:1 › wholesale RFQ buyer records and recovers an inquiry without inviting sellers
+  [desktop-chromium] › marketplace.spec.cjs:10096:1 › wholesale RFQ Operations retains evidence without inviting a seller
+  [desktop-chromium] › marketplace.spec.cjs:10189:1 › wholesale RFQ seller inbox opens scoped details and clears a late page after account switch
+  [desktop-chromium] › marketplace.spec.cjs:10250:1 › Gaon Saathi pickup window changes only after buyer confirmation
+  [desktop-chromium] › marketplace.spec.cjs:10349:1 › Gaon Saathi buyer opens a replacement booking from the older receipt
+  [desktop-chromium] › marketplace.spec.cjs:10385:1 › Gaon Saathi buyer only replaces a booking after reviewing a separately confirmed checkout
+  [desktop-chromium] › marketplace.spec.cjs:10502:1 › Gaon Saathi buyer reviews rental outage replacement and cancellation separately
+  [desktop-chromium] › marketplace.spec.cjs:10575:1 › Gaon Saathi operator gets Hindi rental inspection errors at handover and return
+  [desktop-chromium] › marketplace.spec.cjs:10647:1 › Gaon Saathi buyer can dictate an editable repair complaint before submitting it
+  [desktop-chromium] › marketplace.spec.cjs:10756:1 › Gaon Saathi repair recovers a saved Support ticket after an interrupted response
+  [desktop-chromium] › marketplace.spec.cjs:10826:1 › Gaon Saathi repair shows both amounts and asks for new consent after a stale quote
+  [desktop-chromium] › marketplace.spec.cjs:10924:1 › repair Finance preserves keyboard focus during catalogue hydration and prevents denied amount replay
+  [desktop-chromium] › marketplace.spec.cjs:10966:1 › City disposable POS queue is atomic across tabs, idempotent and locked between accounts
+  [desktop-chromium] › marketplace.spec.cjs:11064:1 › City catalogue renders twelve bounded reviewed groups and selects an exact new variant
+  [desktop-chromium] › marketplace.spec.cjs:11098:1 › City catalogue rejects oversized or duplicated handoffs and retries only explicit reads
+  [mobile-chromium] › city-catalogue-recovery.spec.cjs:3:1 › City catalogue read recovery is explicit, bounded and does not expose provider details
+  [mobile-chromium] › city-catalogue-recovery.spec.cjs:48:1 › City catalogue retry budget is exhausted without automatic retries
+  [mobile-chromium] › city-commercial-bag.spec.cjs:48:1 › default off, two in-memory items survive route mount and clear on account switch
+  [mobile-chromium] › city-commercial-bag.spec.cjs:56:1 › separate exact quote/terms, explicit confirmation, no charge, receipt and proof only packed owner
+  [mobile-chromium] › city-commercial-bag.spec.cjs:73:1 › unknown outcome requires explicit read then byte-identical retry, no new request
+  [mobile-chromium] › city-commercial-bag.spec.cjs:80:1 › incorrect artifact terms or malformed receipt never shows committed order
+  [mobile-chromium] › city-commercial-bag.spec.cjs:87:1 › actual disposable SQL bridge multi-item legal seller cart and exact fee receipt
+  [mobile-chromium] › city-commercial-catalogue-import.spec.cjs:19:1 › default off and role denial
+  [mobile-chromium] › city-commercial-catalogue-import.spec.cjs:20:1 › per-row validation, duplicate, invalid spreadsheet formula, explicit draft-only commit
+  [mobile-chromium] › city-commercial-catalogue-import.spec.cjs:26:1 › uncertain receipt reconciles same row without duplicate; account changes clear local input
+  [mobile-chromium] › city-commercial-catalogue-import.spec.cjs:30:1 › actual disposable bridge: two confirmed rows and unauthorized other account
+  [mobile-chromium] › city-commercial-enrollment-review.spec.cjs:18:1 › default off and exact reviewer explicit confirmation; no private keys
+  [mobile-chromium] › city-commercial-enrollment-review.spec.cjs:26:1 › Ops pending first, activate only after verified proof
+  [mobile-chromium] › city-commercial-enrollment-review.spec.cjs:30:1 › unknown response reconciles existing state without new write
+  [mobile-chromium] › city-commercial-evidence-intake.spec.cjs:25:1 › default off; owner only target and pending receipt, hash-only RPC
+  [mobile-chromium] › city-commercial-evidence-intake.spec.cjs:31:1 › unknown result recovered by owner receipt read without duplicate upload
+  [mobile-chromium] › city-commercial-evidence-intake.spec.cjs:34:1 › offline suspends explicit upload; no automatic replay
+  [mobile-chromium] › city-commercial-membership-documents.spec.cjs:26:1 › default-off and pending card/certificate never available
+  [mobile-chromium] › city-commercial-membership-documents.spec.cjs:30:1 › actual-shaped approved agreement receipt downloads safe printable HTML; owner switch clears
+  [mobile-chromium] › city-commercial-membership-documents.spec.cjs:41:1 › wrong approved artifacts refuse issuance; revoked card cannot be downloaded
+  [mobile-chromium] › city-commercial-membership-documents.spec.cjs:48:1 › immutable document metadata mismatches refuse preview and download
+  [mobile-chromium] › city-commercial-membership-documents.spec.cjs:60:1 › dedicated role document workspaces show and issue only that owner's selected role
+  [mobile-chromium] › city-commercial-public-disclosure.spec.cjs:23:1 › public business and exact offer fields, owner complaint private copy and no fake ack
+  [mobile-chromium] › city-commercial-public-disclosure.spec.cjs:28:1 › default off and missing/mismatched current approval fail closed
+  [mobile-chromium] › city-commercial-public-disclosure.spec.cjs:29:1 › officer acknowledgment requires explicit confirmation, denial not success
+  [mobile-chromium] › city-commercial-support.spec.cjs:32:1 › default-off and owner complaint with local-only image, history, account switch
+  [mobile-chromium] › city-commercial-support.spec.cjs:43:1 › unknown response no automatic retry, explicit fresh list and identical replay
+  [mobile-chromium] › city-commercial-support.spec.cjs:50:1 › Ops metadata only authorized staff and assigned support response
+  [mobile-chromium] › city-distributor-admission.spec.cjs:2:1 › protected synthetic distributor intake requires explicit terms, independent review and pending Operations admission
+  [mobile-chromium] › city-franchise-admission.spec.cjs:2:1 › protected synthetic franchise intake requires explicit terms, independent review and pending Operations admission
+  [mobile-chromium] › marketplace.spec.cjs:27:1 › Gaon Saathi collective written quote shows each farmer only their current terms
+  [mobile-chromium] › marketplace.spec.cjs:134:3 › launch catalogue placement › rule 65 paid-placement metadata does not change catalogue or search
+  [mobile-chromium] › marketplace.spec.cjs:181:1 › public shell, stylesheet, app, catalogue, manifest and service worker load
+  [mobile-chromium] › marketplace.spec.cjs:293:1 › 58-route browser acceptance: three divisions and all 55 district detail routes
+  [mobile-chromium] › marketplace.spec.cjs:321:1 › all six role workspaces render without pretending to authenticate
+  [mobile-chromium] › marketplace.spec.cjs:333:1 › all 47 workspace tabs use one canonical experience renderer
+  [mobile-chromium] › marketplace.spec.cjs:386:1 › all 47 workspace tabs expose named controls and explicit action contracts
+  [mobile-chromium] › marketplace.spec.cjs:466:1 › mobile workspace fields are tap-safe and reduced-motion preference is respected
+  [mobile-chromium] › marketplace.spec.cjs:492:1 › one demo journey connects producer, seller, operations, customer, partner and franchise workspaces
+  [mobile-chromium] › marketplace.spec.cjs:646:1 › legacy public application routes now resolve to the full registration wizard
+  [mobile-chromium] › marketplace.spec.cjs:658:1 › desktop keyboard search works and mobile viewport has no horizontal overflow
+  [mobile-chromium] › marketplace.spec.cjs:670:1 › global voice search starts only with on-device Hindi and discards the previous session
+  [mobile-chromium] › marketplace.spec.cjs:718:1 › local Hindi voice opens buyer routes and editable Gaon Saathi drafts
+  [mobile-chromium] › marketplace.spec.cjs:803:1 › institutional research drafts stay in the scoped Operations workspace
+  [mobile-chromium] › marketplace.spec.cjs:857:1 › reviewed pickup suggestions use only the current date, budget and preference
+  [mobile-chromium] › marketplace.spec.cjs:950:1 › test catalogue compares known pack units and reads the selected pack price locally
+  [mobile-chromium] › marketplace.spec.cjs:1022:1 › split pickup reads each portion in local Hindi without confirming checkout
+  [mobile-chromium] › marketplace.spec.cjs:1076:1 › private pickup ratings use on-device Hindi as an editable draft and discard speech on account change
+  [mobile-chromium] › marketplace.spec.cjs:1180:1 › read aloud declines remote and non-Hindi voices and cancels after leaving the page
+  [mobile-chromium] › marketplace.spec.cjs:1238:1 › Easy Mode can stop local Hindi guidance and ignores an older speech callback
+  [mobile-chromium] › marketplace.spec.cjs:1288:1 › home task buttons coexist with persistent shortcuts on narrow and desktop layouts
+  [mobile-chromium] › marketplace.spec.cjs:1321:1 › narrow Home starts the collections above the sticky shortcuts and keeps desktop order
+  [mobile-chromium] › marketplace.spec.cjs:1355:1 › P0 home links and persistent shortcuts click through on desktop and mobile
+  [mobile-chromium] › marketplace.spec.cjs:1386:1 › guest home guides follow the catalogue and open separate read-only Hindi pages
+  [mobile-chromium] › marketplace.spec.cjs:1429:1 › loopback screen pilot compares the Easy Mode link and rolls back without changing commerce
+  [mobile-chromium] › marketplace.spec.cjs:1501:1 › Easy Mode shows one task and shares the normal catalogue, cart and checkout gates
+  [mobile-chromium] › marketplace.spec.cjs:1562:3 › Easy Mode while catalogue loads › reloading an Easy Mode task keeps the keyboard on that task while the catalogue arrives
+  [mobile-chromium] › marketplace.spec.cjs:1603:1 › new local discovery stays separate from catalogue and shows only scoped server offers
+  [mobile-chromium] › marketplace.spec.cjs:1688:1 › Local Discovery returns to the same filtered catalogue without mixing results
+  [mobile-chromium] › marketplace.spec.cjs:1733:1 › pickup notice shows the selected channel preview before saving the buyer's choice
+  [mobile-chromium] › marketplace.spec.cjs:1815:1 › customer data requests require separate confirmation for the selected type and its owner receipt
+  [mobile-chromium] › marketplace.spec.cjs:1883:1 › City stock interest uses the exact PIN mapping and current test buyer
+  [mobile-chromium] › marketplace.spec.cjs:1979:3 › pilot pickup while catalogue loads › a PIN typed after reload stays focused when the catalogue arrives
+  [mobile-chromium] › marketplace.spec.cjs:2020:1 › guest pickup area checks accept Hindi and mixed PIN digits without an account
+  [mobile-chromium] › marketplace.spec.cjs:2056:1 › AI assistance, help, policy and verification pages render
+  [mobile-chromium] › marketplace.spec.cjs:2065:1 › accessibility audit evidence covers home, join, all five registration journeys and workspaces
+  [mobile-chromium] › marketplace.spec.cjs:2137:1 › V2.6 candidates appear in Operations with explicit decisions and working previews
+  [mobile-chromium] › marketplace.spec.cjs:2171:1 › an exact product image failure falls back to pending, never a generic illustration
+  [mobile-chromium] › marketplace.spec.cjs:2187:1 › all public, legacy, QA and V2.6 image assets are reachable and browser-decodable
+  [mobile-chromium] › marketplace.spec.cjs:2265:1 › all quarantined originals remain audit-only and every fallback retains display provenance
+  [mobile-chromium] › marketplace.spec.cjs:2328:1 › SKU-pending products show no guessed/category artwork and carry an honest pending state
+  [mobile-chromium] › marketplace.spec.cjs:2347:1 › Neon media manifest maps the stored concept only to its exact product ID
+  [mobile-chromium] › marketplace.spec.cjs:2377:1 › source-backed Hindi descriptions and evidence links are joined by exact product ID
+  [mobile-chromium] › marketplace.spec.cjs:2419:1 › consumer product cards use exact-SKU photos or honest pending states only
+  [mobile-chromium] › marketplace.spec.cjs:2465:1 › MP-0005 AI concept is exact-ID only and disclosure remains outside the image
+  [mobile-chromium] › marketplace.spec.cjs:2482:1 › example image disclosure supports keyboard and local Hindi without opening purchase
+  [mobile-chromium] › marketplace.spec.cjs:2539:1 › Alirajpur Mahua uses its own label-free concept and linked Hindi product evidence
+  [mobile-chromium] › marketplace.spec.cjs:2564:1 › product image manifest v2 is exact-SKU only, unique and fixed to a 4:3 frame
+  [mobile-chromium] › marketplace.spec.cjs:2632:1 › regional reference photo credits show creator, source, licence and local identity gap
+  [mobile-chromium] › marketplace.spec.cjs:2666:1 › storefront image renderer release rotates the service-worker cache and precaches the updated bundle
+  [mobile-chromium] › marketplace.spec.cjs:2693:1 › a new worker precaches the active build over a warm HTTP asset cache
+  [mobile-chromium] › marketplace.spec.cjs:2748:1 › mutable marketplace JSON manifests revalidate network-first and fall back offline
+  [mobile-chromium] › marketplace.spec.cjs:2833:1 › catalogue images are precached and remain available offline outside the marketplace path
+  [mobile-chromium] › marketplace.spec.cjs:2914:1 › all five public registration journeys use mobile-readable inputs and 44px choice targets
+  [mobile-chromium] › marketplace.spec.cjs:2949:1 › offline workspace reload and navigation keep cached catalogue and MP reference data usable
+  [mobile-chromium] › marketplace.spec.cjs:2982:1 › rule 05 offline reference draft survives reconnect without an automatic commerce write
+  [mobile-chromium] › marketplace.spec.cjs:3020:1 › slow first-load network keeps navigation and a clear loading state visible
+  [mobile-chromium] › marketplace.spec.cjs:3050:1 › failed first catalogue load offers a persistent retry and recovers after refresh
+  [mobile-chromium] › marketplace.spec.cjs:3093:1 › optional image manifest failures do not block a usable Operations workspace
+  [mobile-chromium] › marketplace.spec.cjs:3119:1 › desktop and mobile layouts use the viewport efficiently without horizontal overflow
+  [mobile-chromium] › marketplace.spec.cjs:3167:1 › Operations image galleries show a shared fallback thumbnail once per source SKU
+  [mobile-chromium] › marketplace.spec.cjs:3205:1 › marketplace card information remains readable at desktop and mobile densities
+  [mobile-chromium] › marketplace.spec.cjs:3243:1 › every role tab opens a populated product-style screen
+  [mobile-chromium] › marketplace.spec.cjs:3262:1 › MP LGD master loads with complete district, development-block and sub-district mappings
+  [mobile-chromium] › marketplace.spec.cjs:3310:1 › all five registration journeys load MP districts and dependent block/tehsil master data
+  [mobile-chromium] › marketplace.spec.cjs:3340:1 › every customer, producer, seller, partner and franchise workspace receives MP locality defaults
+  [mobile-chromium] › marketplace.spec.cjs:3371:1 › owner admin master directory and franchise territory dashboards are populated and interactive
+  [mobile-chromium] › marketplace.spec.cjs:3413:1 › all 55 MP districts cascade exact LGD block and sub-district records in owner and franchise dashboards
+  [mobile-chromium] › marketplace.spec.cjs:3453:1 › mobile preview feedback remains clear of the fixed bottom navigation
+  [mobile-chromium] › marketplace.spec.cjs:3472:1 › compact owner dashboard keeps card density and avoids horizontal overflow
+  [mobile-chromium] › marketplace.spec.cjs:3500:1 › operations image review preserves 28 SKU records with unique shared-reference thumbnails
+  [mobile-chromium] › marketplace.spec.cjs:3540:1 › workspace registration starts with explicit required choices and district directory
+  [mobile-chromium] › marketplace.spec.cjs:3612:1 › utility navigation and regional default are present
+  [mobile-chromium] › marketplace.spec.cjs:3620:1 › GramSetu brand logo, approved palette and product photography appear on the real storefront
+  [mobile-chromium] › marketplace.spec.cjs:3663:1 › legacy 584-image Operations library searches, paginates and preserves unmatched SKUs
+  [mobile-chromium] › marketplace.spec.cjs:3848:1 › join hub exposes five independent registration links and each public route renders
+  [mobile-chromium] › marketplace.spec.cjs:3866:1 › Neon discovery catalogue is anonymous read-only, staged-only, and fails back to GitHub
+  [mobile-chromium] › marketplace.spec.cjs:3908:1 › Operations reviewer inbox is staging-only and delegates all decisions to role-gated RPCs
+  [mobile-chromium] › marketplace.spec.cjs:3945:1 › Neon staging Auth uses native Better Auth email-verification semantics
+  [mobile-chromium] › marketplace.spec.cjs:3964:1 › public application waits for the official MP master and populates Ujjain block choices
+  [mobile-chromium] › marketplace.spec.cjs:4002:3 › staging producer adds only reviewed on-device Hindi transcript to the draft
+  [mobile-chromium] › marketplace.spec.cjs:4082:3 › staging producer photo OCR stays local and adds only reviewed text
+  [mobile-chromium] › marketplace.spec.cjs:4002:3 › staging seller adds only reviewed on-device Hindi transcript to the draft
+  [mobile-chromium] › marketplace.spec.cjs:4082:3 › staging seller photo OCR stays local and adds only reviewed text
+  [mobile-chromium] › marketplace.spec.cjs:4002:3 › staging partner adds only reviewed on-device Hindi transcript to the draft
+  [mobile-chromium] › marketplace.spec.cjs:4082:3 › staging partner photo OCR stays local and adds only reviewed text
+  [mobile-chromium] › marketplace.spec.cjs:4002:3 › staging franchise adds only reviewed on-device Hindi transcript to the draft
+  [mobile-chromium] › marketplace.spec.cjs:4082:3 › staging franchise photo OCR stays local and adds only reviewed text
+  [mobile-chromium] › marketplace.spec.cjs:4136:1 › staging Delivery adds only reviewed and valid service PINs
+  [mobile-chromium] › marketplace.spec.cjs:4193:1 › staging Partner and Franchise keep shared capacity field drafts and pending voice separate
+  [mobile-chromium] › marketplace.spec.cjs:4248:1 › staging registration drafts autosave per account, restore step state, and demo-fill without accepting consent
+  [mobile-chromium] › marketplace.spec.cjs:4325:1 › all five application types support staging demo autofill, required-step navigation and reload resume
+  [mobile-chromium] › marketplace.spec.cjs:4393:1 › all five registration journeys validate every step and stay local-only
+  [mobile-chromium] › marketplace.spec.cjs:4440:1 › read-only applicant status integration is owner-scoped and exposes no form payload
+  [mobile-chromium] › marketplace.spec.cjs:4497:3 › Synthetic staging email verification › staging signup rejects an invalid dummy OTP and requires verification before password login
+  [mobile-chromium] › marketplace.spec.cjs:4599:1 › Producer workspace retries an empty staging lookup, restores intake after reload and hides it after sign-out
+  [mobile-chromium] › marketplace.spec.cjs:4652:1 › Producer staging stops retrying a failed intake read until Refresh
+  [mobile-chromium] › marketplace.spec.cjs:4707:1 › staging account switch isolates a pending registration and its receipt
+  [mobile-chromium] › marketplace.spec.cjs:4812:1 › staging reviewer controls submit decisions for the fictional intake
+  [mobile-chromium] › marketplace.spec.cjs:4827:1 › staging reviewer queue retries a missing SDK session with a fresh read
+  [mobile-chromium] › marketplace.spec.cjs:4873:1 › staging reviewer queue distinguishes a denied Data API session from sign-out
+  [mobile-chromium] › marketplace.spec.cjs:4899:1 › staging reviewer queue retries a denied read once for the same refreshed reviewer
+  [mobile-chromium] › marketplace.spec.cjs:4962:1 › staging reviewer queue discards a different session and waits for refresh
+  [mobile-chromium] › marketplace.spec.cjs:5016:1 › a denied decision clears the staging reviewer queue after role revocation
+  [mobile-chromium] › marketplace.spec.cjs:5036:1 › staging reviewer refreshes after conflicting evidence on a retried decision
+  [mobile-chromium] › marketplace.spec.cjs:5092:1 › staging reviewer controls stay unavailable to an ordinary applicant
+  [mobile-chromium] › marketplace.spec.cjs:5100:1 › workspace registration tabs open the same complete application wizards
+  [mobile-chromium] › marketplace.spec.cjs:5119:1 › compact marketplace layout restores tricolour stripe and five registration entry points
+  [mobile-chromium] › marketplace.spec.cjs:5136:1 › delivery partner vehicle-dependent compliance fields are conditional
+  [mobile-chromium] › marketplace.spec.cjs:5157:1 › local partner can select multiple vehicle types and preserves an array in its payload
+  [mobile-chromium] › marketplace.spec.cjs:5176:1 › franchise PINCODE territory requires requested PIN Codes only when selected
+  [mobile-chromium] › marketplace.spec.cjs:5194:1 › service district search preserves selected districts
+  [mobile-chromium] › marketplace.spec.cjs:5213:1 › registration payload schema is versioned for all five applicant types
+  [mobile-chromium] › marketplace.spec.cjs:5226:1 › all five registration forms expose every schema-required field and nested payload mapping
+  [mobile-chromium] › marketplace.spec.cjs:5264:1 › storefront category results paginate without losing their active filters
+  [mobile-chromium] › marketplace.spec.cjs:5282:1 › global catalogue search supports division and district filters with result paging
+  [mobile-chromium] › marketplace.spec.cjs:5302:1 › guest contextual references stay separate from exact search and do not change the bag
+  [mobile-chromium] › marketplace.spec.cjs:5349:1 › service-only catalogue records never appear as product search or district listings
+  [mobile-chromium] › marketplace.spec.cjs:5363:1 › district directory uses the official Narsinghpur spelling and exact-name counts
+  [mobile-chromium] › marketplace.spec.cjs:5377:1 › catalogue locality scope distinguishes district, cluster, regional, multi-location, pending and maker-bundle references
+  [mobile-chromium] › marketplace.spec.cjs:5395:1 › product detail application CTAs preserve the selected reference without asserting ownership
+  [mobile-chromium] › marketplace.spec.cjs:5416:1 › product detail exposes honest source provenance and its catalogue image
+  [mobile-chromium] › marketplace.spec.cjs:5443:1 › product detail makes missing source URLs explicit without suppressing owner-provided evidence
+  [mobile-chromium] › marketplace.spec.cjs:5455:1 › dated research evidence does not turn a product reference into a sellable listing
+  [mobile-chromium] › marketplace.spec.cjs:5472:1 › catalogue stock arrival guidance creates no alert, reservation or order
+  [mobile-chromium] › marketplace.spec.cjs:5501:3 › pending catalogue description › a research-pending reference shows no source evidence or sale offer
+  [mobile-chromium] › marketplace.spec.cjs:5525:1 › food references explain and read unverified allergen status without implying safety
+  [mobile-chromium] › marketplace.spec.cjs:5557:1 › catalogue image display has no rights-clearance or seller-photo gate
+  [mobile-chromium] › marketplace.spec.cjs:5570:1 › service-only catalogue reference does not gain a product detail listing
+  [mobile-chromium] › marketplace.spec.cjs:5578:1 › desktop homepage uses space efficiently and reveals category/product discovery earlier
+  [mobile-chromium] › marketplace.spec.cjs:5617:1 › premium homepage uses an editorial three-division catalogue photo stage
+  [mobile-chromium] › marketplace.spec.cjs:5629:1 › mobile homepage keeps all three discovery images in one compact readable strip
+  [mobile-chromium] › marketplace.spec.cjs:5668:1 › mobile masthead exposes search and retail typography remains readable
+  [mobile-chromium] › marketplace.spec.cjs:5682:1 › operations verification queue supports safe session-only review actions and audit events
+  [mobile-chromium] › marketplace.spec.cjs:5695:1 › operations catalogue moderation searches source references and adds a preview hold without editing source data
+  [mobile-chromium] › marketplace.spec.cjs:5710:1 › operations order and logistics scenarios support preview-only state transitions
+  [mobile-chromium] › marketplace.spec.cjs:5724:1 › operations finance and AI panels require human preview dispositions and show no fabricated amounts
+  [mobile-chromium] › marketplace.spec.cjs:5741:1 › operations review queues, exception paths, human dispositions, audit clear and reset are clickable
+  [mobile-chromium] › marketplace.spec.cjs:5799:1 › customer workspace wishlist and support previews update only session state
+  [mobile-chromium] › marketplace.spec.cjs:5815:1 › customer cart preview attaches to one cross-role demo lifecycle with read-only tracking, cancellation, return and support events
+  [mobile-chromium] › marketplace.spec.cjs:5935:1 › customer reference cart supports multi-item quantities, session persistence and non-submitted checkout review
+  [mobile-chromium] › marketplace.spec.cjs:5998:1 › catalogue cart add uses the shared catalogue while image manifests remain delayed
+  [mobile-chromium] › marketplace.spec.cjs:6037:1 › producer profile, product draft and verification checklist are interactive without approval
+  [mobile-chromium] › marketplace.spec.cjs:6056:1 › public Producer and Seller directories stay empty until consent, verification and publication gates pass
+  [mobile-chromium] › marketplace.spec.cjs:6075:1 › Producer and Seller local profile drafts remain unpublished and never appear in public directories
+  [mobile-chromium] › marketplace.spec.cjs:6109:1 › header exposes Producer and Seller directories as distinct public destinations
+  [mobile-chromium] › marketplace.spec.cjs:6123:1 › Producer and Seller public detail routes show not-published states and never reveal local drafts
+  [mobile-chromium] › marketplace.spec.cjs:6155:1 › legacy role resets replay isolated fixtures without clearing the shared journey or cart
+  [mobile-chromium] › marketplace.spec.cjs:6233:1 › seller product draft, synthetic inventory and order state transitions are clickable
+  [mobile-chromium] › marketplace.spec.cjs:6258:1 › listing queue fixture uses assigned sites, pages revisions and discards stale results
+  [mobile-chromium] › marketplace.spec.cjs:6313:1 › listing Seller fixture saves a correction and resubmits against the latest revision
+  [mobile-chromium] › marketplace.spec.cjs:6363:1 › listing verifier fixture opens and reviews only the selected revision
+  [mobile-chromium] › marketplace.spec.cjs:6438:1 › staging Producer review input stays in the shared listing draft and current account
+  [mobile-chromium] › marketplace.spec.cjs:6500:1 › Producer product-family draft and Seller review share one stable catalogue-linked demo ID
+  [mobile-chromium] › marketplace.spec.cjs:6679:1 › Producer source picker can find product references across the complete catalogue
+  [mobile-chromium] › marketplace.spec.cjs:6697:1 › a ready draft for another catalogue source cannot satisfy the active journey Seller transition
+  [mobile-chromium] › marketplace.spec.cjs:6747:1 › an unrelated incomplete Producer draft cannot rewind another product's Seller-reviewed journey
+  [mobile-chromium] › marketplace.spec.cjs:6794:1 › partner task lifecycle, proposed coverage and delivery handover checklist work in preview
+  [mobile-chromium] › marketplace.spec.cjs:6811:1 › franchise territory request and training progress never grant territory or commercial rights
+  [mobile-chromium] › marketplace.spec.cjs:6826:1 › Gaon Saathi Hindi assisted drafts review supplies and quotes locally
+  [mobile-chromium] › marketplace.spec.cjs:6895:1 › Gaon Saathi keeps keyboard focus above the bottom navigation
+  [mobile-chromium] › marketplace.spec.cjs:6935:1 › local Gaon Saathi fixture separates operator preparation from customer consent
+  [mobile-chromium] › marketplace.spec.cjs:7073:1 › Support requires explicit review and verifies the repair resolution read-back
+  [mobile-chromium] › marketplace.spec.cjs:7114:1 › local Hindi support triage handles scoped claims, retries and a stale queue
+  [mobile-chromium] › marketplace.spec.cjs:7233:1 › Hindi Operations shows synthetic notification escalation reasons without send controls
+  [mobile-chromium] › marketplace.spec.cjs:7313:1 › local transfer reconciliation hides obsolete rows and separates assigned sites
+  [mobile-chromium] › marketplace.spec.cjs:7367:1 › local transfer reconciliation pages through the assigned franchise site's records
+  [mobile-chromium] › marketplace.spec.cjs:7409:1 › local Operations hands off a return discrepancy once and clears the queue on account switch
+  [mobile-chromium] › marketplace.spec.cjs:7501:1 › assigned Support sees only return quantities and clears them on reassignment or account switch
+  [mobile-chromium] › marketplace.spec.cjs:7581:1 › Support shows only the selected private repair complaint and can dismiss it
+  [mobile-chromium] › marketplace.spec.cjs:7645:1 › Support clears other private ticket details on an explicit read denial
+  [mobile-chromium] › marketplace.spec.cjs:7720:1 › Operations looks up closed custody reconciliation by ticket and clears it on account switch
+  [mobile-chromium] › marketplace.spec.cjs:7789:1 › Gaon Saathi checkout reviews new terms, retries once and clears private details on switch
+  [mobile-chromium] › marketplace.spec.cjs:7996:1 › Gaon Saathi sandbox order reviews latest fees and recovers its reference after reload
+  [mobile-chromium] › marketplace.spec.cjs:8136:1 › Gaon Saathi pickup waitlist resumes after a busy panel or temporary outage
+  [mobile-chromium] › marketplace.spec.cjs:8223:1 › Gaon Saathi confirms the waitlist change from the buyer's read-back
+  [mobile-chromium] › marketplace.spec.cjs:8290:1 › Gaon Saathi clears stale buyer returns and revoked counter work
+  [mobile-chromium] › marketplace.spec.cjs:8368:1 › Gaon Saathi lifecycle shows role-scoped actions and clears order details on account switch
+  [mobile-chromium] › marketplace.spec.cjs:8558:1 › City role application documents clear immediately on a shared-browser account change
+  [mobile-chromium] › marketplace.spec.cjs:8626:1 › City checkout uses the catalogue comparison unit with the current quote price
+  [mobile-chromium] › marketplace.spec.cjs:8702:1 › City offer review keeps keyboard focus through an explicit choice and removal
+  [mobile-chromium] › marketplace.spec.cjs:8790:1 › Hindi franchise pickup rechecks changed fees and recovers a submitted order on retry
+  [mobile-chromium] › marketplace.spec.cjs:8908:1 › City counter checks the assigned handover before retrying after a lost response
+  [mobile-chromium] › marketplace.spec.cjs:8986:1 › City unpaid cancellation shows its impact and clears a stale action before retry
+  [mobile-chromium] › marketplace.spec.cjs:9067:1 › city pickup orders recover after reload and stay scoped to the signed-in buyer
+  [mobile-chromium] › marketplace.spec.cjs:9169:1 › city pickup window changes only after customer confirmation
+  [mobile-chromium] › marketplace.spec.cjs:9260:1 › city alternate pickup quote requires confirmation and preserves booking on failed move
+  [mobile-chromium] › marketplace.spec.cjs:9353:1 › city pickup return recovers after reload without exposing another buyer's return
+  [mobile-chromium] › marketplace.spec.cjs:9453:1 › buyer offer hub reads current pickup terms in local Hindi without selecting an offer
+  [mobile-chromium] › marketplace.spec.cjs:9524:1 › City seller Orders groups pending work by next action and opens the reviewed detail by keyboard
+  [mobile-chromium] › marketplace.spec.cjs:9583:1 › city return workspace scopes the seller reason and recovers an exact counter receipt
+  [mobile-chromium] › marketplace.spec.cjs:9678:1 › COD shift details and drafts clear when a different user opens the same workspace
+  [mobile-chromium] › marketplace.spec.cjs:9768:1 › pickup Finance keeps both directions distinct and clears amounts on account change
+  [mobile-chromium] › marketplace.spec.cjs:9823:1 › pickup Finance acknowledges only the current mismatch and verifies a newer matching statement
+  [mobile-chromium] › marketplace.spec.cjs:9900:1 › pickup Operations keeps route health separate and clears counts after access changes
+  [mobile-chromium] › marketplace.spec.cjs:9963:1 › wholesale RFQ keeps seller quotes private and compares them for the buyer
+  [mobile-chromium] › marketplace.spec.cjs:10043:1 › wholesale RFQ buyer records and recovers an inquiry without inviting sellers
+  [mobile-chromium] › marketplace.spec.cjs:10096:1 › wholesale RFQ Operations retains evidence without inviting a seller
+  [mobile-chromium] › marketplace.spec.cjs:10189:1 › wholesale RFQ seller inbox opens scoped details and clears a late page after account switch
+  [mobile-chromium] › marketplace.spec.cjs:10250:1 › Gaon Saathi pickup window changes only after buyer confirmation
+  [mobile-chromium] › marketplace.spec.cjs:10349:1 › Gaon Saathi buyer opens a replacement booking from the older receipt
+  [mobile-chromium] › marketplace.spec.cjs:10385:1 › Gaon Saathi buyer only replaces a booking after reviewing a separately confirmed checkout
+  [mobile-chromium] › marketplace.spec.cjs:10502:1 › Gaon Saathi buyer reviews rental outage replacement and cancellation separately
+  [mobile-chromium] › marketplace.spec.cjs:10575:1 › Gaon Saathi operator gets Hindi rental inspection errors at handover and return
+  [mobile-chromium] › marketplace.spec.cjs:10647:1 › Gaon Saathi buyer can dictate an editable repair complaint before submitting it
+  [mobile-chromium] › marketplace.spec.cjs:10756:1 › Gaon Saathi repair recovers a saved Support ticket after an interrupted response
+  [mobile-chromium] › marketplace.spec.cjs:10826:1 › Gaon Saathi repair shows both amounts and asks for new consent after a stale quote
+  [mobile-chromium] › marketplace.spec.cjs:10924:1 › repair Finance preserves keyboard focus during catalogue hydration and prevents denied amount replay
+  [mobile-chromium] › marketplace.spec.cjs:10966:1 › City disposable POS queue is atomic across tabs, idempotent and locked between accounts
+  [mobile-chromium] › marketplace.spec.cjs:11064:1 › City catalogue renders twelve bounded reviewed groups and selects an exact new variant
+  [mobile-chromium] › marketplace.spec.cjs:11098:1 › City catalogue rejects oversized or duplicated handoffs and retries only explicit reads
+Total: 482 tests in 11 files

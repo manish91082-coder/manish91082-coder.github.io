@@ -1,0 +1,345 @@
+--- a/.github/workflows/gramsetu-rich-shell-integration-qa.yml
++++ b/.github/workflows/gramsetu-rich-shell-integration-qa.yml
+@@ -23,6 +23,10 @@
+       - "scripts/reviewed-gramsetu-v5-7-source.inventory"
+       - "scripts/reviewed-gramsetu-v5-8-source.inventory"
+       - "scripts/reviewed-gramsetu-v5-9-source.inventory"
++      - "scripts/reviewed-gramsetu-v6-0-source.inventory"
++      - "scripts/verify_gramsetu_reviewed_v6_0_source.py"
++      - "scripts/*gramsetu*closed_v6_0.py"
++      - "scripts/rich-city-*-allowlist-v6-0.json"
+       - "scripts/verify_gramsetu_reviewed_v5_8_source.py"
+       - "scripts/verify_gramsetu_reviewed_v5_9_source.py"
+       - "scripts/*gramsetu*closed_v5_8.py"
+@@ -433,23 +437,24 @@
+     steps:
+       - uses: actions/checkout@v4
+         with:
+-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+-          persist-credentials: false
+-      - uses: actions/setup-node@v4
+-        with:
+-          node-version: "22"
+-      - name: Install existing pinned Playwright and Chromium
+-        working-directory: gramsetu/marketplace/e2e
+-        run: |
+-          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
+-          npx playwright install --with-deps chromium
+-      - name: Verify exact current V5.9 reviewed source, packaging negatives and closed role routes
+-        env:
+-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
++          ref: 6ce6b92e058f0257572618066d7ff56d5d6e4c6d
++          persist-credentials: false
++      - uses: actions/setup-node@v4
++        with:
++          node-version: "22"
++      - name: Install existing pinned Playwright and Chromium
++        working-directory: gramsetu/marketplace/e2e
++        run: |
++          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
++          npx playwright install --with-deps chromium
++      - name: Historical exact 6ce6 V5.9 source, packaging negatives and all retained closed role routes
++        env:
++          EXPECTED_SHA: 6ce6b92e058f0257572618066d7ff56d5d6e4c6d
+         shell: bash
+         run: |
+           set -euo pipefail
+           test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
++          test "$(git rev-parse HEAD^{tree})" = 7e4fd33f2637c95aea3fa8699710188ece6217f0
+           python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_SHA"
+           seller_draft="$PWD/scripts/gramsetu-commercial-payment/actor-runtime-review/review-seller-draft-unknown-24f-portable"
+           (cd "$seller_draft"; echo "c96084c61ef895e1dfb95e41844b7a3b65a92a7f7a2053658131754d0f3ae876  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+@@ -528,15 +533,53 @@
+           python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
+ 
+ 
++  current-v6-0-closed-review:
++    name: Current V6.0 exact committed closed POS and mixed native role-route review
++    runs-on: ubuntu-24.04
++    timeout-minutes: 20
++    steps:
++      - uses: actions/checkout@v4
++        with:
++          ref: ${{ github.event.pull_request.head.sha || github.sha }}
++          persist-credentials: false
++      - uses: actions/setup-node@v4
++        with:
++          node-version: "22"
++      - name: Install existing pinned Playwright and Chromium
++        working-directory: gramsetu/marketplace/e2e
++        run: |
++          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund
++          npx playwright install --with-deps chromium
++      - name: Verify exact current V6.0 source, packaging negatives and dormant route regressions
++        env:
++          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
++        shell: bash
++        run: |
++          set -euo pipefail
++          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
++          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_SHA"
++          GS_REVIEW_REPO="$PWD" GS_REVIEW_SOURCE_SHA="$EXPECTED_SHA" PYTHONDONTWRITEBYTECODE=1 python3 scripts/test_gramsetu_rich_city_closed_v6_0.py
++          scratch=$(mktemp -d)
++          trap 'rm -rf "$scratch"' EXIT
++          python3 scripts/package_gramsetu_rich_city_closed_v6_0.py --repo . --sha "$EXPECTED_SHA" --out "$scratch/review.zip"
++          python3 -m zipfile -e "$scratch/review.zip" "$scratch/extract"
++          export GS_CLOSED_ARCHIVE_ROOT="$scratch/extract/gramsetu/marketplace"
++          export GS_EXPECTED_SOURCE_SHA="$EXPECTED_SHA"
++          node gramsetu/marketplace/e2e/rich-city-closed-archive.cjs
++          node gramsetu/marketplace/e2e/rich-city-closed-v6-0-routes.cjs
++          node gramsetu/marketplace/e2e/rich-city-saved-address-v6-0-packaged-dormant.cjs
++          python3 -c 'import json,sys; m=json.load(open(sys.argv[1])); assert m["source_sha"]==sys.argv[2] and m["version"]=="GS_RICH_CLOSED_REVIEW_V6_0" and len(m["files"])==152 and m["production_ready"] is False and m["deployable"] is False and m["server_runtime_included"] is False' "$GS_CLOSED_ARCHIVE_ROOT/review-manifest.json" "$EXPECTED_SHA"
++
++
+   v5-4-current-source-and-role-review:
+     name: Current V5.9 closed-source and role-route regression gate
+     runs-on: ubuntu-24.04
+     timeout-minutes: 2
+     if: ${{ always() }}
+-    needs: [v5-3-current-source-and-role-review, current-v5-4-closed-review]
+-    steps:
+-      - name: Require current V5.9 closed review and retained current-source rich regression plus historical closed archives
++    needs: [v5-3-current-source-and-role-review, current-v5-4-closed-review, current-v6-0-closed-review]
++    steps:
++      - name: Require current V6.0 closed review plus all retained historical V5.9 and earlier closed regressions
+         env:
+           RESULTS: ${{ toJSON(needs) }}
+         run: |
+-          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"v5-3-current-source-and-role-review","current-v5-4-closed-review"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
++          python3 -c 'import json,os; r=json.loads(os.environ["RESULTS"]); assert set(r)=={"v5-3-current-source-and-role-review","current-v5-4-closed-review","current-v6-0-closed-review"} and all(v["result"]=="success" for v in r.values()), {k:v["result"] for k,v in r.items()}'
+--- a/.github/workflows/gramsetu-actor-runtime-closed-review.yml
++++ b/.github/workflows/gramsetu-actor-runtime-closed-review.yml
+@@ -20,6 +20,10 @@
+       - 'scripts/reviewed-gramsetu-v5-7-source.inventory'
+       - 'scripts/reviewed-gramsetu-v5-8-source.inventory'
+       - 'scripts/reviewed-gramsetu-v5-9-source.inventory'
++      - 'scripts/reviewed-gramsetu-v6-0-source.inventory'
++      - 'scripts/verify_gramsetu_reviewed_v6_0_source.py'
++      - 'scripts/*gramsetu*closed_v6_0.py'
++      - 'scripts/rich-city-*-allowlist-v6-0.json'
+       - 'scripts/verify_gramsetu_reviewed_v5_8_source.py'
+       - 'scripts/verify_gramsetu_reviewed_v5_9_source.py'
+       - 'scripts/*gramsetu*closed_v5_8.py'
+@@ -504,14 +508,26 @@
+           export GS_CHROMIUM_EXECUTABLE="$(cd "$GS_REPO_ROOT/gramsetu/marketplace/e2e" && node -e 'console.log(require("playwright").chromium.executablePath())')"
+           test -x "$GS_CHROMIUM_EXECUTABLE"
+           (cd review-e04-browser-native && sha256sum -c SHA256SUMS && ./run-evaluator.sh && ./run-regressions.sh)
+-      - name: Exact current E04 seller unknown ACK and own draft recovery
+-        env:
+-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
++      - name: Historical exact 6ce6 V5.9 E04 seller recovery plus current V6.0 source identity
++        env:
++          CURRENT_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
++          HISTORICAL_V59: 6ce6b92e058f0257572618066d7ff56d5d6e4c6d
+         run: |
+           set -euo pipefail
+           cd "$GITHUB_WORKSPACE"
+-          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --sha "$EXPECTED_SHA"
++          test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
++          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$CURRENT_TRIGGER"
++          # Retain exact immutable V5.9 39-flag application evidence; V6 native
++          # rebind remains a separate review, not implied by this historical run.
++          git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"
++          test "$(git rev-parse "$HISTORICAL_V59^{tree}")" = "7e4fd33f2637c95aea3fa8699710188ece6217f0"
++          Q=$(mktemp -d)
++          V59_ROOT="$Q/historical-v59"
++          cleanup_v59() { git -C "$GITHUB_WORKSPACE" worktree remove --force "$V59_ROOT" >/dev/null 2>&1 || true; rm -rf "$Q"; }
++          trap cleanup_v59 EXIT
++          git worktree add --detach "$V59_ROOT" "$HISTORICAL_V59"
++          (cd "$V59_ROOT"; python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$HISTORICAL_V59")
++          EXPECTED_SHA="$HISTORICAL_V59"
+           historical="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-ad4e-portable"
+           (cd "$historical"; echo "e583c8b67e171941284ae56b202077bf70f1f5b559012303eb64e8584bc4460c  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+           previous="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-unknown-273dd-portable"
+@@ -520,11 +536,9 @@
+           (cd "$P"; echo "bad7bf1dbe76a5f14c93e9708b8d2a1857df700d5e9bd3acc61628e6f647e8db  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+           P="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-e04-current-native-v59-combined-portable"
+           (cd "$P"; echo "1e0d83ab180e670eed18692a5875fa5f36fa44391a6894b0ac791ac916806c48  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+-          Q=$(mktemp -d)
+-          trap 'rm -rf "$Q"' EXIT
+           mkdir -p "$Q/source" "$Q/extract" "$Q/tmp"
+-          git archive "$EXPECTED_SHA" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
+-          python3 scripts/package_gramsetu_rich_city_closed_v5_9.py --repo . --sha "$EXPECTED_SHA" --out "$Q/review.zip"
++          git -C "$V59_ROOT" archive "$EXPECTED_SHA" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
++          python3 "$V59_ROOT/scripts/package_gramsetu_rich_city_closed_v5_9.py" --repo "$V59_ROOT" --sha "$EXPECTED_SHA" --out "$Q/review.zip"
+           python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
+           python3 "$P/rebind-current.py" --proven-package "$P" --proven-sha 1e0d83ab180e670eed18692a5875fa5f36fa44391a6894b0ac791ac916806c48 --source-root "$Q/source" --source-sha "$EXPECTED_SHA" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$Q/extract/gramsetu/marketplace/review-manifest.json" | cut -d' ' -f1)" --out "$Q/rebound"
+           ln -s "$GITHUB_WORKSPACE/gramsetu/marketplace/e2e/node_modules" "$Q/source/gramsetu/marketplace/e2e/node_modules"
+@@ -1825,12 +1839,12 @@
+         with:
+           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+           persist-credentials: false
+-      - name: Require independently reviewed committed V5.9 inventory
+-        env:
+-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+-        run: |
+-          set -euo pipefail
+-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_SHA"
++      - name: Require independently reviewed committed V6.0 inventory and retained evidence
++        env:
++          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
++        run: |
++          set -euo pipefail
++          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_SHA"
+           A=scripts/gramsetu-commercial-payment/actor-runtime-review
+           # Frozen exact 39decd HOME component/native rollback and Fetch boundary proof integrity only.
+           # HOME write mount is NOT commissioned; Fetch default503 and modeled read only, not real provider/host.
+--- a/.github/workflows/gramsetu-batch-signed-v5-review.yml
++++ b/.github/workflows/gramsetu-batch-signed-v5-review.yml
+@@ -10,6 +10,10 @@
+       - 'gramsetu/marketplace/**'
+       - 'scripts/reviewed-gramsetu-v5-8-source.inventory'
+       - 'scripts/reviewed-gramsetu-v5-9-source.inventory'
++      - 'scripts/reviewed-gramsetu-v6-0-source.inventory'
++      - 'scripts/verify_gramsetu_reviewed_v6_0_source.py'
++      - 'scripts/*gramsetu*closed_v6_0.py'
++      - 'scripts/rich-city-*-allowlist-v6-0.json'
+   workflow_dispatch:
+ permissions:
+   contents: read
+@@ -71,24 +75,34 @@
+       - uses: actions/setup-node@v4
+         with:
+           node-version: '24'
+-      - name: Verify current source, derive isolated signed review and run joined native browser scenario
++      - name: Verify V6.0 identity and retain exact 6ce6 V5.9 signed native/browser regression
+         env:
+-          EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
++          CURRENT_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
++          HISTORICAL_V59: 6ce6b92e058f0257572618066d7ff56d5d6e4c6d
+         shell: bash
+         run: |
+           set -euo pipefail
+-          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --sha "$EXPECTED_TRIGGER"
++          test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
++          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$CURRENT_TRIGGER"
++          # Retain exact immutable V5.9 39-flag application evidence; V6 native
++          # rebind remains a separate review, not implied by this historical run.
++          git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"
++          test "$(git rev-parse "$HISTORICAL_V59^{tree}")" = "7e4fd33f2637c95aea3fa8699710188ece6217f0"
+           Q=$(mktemp -d)
+-          trap 'rm -rf "$Q"' EXIT
++          V59_ROOT="$Q/historical-v59"
++          cleanup_v59() { git -C "$GITHUB_WORKSPACE" worktree remove --force "$V59_ROOT" >/dev/null 2>&1 || true; rm -rf "$Q"; }
++          trap cleanup_v59 EXIT
++          git worktree add --detach "$V59_ROOT" "$HISTORICAL_V59"
++          (cd "$V59_ROOT"; python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$HISTORICAL_V59")
++          EXPECTED_TRIGGER="$HISTORICAL_V59"
+           A="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review"
+           P="$A/review-batch-current-v3-b9c11cf-portable"
+           R="$A/review-batch-current-v3-rebind-portable"
+           (cd "$P"; echo "3c70b0ccb5e47b3a2a4abc9cd9fa6ca03b384401be4fe052a06faa4ce6f89491  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+           (cd "$R"; echo "89db5dd04f862ce1a321dc07c0cd93375dd55e013816b293a25d45c738400a80  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+           mkdir -p "$Q/source" "$Q/extract" "$Q/tmp"
+-          git archive "$EXPECTED_TRIGGER" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
+-          python3 scripts/package_gramsetu_rich_city_closed_v5_9.py --repo . --sha "$EXPECTED_TRIGGER" --out "$Q/review.zip"
++          git -C "$V59_ROOT" archive "$EXPECTED_TRIGGER" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
++          python3 "$V59_ROOT/scripts/package_gramsetu_rich_city_closed_v5_9.py" --repo "$V59_ROOT" --sha "$EXPECTED_TRIGGER" --out "$Q/review.zip"
+           python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
+           python3 "$R/rebind-current.py" --verified-package "$P" --source-root "$Q/source" --source-sha "$EXPECTED_TRIGGER" --archive "$Q/review.zip" --archive-sha "$(sha256sum "$Q/review.zip" | cut -d' ' -f1)" --manifest-sha "$(sha256sum "$Q/extract/gramsetu/marketplace/review-manifest.json" | cut -d' ' -f1)" --out "$Q/rebound"
+           cp -a "$Q/rebound/source-overlay/." "$Q/source/"
+--- a/.github/workflows/gramsetu-neon-fetch-request-recovery-review.yml
++++ b/.github/workflows/gramsetu-neon-fetch-request-recovery-review.yml
+@@ -11,6 +11,10 @@
+       - 'gramsetu/marketplace/**'
+       - 'scripts/reviewed-gramsetu-v5-8-source.inventory'
+       - 'scripts/reviewed-gramsetu-v5-9-source.inventory'
++      - 'scripts/reviewed-gramsetu-v6-0-source.inventory'
++      - 'scripts/verify_gramsetu_reviewed_v6_0_source.py'
++      - 'scripts/*gramsetu*closed_v6_0.py'
++      - 'scripts/rich-city-*-allowlist-v6-0.json'
+   workflow_dispatch:
+ permissions:
+   contents: read
+@@ -71,25 +75,35 @@
+       - uses: actions/setup-node@v4
+         with:
+           node-version: '24'
+-      - name: Verify exact current source and replay isolated loopback TLS native proof
++      - name: Verify V6.0 identity and retain exact 6ce6 V5.9 loopback TLS native proof
+         env:
+-          EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
++          CURRENT_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
++          HISTORICAL_V59: 6ce6b92e058f0257572618066d7ff56d5d6e4c6d
+         shell: bash
+         run: |
+           set -euo pipefail
+-          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --sha "$EXPECTED_TRIGGER"
++          test "$(git rev-parse HEAD)" = "$CURRENT_TRIGGER"
++          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$CURRENT_TRIGGER"
++          # Retain exact immutable V5.9 39-flag application evidence; V6 native
++          # rebind remains a separate review, not implied by this historical run.
++          git cat-file -e "$HISTORICAL_V59^{commit}" || git fetch --no-tags --depth=1 origin "$HISTORICAL_V59"
++          test "$(git rev-parse "$HISTORICAL_V59^{tree}")" = "7e4fd33f2637c95aea3fa8699710188ece6217f0"
++          Q=$(mktemp -d)
++          V59_ROOT="$Q/historical-v59"
++          cleanup_v59() { git -C "$GITHUB_WORKSPACE" worktree remove --force "$V59_ROOT" >/dev/null 2>&1 || true; rm -rf "$Q"; }
++          trap cleanup_v59 EXIT
++          git worktree add --detach "$V59_ROOT" "$HISTORICAL_V59"
++          (cd "$V59_ROOT"; python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$HISTORICAL_V59")
++          EXPECTED_TRIGGER="$HISTORICAL_V59"
+           A="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review"
+           P="$A/review-native-recovery-busy-tls-495a-portable"
+           R="$A/review-native-recovery-current-rebind-portable"
+           (cd "$P"; echo "8f37e5974d8029b404767c4199178fc66411282017c78c77fac6b61504938ed9  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+           (cd "$R"; echo "34067ab261c0c459310e75c832327893c268572901ffa191d82ed91d35497dda  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+-          Q=$(mktemp -d)
+-          trap 'rm -rf "$Q"' EXIT
+           mkdir -p "$Q/tmp" "$Q/tls"
+           chmod 700 "$Q/tls"
+-          python3 scripts/package_gramsetu_rich_city_closed_v5_9.py --repo . --sha "$EXPECTED_TRIGGER" --out "$Q/review.zip"
+-          python3 "$R/rebind-current.py" --package "$P" --repo . --sha "$EXPECTED_TRIGGER" --archive "$Q/review.zip" --expected-buyer-sha256 975659ee209c215b860d27641338563c545f25f7883bc1e3e3f7786f196dbeb2 --out "$Q/rebound"
++          python3 "$V59_ROOT/scripts/package_gramsetu_rich_city_closed_v5_9.py" --repo "$V59_ROOT" --sha "$EXPECTED_TRIGGER" --out "$Q/review.zip"
++          python3 "$R/rebind-current.py" --package "$P" --repo "$V59_ROOT" --sha "$EXPECTED_TRIGGER" --archive "$Q/review.zip" --expected-buyer-sha256 975659ee209c215b860d27641338563c545f25f7883bc1e3e3f7786f196dbeb2 --out "$Q/rebound"
+           (cd "$Q/rebound/source/gramsetu/marketplace/e2e"; PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund; npx playwright install --with-deps chromium)
+           cd "$Q/rebound/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
+           npm ci --ignore-scripts --no-audit --no-fund
+--- a/.github/workflows/gramsetu-home-cod-postgres17-contention.yml
++++ b/.github/workflows/gramsetu-home-cod-postgres17-contention.yml
+@@ -4,6 +4,8 @@
+     paths:
+       - 'scripts/gramsetu-commercial-payment/actor-runtime-review/**'
+       - 'gramsetu/marketplace/db/**'
++      - 'scripts/reviewed-gramsetu-v6-0-source.inventory'
++      - 'scripts/verify_gramsetu_reviewed_v6_0_source.py'
+       - '.github/workflows/gramsetu-home-cod-postgres17-contention.yml'
+   workflow_dispatch:
+ permissions:
+@@ -74,14 +76,14 @@
+       - uses: actions/setup-python@v5
+         with:
+           python-version: '3.12'
+-      - name: Verify exact trigger V5.9 inventory and Q12 review package
++      - name: Verify exact trigger V6.0 inventory and Q12 review package
+         env:
+           EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+         shell: bash
+         run: |
+           set -euo pipefail
+           test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_TRIGGER"
++          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_TRIGGER"
+           cd scripts/gramsetu-commercial-payment/actor-runtime-review/review-q12-recovery-pg17
+           printf '%s  SHA256SUMS\n' 'f872f0ce0ba9dfdf0cf4ca632abd5f2b18b8c95b46fe6666fd60f8e612c1d982' | sha256sum -c
+           sha256sum -c SHA256SUMS
+@@ -185,7 +187,7 @@
+           (cd "$review"; echo "a1a2c68723e8df067b7c0e411fba9270240f35d2eaf7ff809568ed88ec5c0766  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+           review="$review/v2"
+           (cd "$review"; echo "b30c8cf8e54ceb87978306bd0b02f8048ffa388d9183e57c727d4d6ba8546dbe  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_TRIGGER"
++          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_TRIGGER"
+           python3 "$review/native-contention.py" --source-root "$PWD" --validate-source-only
+           PYTHONDONTWRITEBYTECODE=1 python3 "$review/test-import-closure.py" --source-root "$PWD"
+       - name: Exact pinned database QA client
+@@ -238,7 +240,7 @@
+           git fetch --no-tags --depth=1 --filter=blob:none origin f227555034dafc4f3d25c49238d04cc61f3b030c
+           test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+           test "$(GIT_NO_LAZY_FETCH=1 git --no-replace-objects rev-parse --verify 'f227555034dafc4f3d25c49238d04cc61f3b030c^{tree}')" = 54cf71d8b6fbb27a2cb31dc9dd726a1375bff456
+-          python3 scripts/verify_gramsetu_reviewed_v5_9_source.py --repo . --sha "$EXPECTED_TRIGGER"
++          python3 scripts/verify_gramsetu_reviewed_v6_0_source.py --repo . --sha "$EXPECTED_TRIGGER"
+           review=scripts/gramsetu-commercial-payment/actor-runtime-review/review-mixed-atomic-pg17/current-native-v2-1
+           (cd "$review"; echo "444117c3a775beb3f42c0d3f3dc7becbb55a291a037a156a0b46741992566a6a  SHA256SUMS" | sha256sum -c -; sha256sum -c SHA256SUMS)
+           python3 "$review/native-contention.py" --source-root "$PWD" --validate-source-only

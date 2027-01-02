@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),http=require('node:http'),{chromium}=require('playwright');
+const web=path.join(__dirname,'sample/private-local/gramsetu/marketplace');
+const types={'.html':'text/html; charset=utf-8','.js':'application/javascript','.mjs':'application/javascript','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.webmanifest':'application/manifest+json'};
+function resolve(url){const p=new URL(url).pathname;const f=path.resolve(web,'.'+(p==='/'?'/index.html':p));if(!f.startsWith(web+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return null;return f;}
+const server=http.createServer((req,res)=>{const f=resolve('http://127.0.0.1'+req.url);if(!f){res.writeHead(404);return res.end();}res.writeHead(200,{'content-type':types[path.extname(f)]||'application/octet-stream','cache-control':'no-store'});return res.end(fs.readFileSync(f));});
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;let b;let count=0;try{b=await chromium.launch({headless:true,executablePath:process.env.GS_CHROMIUM_EXECUTABLE||'/usr/bin/chromium',args:['--no-sandbox']});
+ for(const width of [390,1440]){
+  const c=await b.newContext({viewport:{width,height:850},serviceWorkers:'block'});const page=await c.newPage();let foreign=[];await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!==origin){foreign.push(u.hostname);return route.abort();}return route.continue();});
+  await page.goto(origin+'/#/product/CRAFT-0001');await page.locator('.product-art[data-product-id="CRAFT-0001"][data-image-kind="AI_CONCEPT"]').first().waitFor();assert.match(await page.locator('body').innerText(),/निजी स्थानीय चित्र समीक्षा/);assert.equal(await page.evaluate(()=>window.__gsRichCityShell.audience),'unavailable');
+  for(const id of ['CRAFT-0001','MP-0005']){
+   await page.evaluate(id=>location.hash='#/product/'+id,id);const art=page.locator('.product-art[data-product-id="'+id+'"][data-image-kind="AI_CONCEPT"]').first();await art.waitFor();const img=art.locator('img.gs-product-photo');await img.scrollIntoViewIfNeeded();await page.waitForFunction(id=>{let e=document.querySelector('.product-art[data-product-id="'+id+'"] img.gs-product-photo');return e?.complete&&e.naturalWidth===720&&e.naturalHeight===540},id);
+   assert.equal(await img.getAttribute('data-image-source-sku'),id);assert.equal(await img.getAttribute('data-image-provenance'),'AI_GENERATED_CONCEPT');assert.match(await img.getAttribute('alt'),/AI-निर्मित उदाहरण/);assert.match(await page.locator('.gs-product-image-status[data-product-id="'+id+'"]').first().innerText(),/वास्तविक विक्रेता या lot की तस्वीर नहीं/);assert.equal(await art.locator('.gs-product-image-status').count(),0);count++;
+  }
+  for(const id of ['CRAFT-0004','CRAFT-0018','CRAFT-0028']){
+   await page.evaluate(id=>location.hash='#/product/'+id,id);const art=page.locator('.product-art[data-product-id="'+id+'"][data-image-kind="NONE"]').first();await art.waitFor();assert.equal(await art.locator('img.gs-product-photo').count(),0);assert.match(await page.locator('.gs-product-image-status[data-product-id="'+id+'"]').first().innerText(),/सही तस्वीर तैयार/);count++;
+  }
+  assert.equal(foreign.length,0,JSON.stringify(foreign));await c.close();
+ }
+ // Independent current local asset tampering: either exact SKU or exact path mismatch must suppress the illustration.
+ for(const tamper of ['source_product_id','url']){
+  const cx=await b.newContext({viewport:{width:390,height:830},serviceWorkers:'block'}),pg=await cx.newPage();
+  await pg.route('**/*',route=>{const u=new URL(route.request().url());if(u.origin!==origin)return route.abort();if(u.pathname.endsWith('/product-image-manifest-v2.json')){const m=JSON.parse(fs.readFileSync(path.join(web,'product-image-manifest-v2.json'),'utf8'));const im=m.records.find(x=>x.product_id==='CRAFT-0001').image;im[tamper]=tamper==='source_product_id'?'MP-0005':'./product-images/MP-0005-concept.webp';return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(m)});}return route.continue();});
+  await pg.goto(origin+'/#/product/CRAFT-0001');await pg.locator('.product-art[data-product-id="CRAFT-0001"][data-image-kind="AI_CONCEPT"]').first().waitFor();assert.equal(await pg.locator('.product-art[data-product-id="CRAFT-0001"] img.gs-product-photo').count(),0);assert.match(await pg.locator('.gs-product-image-status[data-product-id="CRAFT-0001"]').first().innerText(),/प्रकाशन अनुमति बाकी/);count++;await cx.close();
+ }
+ // An arbitrary non-loopback origin is fulfilled only from local bytes by the test; no network request leaves this process.
+ const c=await b.newContext({viewport:{width:390,height:830},serviceWorkers:'block'}),page=await c.newPage();let imageRequests=0;
+ await page.route('**/*',route=>{const u=new URL(route.request().url());if(u.hostname!=='private-review.invalid')return route.abort();if(u.pathname.endsWith('.webp'))imageRequests++;const f=resolve(u.href);return f?route.fulfill({status:200,contentType:types[path.extname(f)]||'application/octet-stream',body:fs.readFileSync(f)}):route.fulfill({status:404,body:''});});
+ await page.goto('http://private-review.invalid/#/product/CRAFT-0001');await page.locator('.product-art[data-product-id="CRAFT-0001"][data-image-kind="AI_CONCEPT"]').first().waitFor();assert.equal(await page.locator('.product-art[data-product-id="CRAFT-0001"] img.gs-product-photo').count(),0);assert.equal(imageRequests,0);assert.match(await page.locator('.gs-product-image-status[data-product-id="CRAFT-0001"]').first().innerText(),/प्रकाशन अनुमति बाकी/);count++;await c.close();
+ console.log('PASS',count,'local rich product checks, 390/1440; exact 2 images, missing/rights-pending/rejected placeholders, mismatched SKU/path and non-loopback denied, no foreign outbound network');
+}finally{if(b)await b.close();await new Promise(r=>server.close(r));}})().catch(e=>{console.error(e);process.exitCode=1;});

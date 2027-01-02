@@ -1,0 +1,22 @@
+/* Rich shell practice only; do not change unrelated page/controls. */
+.gs-training-practice{background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:clamp(1rem,3vw,2rem);box-shadow:0 3px 16px #142d4b12;}
+.gs-training-practice h1,.gs-training-practice h2,.gs-training-practice h3{line-height:1.35}
+.practice-badge{font-weight:700;color:#14456c;}
+.practice-notice{padding:.8rem;background:#fff3dd;border:1px solid #ac6700;border-radius:8px;font-weight:650;color:#4b2c00;}
+.practice-progress{font-weight:650;border-bottom:1px solid #aab8c9;padding-bottom:.8rem;}
+.practice-situation{font-size:1.125rem;}
+.practice-critical{font-weight:700;color:#7e2300;}
+.gs-training-practice fieldset{min-width:0;border:0;padding:0;margin:1rem 0;}
+.gs-training-practice legend{font-weight:700;margin-bottom:.5rem;}
+.practice-option{display:flex;align-items:flex-start;gap:.7rem;padding:.9rem 1rem;margin:.6rem 0;border:2px solid #a4b1c0;border-radius:8px;cursor:pointer;min-height:44px;box-sizing:border-box;}
+.practice-option:has(input:checked){border-color:#0c6484;background:#e7f6fc;}
+.practice-option input{width:1.4rem;height:1.4rem;margin:.2rem 0;flex:none;accent-color:#0c6484;}
+.gs-training-practice button,.gs-training-practice summary{font:inherit;cursor:pointer;}
+.gs-training-practice button{min-height:48px;border:1px solid #51708c;border-radius:8px;padding:.65rem 1rem;background:white;color:#15354e;font-weight:650;}
+.gs-training-practice button:disabled{opacity:.6;cursor:not-allowed;}
+.practice-primary{background:#075775;color:#fff;border-color:#075775;}
+.practice-secondary{margin-top:1rem;}
+.practice-actions{display:flex;gap:.7rem;flex-wrap:wrap;}
+.gs-training-practice button:focus-visible,.gs-training-practice input:focus-visible,.gs-training-practice summary:focus-visible,.gs-training-practice h3:focus{outline:3px solid #f4ad00;outline-offset:3px;}
+@media(max-width:480px){.practice-actions button{flex:1;min-width:8rem}.practice-option{padding:.8rem .65rem}.gs-training-practice h2{font-size:1.35rem}}
+@media(prefers-reduced-motion:reduce){.gs-training-practice *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

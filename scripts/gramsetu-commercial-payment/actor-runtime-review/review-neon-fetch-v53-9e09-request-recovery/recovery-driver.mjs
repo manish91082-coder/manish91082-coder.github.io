@@ -1,0 +1,42 @@
+import assert from 'node:assert/strict';import{createHash,generateKeyPairSync,sign,randomUUID}from'node:crypto';import{createInterface}from'node:readline';import{resolve}from'node:path';import{pathToFileURL}from'node:url';
+import entry,{RECOVERY_SCOPE,createLocalRequestRecovery}from'./native-request-recovery.mjs';
+const input=createInterface({input:process.stdin})[Symbol.asyncIterator](),next=async()=>JSON.parse((await input.next()).value),send=x=>process.stdout.write(JSON.stringify(x)+'\n');const c=await next(),root=resolve(process.env.GS_SOURCE_ROOT),origin=RECOVERY_SCOPE.origin,route=RECOVERY_SCOPE.route;
+const hash=x=>createHash('sha256').update(x).digest('hex'),b64=x=>Buffer.from(x).toString('base64url'),canonical=x=>Array.isArray(x)?'['+x.map(canonical).join(',')+']':x!==null&&typeof x==='object'?'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}':JSON.stringify(x);
+const tech=generateKeyPairSync('ed25519'),ops=generateKeyPairSync('ed25519'),reviewers={TECH:tech.publicKey,OPS:ops.publicKey},now=Date.now(),reviewerSession=randomUUID(),p={version:'GS_PICKUP_REQUEST_REVIEW_V1',mode:'local_test',...RECOVERY_SCOPE,profileSha:c.profileSha,reviewerSession,epoch:1,issuedAtMs:now-100,expiresAtMs:now+240000};
+function lease(changes={},key=tech.privateKey){const v={...p,...changes},m=Buffer.from('GS-PICKUP-REQUEST-REVIEW-v1|'+hash(canonical(v)));return b64(JSON.stringify(v))+'.'+b64(sign(null,m,key))+'.'+b64(sign(null,m,ops.privateKey))}
+let revoked=false,opens=0,disposes=0,verified=true,expired=false,forged=false,rotate=false,reads=0;
+const currentLease=async l=>!revoked&&l.epoch===1&&l.reviewerSession===reviewerSession;
+const provider=generateKeyPairSync('ed25519'),bad=generateKeyPairSync('ed25519'),issuer=new URL(RECOVERY_SCOPE.issuer).origin,tokens=new Map(),users=new Map([['owner@example.invalid',{a:c.owner,sid:c.ownerSession}],['other@example.invalid',{a:c.other,sid:c.otherSession}],['outsider@example.invalid',{a:c.outsider,sid:randomUUID()}]]);
+const jwt=a=>{const n=Math.floor(Date.now()/1000),s=b64(JSON.stringify({alg:'EdDSA',kid:'local',typ:'JWT'}))+'.'+b64(JSON.stringify({iss:issuer,aud:issuer,sub:a,role:'authenticated',iat:n-1,exp:expired?n-1:n+90}));return s+'.'+b64(sign(null,Buffer.from(s),forged?bad.privateKey:provider.privateKey))};
+const authFetch=async(url,o)=>{assert.equal(o.redirect,'error');assert.equal(o.cache,'no-store');const base=RECOVERY_SCOPE.issuer,cookie='__Secure-neon-auth.session_token';
+ if(url===base+'/.well-known/jwks.json')return Response.json({keys:[{...provider.publicKey.export({format:'jwk'}),kid:'local',alg:'EdDSA',use:'sig'}]});
+ if(url===base+'/sign-in/email'){const a=users.get(JSON.parse(o.body).email);if(!a)return Response.json({}, {status:401});const token='local_'+randomUUID();tokens.set(token,a);return Response.json({success:true},{headers:{'set-cookie':cookie+'='+token+'; Secure; HttpOnly'}})}
+ if(url===base+'/get-session?disableCookieCache=true'){const v=tokens.get(o.headers.Cookie?.slice(cookie.length+1));if(!v)return Response.json({}, {status:401});const id=rotate&&++reads>1?randomUUID():v.sid;return Response.json({user:{id:v.a,emailVerified:verified},session:{id,userId:v.a,expiresAt:new Date(Date.now()+60000).toISOString()}},{headers:{'set-auth-jwt':jwt(v.a)}})}
+ if(url===base+'/sign-out'){tokens.delete(o.headers.Cookie?.slice(cookie.length+1));return Response.json({success:true})}throw Error('unapproved upstream')};
+const base='scripts/gramsetu-commercial-payment/',{createNeonCommercialAuth}=await import(pathToFileURL(resolve(root,base+'neon-auth.mjs')).href),{createCommercialAuthProxy}=await import(pathToFileURL(resolve(root,base+'auth-proxy.mjs')).href),cfg={baseUrl:RECOVERY_SCOPE.issuer,issuer,audience:issuer,allowedOrigin:origin,cookieName:'__Secure-neon-auth.session_token',fetchImpl:authFetch},auth=createNeonCommercialAuth(cfg),proxy=createCommercialAuthProxy({...cfg,enabled:true,auth,limitRequest:async()=>({allowed:true})});
+async function login(email){const r=await proxy(new Request(origin+'/api/gramsetu/auth/signin',{method:'POST',headers:{origin,'content-type':'application/json','sec-fetch-site':'same-origin'},body:JSON.stringify({email,password:'only_synthetic'})}));assert.equal(r.status,200);assert.match(r.headers.get('set-cookie'),/Secure; HttpOnly; SameSite=Strict/);return r.headers.get('set-cookie').split(';')[0]}
+const req=(actorCookie,actor,requestId,opts={})=>new Request((opts.origin??origin)+(opts.path??route),{method:'POST',headers:{origin:opts.origin??origin,'content-type':'application/json','sec-fetch-site':'same-origin',cookie:'__Host-gs-recovery='+(opts.token??lease())+'; '+actorCookie,'x-gramsetu-expected-actor':actor},body:JSON.stringify(opts.body??{requestId})});
+const query=async(sql,args=[])=>{send({kind:'sql',sql,args});const r=await next();if(r.error)throw Object.assign(Error('native denied'),{code:r.error});return{rows:r.value===null&&!sql.startsWith('SELECT')?[]:[{value:r.value}]}};
+const connect=async()=>{opens++;return{query,dispose:async()=>{disposes++;send({kind:'dispose'});await next()}}};
+try{
+ const app=await createLocalRequestRecovery({sourceRoot:root,profile:c.profile,profileSha:c.profileSha,proofKey:Buffer.from(c.key,'hex'),connect,reviewerKeys:reviewers,currentLease,authFetch});
+ assert.equal((await entry.fetch(req('',c.owner,c.reqA))).status,503);
+ const a=await login('owner@example.invalid'),b=await login('other@example.invalid'),o=await login('outsider@example.invalid');
+ async function found(cookie,who,request,order,status){const r=await app.fetch(req(cookie,who,request));assert.equal(r.status,200);assert.deepEqual(await r.json(),{status:'FOUND',requestId:request,orderId:order,orderStatus:status,amountMinor:3000,currency:'INR',mode:'test',retryAllowed:false})}
+ async function missing(cookie,who,request){const r=await app.fetch(req(cookie,who,request));assert.equal(r.status,200);assert.deepEqual(await r.json(),{status:'NO_MATCH',requestId:request,retryAllowed:false})}
+ await found(a,c.owner,c.reqA,c.orderA,'CANCELLED');await found(a,c.owner,c.reqB,c.orderB,'CANCELLED');
+ await found(b,c.other,c.reqA,c.orderC,'CANCELLED');await found(b,c.other,c.reqD,c.orderD,'ORDER_CREATED');
+ await missing(a,c.owner,c.reqD);await missing(b,c.other,c.reqB);await missing(a,c.owner,c.missing);
+ const before=opens;for(const r of [await app.fetch(req(a,c.other,c.reqA)),await app.fetch(req(o,c.outsider,c.reqA)),await app.fetch(req(a,c.owner,c.reqA,{origin:'https://foreign.invalid'})),await app.fetch(req(a,c.owner,c.reqA,{path:'/api/gramsetu/rpc/private/submit_my_city_commercial_pickup'})),await app.fetch(req(a,c.owner,c.reqA,{body:{requestId:c.reqA,actor:c.other}})),await app.fetch(req(a,c.owner,c.reqA,{token:lease({expiresAtMs:Date.now()-1})})),await app.fetch(req(a,c.owner,c.reqA,{token:lease({},generateKeyPairSync('ed25519').privateKey)}))])assert.equal(r.status,403);
+ verified=false;assert.equal((await app.fetch(req(a,c.owner,c.reqA))).status,403);verified=true;expired=true;assert.equal((await app.fetch(req(a,c.owner,c.reqA))).status,403);expired=false;forged=true;assert.equal((await app.fetch(req(a,c.owner,c.reqA))).status,403);forged=false;assert.equal(opens,before);
+ // Valid actor+JWT but request admission does not exist.
+ assert.equal((await app.fetch(req(a,c.owner,randomUUID()))).status,403);assert.equal((await app.fetch(req(a,c.owner,c.badMac))).status,403);assert.equal((await app.fetch(req(a,c.owner,c.expiredAdmission))).status,403);
+ // Valid signed session changes before read response; drop result and rollback.
+ rotate=true;reads=0;assert.equal((await app.fetch(req(a,c.owner,c.reqA))).status,403);rotate=false;
+ send({kind:'revoke'});assert.equal((await next()).ready,true);
+ assert.equal((await app.fetch(req(a,c.owner,c.reqA))).status,403);
+ // Other distinct request remains available; revocation is narrowly scoped.
+ await found(a,c.owner,c.reqB,c.orderB,'CANCELLED');
+ revoked=true;assert.equal((await app.fetch(req(a,c.owner,c.reqB))).status,403);
+ assert.equal(opens,disposes);send({kind:'result',opens,disposes});console.error('PASS owner/read-by-request distinct four actual canonical orders, same request UUID two buyers, foreign/missing identical NO_MATCH retryAllowed=false; signed request revocation and fresh-session mismatch denied; no write route');
+}catch(e){for(const l of String(e.stack).split('\n').filter(x=>x.startsWith('    at')).slice(0,6))console.error(l);send({kind:'failure'});process.exitCode=1}

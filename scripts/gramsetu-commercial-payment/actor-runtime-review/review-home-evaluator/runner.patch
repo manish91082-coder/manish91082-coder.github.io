@@ -1,0 +1,16 @@
+--- review-0247/run.mjs
++++ review-0247/run.mjs
+@@ -11,11 +11,11 @@
+ 
+  const last=await readFile(join(here,'0246_city_seller_decline_test.sql'));assert.equal(sha(last),'638eb9bd5180c746295f9892eb3d20b695de9f231a311f151f9225397202adeb');await db.exec(last.toString());console.log('PASS exact 0246 compile');
+  const original=await readFile(join(here,'increment-0219/gramsetu_city_commercial_home_fulfilment_test.py'));assert.equal(sha(original),'3f48b99b9156ca4960485129c73c6ece40e95e118bbd445546080fceb703e42b');
+- const fixturePath=fileURLToPath(new URL('./gramsetu_city_commercial_home_fulfilment_test.py',import.meta.url));const fixture=await readFile(fixturePath);assert.equal(sha(fixture),'7de4ab003043f2b8be23a7c77c4873d78b7fba9a6eb69bae5828255e495edb97');
++ const fixturePath=fileURLToPath(new URL('./gramsetu_city_commercial_home_fulfilment_test.py',import.meta.url));const fixture=await readFile(fixturePath);assert.equal(sha(fixture),'c654e8cd7b2ad4415e7996934d9a289a8dcb72de1f796b06a6d4d9a2088e87b8');
+  const sql=await readFile(new URL('./0247_city_home_recovery_work_projection.sql',import.meta.url));assert.equal(sha(sql),'c877fe7cf0258f8876c5ce535f79179549701fd8a039a4be0c36c1d3dcd057e3');
+  await db.close();db=null;
+  const run=expected=>execFileSync('python3',[fileURLToPath(new URL('./focused.py',import.meta.url))],{env:{PATH:process.env.PATH,GS_LOCAL_DB_DIR:D,GS_REVIEW_TEMP_ROOT:tmpdir(),TMPDIR:tmpdir(),PYTHONUNBUFFERED:'1',PYTHONDONTWRITEBYTECODE:'1',GS_EXPECT_HOME_RECOVERY_0247:expected},stdio:'inherit',timeout:300000});
+- run('0');db=await PGlite.create(D,{database:DB,extensions:{pgcrypto}});
++ db=await PGlite.create(D,{database:DB,extensions:{pgcrypto}});
+  const catalogue=async()=>({functions:(await db.query("SELECT p.oid::regprocedure::text sig,pg_get_functiondef(p.oid) def,pg_get_userbyid(p.proowner) owner,p.proacl::text acl,p.proconfig,p.provolatile,p.prosecdef FROM pg_proc p JOIN pg_namespace n ON n.oid=p.pronamespace WHERE n.nspname IN('marketplace','gramsetu_test_private','gramsetu_actor_private','gramsetu_ops_private') AND p.prokind IN('f','p') ORDER BY 1")).rows,policies:(await db.query("SELECT * FROM pg_policies ORDER BY schemaname,tablename,policyname")).rows,tables:(await db.query("SELECT n.nspname,c.relname,c.relacl::text acl,c.relrowsecurity,c.relforcerowsecurity,pg_get_userbyid(c.relowner) owner FROM pg_class c JOIN pg_namespace n ON n.oid=c.relnamespace WHERE n.nspname LIKE 'gramsetu%' OR n.nspname='marketplace' ORDER BY 1,2")).rows});
+  const target='marketplace.list_my_city_commercial_home_work(text,integer)',before=await catalogue(),old=before.functions.find(x=>x.sig===target);assert.equal(sha(old.def),'ab070a23f9a96c8d26b6501e82ef3842510d6fedfef9c28c2717105d7af9854c');
+  await db.exec(sql.toString());const after=await catalogue(),fresh=after.functions.find(x=>x.sig===target);assert.equal(sha(fresh.def),'48548ec800501aaff12fa78029b894e96b185abc3698f5cb2570a391d45bb8fe');assert.deepEqual({...old,def:null},{...fresh,def:null});

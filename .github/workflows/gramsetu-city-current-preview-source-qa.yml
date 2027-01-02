@@ -1,0 +1,91 @@
+name: GramSetu City Current Preview Source QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/gramsetu-city-current-preview-source-qa.yml
+      - scripts/check_gramsetu_city_preview_source_dispatch.mjs
+      - scripts/test_gramsetu_city_preview_source_dispatch.mjs
+      - scripts/check_gramsetu_protected_preview.mjs
+      - scripts/test_gramsetu_protected_preview.mjs
+  workflow_dispatch:
+    inputs:
+      source_only:
+        description: Run synthetic source checks without contacting the Preview
+        type: boolean
+        default: false
+      source_sha:
+        description: Reviewed 40-character source commit
+        required: true
+        type: string
+      workflow_sha:
+        description: Reviewed 40-character workflow commit
+        required: true
+        type: string
+      preview_origin:
+        description: Exact reviewed generated Preview origin, without a path
+        required: true
+        type: string
+      review_environment:
+        description: Reviewed scope label for the future read-only runner
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  synthetic-regression:
+    if: >-
+      github.event_name == 'pull_request' &&
+      github.repository == 'manish91082-coder/manish91082-coder.github.io' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'gramsetu-city-operational-mvp-20261223'
+    name: Verify current Preview admission with synthetic fixtures
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Test the exact source head without a Preview connection
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          node --test scripts/test_gramsetu_city_preview_source_dispatch.mjs scripts/test_gramsetu_protected_preview.mjs
+
+  source-only:
+    if: >-
+      inputs.source_only &&
+      github.event_name == 'workflow_dispatch' &&
+      github.repository == 'manish91082-coder/manish91082-coder.github.io' &&
+      github.ref == 'refs/heads/gramsetu-city-operational-mvp-20261223'
+    name: Validate exact Preview scope with synthetic inputs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # The scope label is validated as input only. This job does not enter a
+    # GitHub environment or request an OIDC token or provider credentials.
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22'
+      - name: Validate dispatch identity and run synthetic admission checks
+        env:
+          GRAMSETU_PREVIEW_SOURCE_ONLY: ${{ inputs.source_only }}
+          GRAMSETU_PREVIEW_SOURCE_SHA: ${{ inputs.source_sha }}
+          GRAMSETU_PREVIEW_WORKFLOW_SHA: ${{ inputs.workflow_sha }}
+          GRAMSETU_PREVIEW_ORIGIN: ${{ inputs.preview_origin }}
+          GRAMSETU_PREVIEW_REVIEW_ENVIRONMENT: ${{ inputs.review_environment }}
+        run: |
+          node scripts/check_gramsetu_city_preview_source_dispatch.mjs
+          node --test scripts/test_gramsetu_city_preview_source_dispatch.mjs scripts/test_gramsetu_protected_preview.mjs

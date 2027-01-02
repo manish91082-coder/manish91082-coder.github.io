@@ -1,0 +1,37 @@
+[
+  {
+    "lane": "gs_ops_aftercare_buyer_rpc",
+    "sha": "bd16a09fae0cfc9624623d8321c7f8e6affb0c808cf5c17f306938fee22f8b5c",
+    "rolcanlogin": false,
+    "rolinherit": false,
+    "rolbypassrls": false
+  },
+  {
+    "lane": "gs_ops_aftercare_seller_rpc",
+    "sha": "14c15563c9f8218ccc796e7eb658558dc83a8870067103e8664598f7733021c9",
+    "rolcanlogin": false,
+    "rolinherit": false,
+    "rolbypassrls": false
+  },
+  {
+    "lane": "gs_ops_aftercare_counter_rpc",
+    "sha": "bb91073bcd710c5177aa9f24c8c47700de973cde06bfca718520ecc607c8fbf5",
+    "rolcanlogin": false,
+    "rolinherit": false,
+    "rolbypassrls": false
+  },
+  {
+    "lane": "gs_ops_aftercare_support_rpc",
+    "sha": "eab251ebb2c71031e0c06b1e3e73440bd1e76bad7dc20234b31f696f694664de",
+    "rolcanlogin": false,
+    "rolinherit": false,
+    "rolbypassrls": false
+  },
+  {
+    "lane": "gs_ops_aftercare_assign_rpc",
+    "sha": "3adc1df0743e3619aa2dafae3ff2ad57850112235b3f20b2d1fca1c5559d8293",
+    "rolcanlogin": false,
+    "rolinherit": false,
+    "rolbypassrls": false
+  }
+]

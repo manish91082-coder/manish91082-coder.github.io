@@ -1,0 +1,13 @@
+{
+  "version": "GS_PROTECTED_BOOTSTRAP_V1",
+  "mode": "test",
+  "sourceSha": "904507184a9e7e62ed56741269e3828c036eaabf",
+  "projectId": "REPLACE_WITH_APPROVED_PROJECT_ID",
+  "projectName": "REPLACE_WITH_APPROVED_PROJECT_NAME",
+  "ownerId": "REPLACE_WITH_APPROVED_TEAM_ID",
+  "teamSlug": "REPLACE_WITH_APPROVED_TEAM_SLUG",
+  "issuerJwks": {"keys": []},
+  "reviewPublicKeys": {"tech": "REPLACE_WITH_INDEPENDENT_PUBLIC_ED25519_PEM", "operations": "REPLACE_WITH_INDEPENDENT_PUBLIC_ED25519_PEM"},
+  "reviewerIds": {"tech": "REPLACE_WITH_TECH_REVIEWER_ID", "operations": "REPLACE_WITH_OPS_REVIEWER_ID"},
+  "brokerOrigin": "https://replace-with-approved-first-party-broker.invalid"
+}

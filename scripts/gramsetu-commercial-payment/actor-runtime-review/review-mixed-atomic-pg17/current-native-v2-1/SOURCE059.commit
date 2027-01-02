@@ -1,0 +1,6 @@
+tree 54cf71d8b6fbb27a2cb31dc9dd726a1375bff456
+parent f65a2a86292e4c7e0c96c9bfe0c8f8d19e5f049c
+author Codex <codex@openai.com> 1798235051 +0530
+committer Codex <codex@openai.com> 1798235051 +0530
+
+Verify private runtime source closure prerequisites without activating host

@@ -1,0 +1,63 @@
+name: GramSetu Q98 Q101 reverse transport responsibility review
+# Private SQL review in disposable local database; no live role, real funds,
+# provider/merchant, actual doorstep collection or commercial admission.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/gramsetu-reverse-cost-scope-review.yml'
+      - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-q98-q101-reverse-cost-*-portable/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gramsetu-reverse-cost-scope-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pinned-review:
+    name: Exact fb52 wrong-item current and distinct prior canonical scope (${{ matrix.lane }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [current, prior]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate frozen source and replay exact disposable native liability lane
+        shell: bash
+        env:
+          EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+          REVIEW_LANE: ${{ matrix.lane }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+          S=fb52d76fb79eba6496941f4769e8f3e21df8e4dc
+          test "$(git rev-parse "$S^{tree}")" = 9e9f7fd7e92e5d5eb184d8c48046ab41b1c55c8a
+          A="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          P="$A/review-q98-q101-reverse-cost-fb52-portable"
+          R="$A/review-q98-q101-reverse-cost-prior-portable"
+          (cd "$P"; printf '%s  SHA256SUMS\n' 5467d277fe8066f5c98f3eddbff8b31881eb23d5954892d665469d990486a22d | sha256sum -c -; sha256sum -c SHA256SUMS)
+          (cd "$R"; printf '%s  SHA256SUMS\n' 1cd1b05d2610b792a96d63e1e39a3d9180d99160f43129312f60b65e8e1ad750 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          Q=$(mktemp -d)
+          trap 'rm -rf "$Q"' EXIT
+          mkdir -p "$Q/source" "$Q/tmp"
+          export TMPDIR="$Q/tmp"
+          git archive "$S" gramsetu/marketplace scripts/gramsetu-commercial-payment | tar -x -C "$Q/source"
+          cd "$Q/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          npm ci --ignore-scripts --no-audit --no-fund
+          D=review-q98-q101-reverse-cost
+          mkdir "$D"
+          cp "$P"/reverse-cost-review.sql "$P"/reverse-cost-review-down.sql "$P"/verify.mjs "$P"/drive-current.py "$P"/native-current-hook.py "$P"/cost-test.py "$D/"
+          cp "$R"/verify-prior.mjs "$R"/native-review.py "$D/"
+          case "$REVIEW_LANE" in
+            current) node "$D/verify.mjs" ;;
+            prior) node "$D/verify-prior.mjs" ;;
+            *) exit 1 ;;
+          esac

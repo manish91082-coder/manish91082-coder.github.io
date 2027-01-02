@@ -1,0 +1,62 @@
+{
+  "baseFileHashes": {
+    "rich-city-build.js": "1b8a4d7b95b7b8fe8fa0b7524ecc7be7acc56237ab78a6a4cd65a85f3c1a3b46",
+    "rich-city-shell.js": "099202ddcc9b903bbba02da34223de3da02529bfe3552261db00fa275e8079c0",
+    "rich-saved-addresses.mjs": "7c5e021eb9f710f219cb11bfe3036f7281b7a997c8b65912b6e55886bc652554"
+  },
+  "baseSourceCommit": "3736f79a91b55003827184ad16f34f9452db1f1a",
+  "baseTree": "8caa294f6303fe8bc34b76c46fe139dbfd99c800",
+  "files": {
+    "README.md": "f0799730763a0a62975845c7fa4b28bfb00986a267d20764b7792396b16030da",
+    "RICH-SOURCE-PINS.json": "b4b4a89d7156d48ca74c60aebbc44b583a3c69921662c064c7068b8d7ddc4cc9",
+    "native-rich-address-bridge.py": "7ff7d47ce8c36638bc73cd4b4b63de1ca27a5e956d04ea1beeb2637c5a4ee74c",
+    "native-rich-address-browser.test.mjs": "f5964f8fcace0493ec92b77c780a81bb13861f0963a4a613b44b42b148191e50",
+    "pending-address-contract-v3.sql": "4bdebd569e66014b9e7ed9ec2996f6811bb9195086eb94f1344daaa56fdb8f3c",
+    "pending-address-handler.mjs": "d760d0ddabb1534852bdcd91bde8b8cf163064884cab87d5230891decf845ef5",
+    "pending-address-status-handler.mjs": "42b401a4067be85916a5cc21eecd032d7f36dd85e32e053a74672da5134eb3e5",
+    "pending-address-status.sql": "b19ec7790191fcd3451de91011a18cfe1386f32a884cee994f672097653d1713",
+    "pending-address.mjs": "9912a172e973c306c36b4088fa3d71ce337224d994b5e64e74336a029e9e2259",
+    "portable-db-adapter.mjs": "217ac43ff61ffbdc160d25af90db2c9907f3aed694c1e1a59ee00f25f46316ea",
+    "rich-address-mount.patch": "78ba4d192607efeaf9b6962f303fdf811f080026d7fc5b72f1870b98d564ea17",
+    "rich-city-build.js": "9374c0261e0e8c387828e0c79cce839b8929943f853b25ab66b10f36fd91d2a7",
+    "rich-city-shell.js": "44ac1c112974b63d2a9bd0251df8c2724c324b6e3d4b040b3358e0b734b6c998",
+    "rich-pending-address-status.mjs": "2e4e3a5889b05fb8f438ccf72279ce788ce39a2fd165ec14bb4dc3e4f2edb18a",
+    "rich-pending-address-write.mjs": "253544892bb8c8d035830123f15be135e51144269fa26483cda5fde3454fc46b",
+    "rich-saved-addresses.mjs": "93930b4180454b03ab87a4c83ea40cd5691a5989002e15183aa4e999edc4e5c3",
+    "verify-rich-address-mount.mjs": "d4b3bcd5030a3535d8b055080a9e39a1ce975dd2782e3c8d163e725b3324ad2a"
+  },
+  "nativeEvidence": {
+    "canonicalTableDigestsUnchanged": 12,
+    "encrypted": 9,
+    "exitCode": 0,
+    "hosted": false,
+    "nativeRevisions": 15,
+    "revoked": 6,
+    "rollback": true,
+    "route": "/workspace/customer/addresses",
+    "viewportWidths": [
+      1440,
+      390,
+      320
+    ]
+  },
+  "overlayHashes": {
+    "rich-city-build.js": "9374c0261e0e8c387828e0c79cce839b8929943f853b25ab66b10f36fd91d2a7",
+    "rich-city-shell.js": "44ac1c112974b63d2a9bd0251df8c2724c324b6e3d4b040b3358e0b734b6c998",
+    "rich-saved-addresses.mjs": "93930b4180454b03ab87a4c83ea40cd5691a5989002e15183aa4e999edc4e5c3"
+  },
+  "portableBrowserPathTransform": {
+    "actualOriginalSha256": "2ca74ecfbdff78c93dba5bdc0b4dc7852a82a6edb3c447de8eb413ec2ec21dba",
+    "actualPortableRerun": "Terminal RC0 full exact native+rich Chromium 1440/390/320; all original proof assertions unchanged; same 15 native revisions and rollback",
+    "change": "explicit Playwright dependency root only; original exact actual shell test preserved elsewhere",
+    "portableSha256": "f5964f8fcace0493ec92b77c780a81bb13861f0963a4a613b44b42b148191e50"
+  },
+  "priorPortableManifestSha256": "b253b4e3905faa3476780650192a6a8597438f36c9ec52b9ea9e45ede60f3d4b",
+  "productionReady": false,
+  "sourcePinsSha256": "b4b4a89d7156d48ca74c60aebbc44b583a3c69921662c064c7068b8d7ddc4cc9",
+  "unchangedReviewedModuleHashes": {
+    "rich-pending-address-status.mjs": "2e4e3a5889b05fb8f438ccf72279ce788ce39a2fd165ec14bb4dc3e4f2edb18a",
+    "rich-pending-address-write.mjs": "253544892bb8c8d035830123f15be135e51144269fa26483cda5fde3454fc46b"
+  },
+  "version": "GS_RICH_OWNER_ADDRESS_MOUNT_V1_DETACHED_TEST"
+}

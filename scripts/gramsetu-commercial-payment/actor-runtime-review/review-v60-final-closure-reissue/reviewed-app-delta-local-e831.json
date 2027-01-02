@@ -1,0 +1,19 @@
+{
+  "closed_source_delta_sha256": {
+    "city-commercial-home.js": "f8339b7843397456b7db57adb836534f5d6189ec1e75ac1bd261f2445ba67353",
+    "rich-city-build.js": "a9f4a98531d8ea8e912f6e75ea535d2df963a12745bc805add8f3d95d6e38aa3",
+    "rich-city-shell.js": "e119d7d3aee00ed969b255e338849d4b64ad709e7daaa7716f40034abf2e9c65",
+    "rich-home-scoped.mjs": "5bc07eddcb96c501240580d0dbee5ea06ff15783dc59795827267c90d85c9cf2",
+    "rich-mixed-native-v2.mjs": "36109c6f48fa10eb9d4a96341ca8f94a33b7cfd3de5543d99b9a1b9d74c794f1",
+    "rich-pos-reviewed-client.mjs": "4dbf335d810f98f264107a714d93df37517d4062e263e1ea4a1e9adb6dafb29b"
+  },
+  "source_sha": "e831b7e7349ef579995febafd7be7f6ea4dd79c2",
+  "source_tree": "d2ce01dca169590d063713e0e9066b519e19ff0b",
+  "tool_sha256": {
+    "scripts/package_gramsetu_rich_city_closed_v6_0.py": "beaf3855fa125b2909ca15569f7e7497c7684a6de56df4102fdc78fa33eb7a9a",
+    "scripts/reviewed-gramsetu-v6-0-source.inventory": "e9994ca799eb0c4c23795c55dc7dca066969c757a3ee4b4d082901ef8d4e01b9",
+    "scripts/rich-city-closed-source-allowlist-v6-0.json": "d59272ca3caa6c7289a6ffbdb008d6b033acb48078cbb91bbf55102be7721bd8",
+    "scripts/verify_gramsetu_reviewed_v6_0_source.py": "b2cb56291f406172f4b01a7b04bf61fa731e7cb762e1c39833d8fc4c2ec47643"
+  },
+  "version": "GS_V60_INDEPENDENT_APP_SOURCE_DELTA_REVIEW_V1"
+}

@@ -1,0 +1,23 @@
+# V5.3 exact 9e09 native Fetch buyer-confirmed order write review (local TEST only)
+Source 9e09d43b3932da65853ca69e2947e06b1b4fbe9f; exact closed archive SHA256 aec49d5a82cf121977018ef67bcb91f29ee28e0b8da317354bb2093a3771f828; raw review manifest cef157f80f0fb90c17d291142ac78167b257fef655ec06b81267032c93241a13. 141 source/archive assets, 31 default-null flags, production_ready=false. Previous V5.1 Fetch modeled proof and V5.3 native owner-read proof untouched. This package is a separate local-only derivative, exact `gs-native-review.invalid` origin and `dpl_LOCALV9` fixture only. Default exported Function always 503, no deployable/live route. Exact current binder retains 30 other null flags, only temporary native read/quote/confirmed-submit RICH_CITY_BUILD config. Outer dual reviewer lease and distinct independent host approval signatures bind exact source/archive/origin/issuer/artifact/reviewer epoch/expiry. Canonical Neon auth validates genuine cryptographic signature/issuer/JWKS plus active verified session **from synthetic isolated test issuer, not actual Neon hosted identity**. No raw identity data, signing keys or credentials in package.
+
+Native Fetch adapter accepts only reviewed pickup quote, buyer-confirmed pickup submit and owner order list, plus auth signin/session/logout. Limits exact arguments and body, required explicit confirmation, expected actor matched authenticated server session, role and current signed profile/lease; no generic RPC/function, no caller-selected DB role or SQL, no payment endpoint. Canonical 0256 core with existing 0225 challenge, bind, proof, typed SQL, final session/actor confirmation and scoped result. Python fixture bridge allowlist six exact core statements plus bounded transaction controls; effective function ACL fingerprint and no raw table privileges verified under actual disposable NOLOGIN role.
+
+Actual positive: exact ₹30 fixture reviewed quote, original independent approved producer/seller/stock/slot, canonical buyer confirmation creates one order, one order provenance, one reservation, one pickup plan, stock minus1, slot minus1. Same exact request deliberately re-submitted **after known success** returns same order, no duplicate, no payment/capture/refund movement. Owner sees one order, other eligible buyer sees actual empty SQL list; wrong actor, unadmitted account, false confirmation, extra input, well-formed changed quote, forged/expired/unverified session and revoked review deny. Session rotates before confirm and rolls back. Independent disposable ambiguity scenario: actual native nested request savepoint released; local simulated transport loses **only COMMIT acknowledgement**, adapter returns 503 OUTCOME_UNKNOWN_READBACK_REQUIRED (also conservatively after post-forward errors); no automatic retry. Fresh synthetic signed owner session reads exact single committed order via canonical read; different valid owner empty; independent enclosing probe savepoint rollback restores stock/slot and tables to before, then new independent known-success scenario executes. Not actual durable TCP COMMIT proof, not host or real data, does not assert the canonical provider connection is commissioned.
+
+## Reproduce
+Use owned scratch archive checkout exact source, separate from existing work.
+```
+SHA=9e09d43b3932da65853ca69e2947e06b1b4fbe9f
+git archive "$SHA" gramsetu/marketplace scripts/gramsetu-commercial-payment scripts/package_gramsetu_rich_city_closed_v5_3.py scripts/rich-city-closed-source-allowlist-v5-3.json | tar -x -C "$SCRATCH_SOURCE"
+python3 scripts/package_gramsetu_rich_city_closed_v5_3.py --repo . --sha "$SHA" --out "$SCRATCH_ARCHIVE/review.zip"
+sha256sum "$SCRATCH_ARCHIVE/review.zip"
+python3 -m zipfile -e "$SCRATCH_ARCHIVE/review.zip" "$SCRATCH_ARCHIVE/extract"
+(cd "$SCRATCH_SOURCE"; sha256sum -c "$PACKAGE/EXACT-SOURCE-PINS.txt")
+cd "$SCRATCH_SOURCE/scripts/gramsetu-commercial-payment/actor-runtime-review"
+npm ci --ignore-scripts --no-audit --no-fund
+mkdir -p review-neon-fetch-v53-native-write
+cp "$PACKAGE"/fixture-overlay/* review-neon-fetch-v53-native-write/
+GS_SOURCE_ROOT="$SCRATCH_SOURCE" GS_CLOSED_ROOT="$SCRATCH_ARCHIVE/extract/gramsetu/marketplace" GS_FETCH_NATIVE_DRIVER="$PACKAGE/native-fetch-driver.mjs" node review-neon-fetch-v53-native-write/verify.mjs
+```
+Local Node24, exact locked PGlite0.6.4, Python3.12. 132 exact baseline plus 0205–0246 compile; original 0231 fixture unchanged except buyer submit stage substituted, then original 100-stage proof and outer rollback continued. Package source only, excludes archive, fixture DBs, raw logs, credentials, keys, browser, binaries. No remote writes, real payments, host, external contacts or rollout.

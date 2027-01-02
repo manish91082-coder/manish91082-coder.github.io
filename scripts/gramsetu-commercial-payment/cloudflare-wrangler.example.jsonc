@@ -1,0 +1,35 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "gramsetu-commercial-private",
+  "main": "./cloudflare-worker.mjs",
+  "compatibility_date": "2026-12-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [],
+  "upload_source_maps": false,
+  "observability": { "enabled": false },
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "assets": {
+    "directory": "./.cloudflare-allowlisted-assets",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "vars": {
+    "GRAMSETU_CF_ACTIVATION": "off",
+    "GRAMSETU_CF_EXPECTED_ORIGIN": "",
+    "GRAMSETU_CF_SOURCE_SHA": ""
+  },
+  "r2_buckets": [
+    {
+      "binding": "PRIVATE_RELEASE_REGISTRY",
+      "bucket_name": "REPLACE_WITH_AN_EXISTING_PRIVATE_RELEASE_BUCKET"
+    },
+    {
+      "binding": "APPROVED_MEDIA_OBJECTS",
+      "bucket_name": "REPLACE_WITH_A_DISTINCT_EXISTING_PRIVATE_DERIVATIVE_BUCKET"
+    }
+  ]
+}

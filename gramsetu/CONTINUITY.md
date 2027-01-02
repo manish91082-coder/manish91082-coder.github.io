@@ -4551,3 +4551,160 @@ The historical V2.3-labelled auto-retry trigger is paused. Next: verify exact-ma
 - Aggregate-only rerun fixed the undefined ROOT metrics path, Neon status sync succeeded and race-safe public metadata-only gallery commit is a418902bf5d04f2c8763f32be8124544cbe52368.
 - Pages deployment 49961753555 SUCCESS. Live Pages browser QA 49961559136 SUCCESS on the deployed public origin. Public V30 gallery contains no image thumbnails.
 - Next: finish MP-0005 public-read/decode/hash and manifest-to-storefront acceptance; only then select a fresh zero-history, 100%-rule-covered 10-SKU cohort. Keep rights-cleared, seller-photo-verified and production-eligible at zero.
+
+
+
+## Parallel delivery checkpoint — 17 December 2026
+
+
+
+## 47. 17 December 2026 — Parallel frontend/backend delivery opened on isolated branch
+
+### Baseline and isolation
+- Main baseline remains `dab1eb8ed8c704e7b8c9ae028e4899ac98910f2d`; all changes below are on `gramsetu-parallel-delivery-20261217`. No main merge or production deployment has occurred.
+- Main baseline workflows on exact SHA `dab1eb8`: Pages deployment 49998191947 SUCCESS; Neon media public-read QA 49998193718 SUCCESS; live Pages browser QA 49998193666 SUCCESS. These validate the baseline only, not this feature branch.
+- Last New 17 continuation issue: CRAFT-0016 false Neon pointers. Live main Neon read-back confirms candidate 4508 retains source identity with `public_object_key=NULL`, and candidate 4509 has been demoted to PENDING with its invalid public pointer cleared. Source URLs/title/hash remain for audit. Rights=UNKNOWN and visual/form status=PENDING; do not publish or count either as a product image.
+
+### Frontend image completion increment
+- Created `gramsetu/marketplace/product-image-manifest-v2.json` from the canonical 1,196-row media queue, exact SKU manifests and the actual GitHub tree.
+- Reconciled: 133 exact-SKU source candidates / 133 unique source paths; 1 AI concept (MP-0005); 1,062 IMAGE_PENDING. No duplicate exact source paths.
+- Product-card renderer now consumes the v2 manifest. Category references, generic category illustrations and cross-SKU photos are not allowed on product cards. A missing or failed image produces a pending state. MP-0005 disclosure is outside the image and remains CONCEPT_ONLY.
+- CSS display frame is 720×540 (4:3), contain-fit. This is the presentation geometry; actual normalized source binaries are still zero and await OCR-gated worker run.
+- New E2E tests cover mapping, no borrowing, pending state, AI concept disclosure, 4:3 geometry, exact image load and offline cache v18. Branch QA remains pending.
+
+### Backend increment
+- Neon project `wild-glitter-21378769`; only development branch `br-fancy-credit-bitdm3xt` was changed.
+- Migration ledger has 0001–0006. Migrations 0004–0006 add registration intake/event tables, an authenticated idempotent submit RPC, and all five frontend forms' optional profile fields.
+- Verified: registration_intakes FORCE RLS; authenticated direct INSERT/UPDATE/DELETE denied; authenticated RPC EXECUTE true; anonymous RPC EXECUTE false; SECURITY DEFINER with fixed search_path; required caller identity and input guards active. Unauthenticated RPC call returns AUTH_REQUIRED.
+- Neon Auth email/password plus OTP and Neon Data API are enabled on the dev branch only. Staging UI is guarded by `?gs_backend=staging` on the exact GitHub Pages marketplace route. Ordinary public/demo mode still does not send data.
+- No real user registration test has yet been completed; email OTP round-trip and successful fictional RPC submission remain pending.
+
+### Fixed-size OCR-gated normalizer
+- Added `scripts/gramsetu_normalize_product_images_v1.py`, a static preflight test and `.github/workflows/gramsetu-product-image-normalization.yml`.
+- Worker enforces exact SKU/source ID, previous brand/form pass flags, source resolution, decode, multipass eng+hin OCR and 720×540 WebP output. It does not crop/retouch to hide visible marks and writes only short-retention review artifacts.
+- Workflow not yet completed; `normalized_binaries=0`, rights-cleared=0, human visual approvals=0 and production-eligible=0.
+
+### Release and next actions
+1. Open a draft PR from `gramsetu-parallel-delivery-20261217`; run source and deployed-origin desktop/mobile checks plus normalization workflow.
+2. Resolve every failing check on exact head; do not merge on partial green.
+3. Review OCR output and 720×540 files; reject text/logo/watermark/form mismatches. Source rights and human review remain independent.
+4. Complete a real Neon Auth OTP test with fictional credentials and verify successful submit, idempotency, applicant-only read, reviewer access and anonymous/direct-write denial.
+5. Keep public registration, seller/producer verification, private uploads, price/stock, payment, orders, courier and notifications disabled. `production_ready=false`.
+
+
+
+## 2026-12-17 parallel delivery checkpoint
+
+- Canonical repository is `manish91082-coder/manish91082-coder.github.io`; marketplace app lives in `gramsetu/marketplace/`. Current main baseline observed: `1839676b3c22fd730c07df63256f8748e64b4bed`. Active feature branch: `gramsetu-parallel-delivery-20261217`; draft PR #47. Do not merge while this branch is behind current main or any branch QA gate is red.
+- The previous feature-branch browser run `50048770389` failed with 9 distinct test classes repeated across desktop/mobile: prohibited ARIA on generic image containers, a stale pending-art test, old AI enum expectation, an incorrect cross-SKU fallback expectation, an image test using an OCR-rejected source, MP-0001 incorrectly expected to have a photo, and an image provenance attribute missing from rendered images. The current patch removes the prohibited container labels, adds `data-image-record-id`, and changes the tests to exact-only/pending-state contracts.
+- Normalizer run `50048770391` produced 70 unique 720×540 WebP review candidates. Automated QA rejected 60 for visible text/brand OCR, 2 duplicate binaries and 1 low-resolution source. Visual inspection additionally holds `KBR-01-014` (watermark), `KBR-01-018` (whole cheese block instead of cubes), `MP-0166` and `MP-0181` (uncertain paste form). The explicit staging allowlist contains 66 SKUs. Expected manifest after successful publish: 66 exact-SKU previews, 1 separate AI concept and 1,129 pending products.
+- The new publisher validates report/manifest SHA-256, exact source ID, OCR status, unique binary SHA-256 and strict WebP 720×540 dimensions. It writes only to the feature branch `gramsetu/marketplace/product-images/`; all 66 retain `rights_status=REVIEW_PENDING`. It must not be interpreted as commercial rights clearance, seller photo verification, or production approval. Rights-cleared=0, production-eligible=0, main-published=0.
+- Browser E2E waits for the exact-head normalizer/publisher run and fetches the latest branch head before testing, so it cannot race image generation. Post-fix desktop/mobile/WebKit result is still pending.
+- Neon project `wild-glitter-21378769`, dev branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007 applied; force-RLS and privilege boundaries audited. Real OTP round-trip and fictional registration RPC submission remain untested because no test account was available. Production Neon branch untouched.
+- `production_ready=false`; public registration, private KYC uploads, organisation approval, seller activation, pricing, inventory, checkout, payments, orders and fulfilment remain disabled.
+
+### Next execution order
+1. Verify the normalizer/publisher workflow and exactly 66 staged WebP files plus updated manifest.
+2. Review the post-publish desktop/mobile/WebKit E2E run on its final branch SHA.
+3. Sync/rebase with current main `1839676b3c22fd730c07df63256f8748e64b4bed`, then rerun branch and live-origin checks. Keep PR #47 draft until every check passes.
+4. Complete fictional Neon Auth OTP and registration RPC round trip with idempotency, applicant-only access, reviewer scope, anonymous denial and direct-write denial checks.
+5. Keep all production gates disabled until independent rights, security and owner acceptance.
+
+
+## 2026-12-17 continuation checkpoint — exact-head browser QA green
+
+Canonical repository: `manish91082-coder/manish91082-coder.github.io`; marketplace workspace: `gramsetu/marketplace/`; feature branch: `gramsetu-parallel-delivery-20261217`; tested feature head: `06a37c8e6d2449d669016fd2d7450c0f054bf503`; production main: `1839676b3c22fd730c07df63256f8748e64b4bed`. PR #47 remains open and draft. No production merge or deployment was performed.
+
+### Verified QA
+- Browser run [50059664263](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50059664263) passed **182 Chromium desktop/mobile tests and 6 WebKit tests** on the exact feature head.
+- Normalizer/publisher run [50059664118](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50059664118) passed on the same exact head.
+- Service worker local-cache defect and stale assertions are fixed. Browser acceptance includes image manifest checks, accessibility, service worker and offline behavior.
+
+### Image ledger
+- 1,196 products; 133 exact-source candidates; 70 normalized review outputs; 63 automatic rejects/failures; four additional manual visual holds; 66 exact-SKU staging previews; one AI concept; 1,129 pending products.
+- The feature branch contains 66 unique 720×540 WebP previews with no duplicate binaries. Exact product-ID matching is enforced; no category or cross-SKU fallback is allowed.
+- Manual holds: `KBR-01-014` (watermark), `KBR-01-018` (whole block instead of cubes), `MP-0166` (onion paste identity/form uncertain), `MP-0181` (ginger paste/pickle identity/form uncertain).
+- Rights-cleared=0, production-eligible=0 and main-published=0.
+
+### Backend and release boundary
+- Neon development project `wild-glitter-21378769`, branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007 applied. Force-RLS and privilege audit pass. Direct authenticated intake writes are denied; authenticated submission RPC is allowed; anonymous intake reads and anonymous RPC execution are denied.
+- There are zero test intake rows and review events. Email OTP and fictional registration submission/idempotency tests remain unexecuted because a QA mailbox is unavailable. Production Neon is untouched.
+- `production_ready=false`. Public registration, KYC uploads, organisation/seller activation, live inventory/prices, checkout, payments, orders and fulfilment remain disabled. Device, screen-reader and Hindi readability owner acceptance are still required.
+
+### Image discovery next wave
+- The historical auto-retry trigger remains disabled and paused. Do not dispatch it.
+- A fresh V31 10-SKU manifest uses OPENVERSE-COMMONS-V2.7 and explicit SKU-form rules for all ten products. It is main-only and requires exact-main V7 preflight plus validated Neon sync credentials before dispatch.
+- Of 1,129 pending products, 1,062 have no exact source; 67 retain candidate metadata for alternate discovery/review.
+
+### Next execution
+1. Synchronize PR #47 feature history with current `main`, preserving the tested feature tree. Do not merge the PR.
+2. Rerun exact-head browser and normalizer checks on the synchronized head.
+3. Complete authorized Neon email OTP and fictional registration RPC behavioral tests.
+4. Obtain device, screen-reader and Hindi readability owner acceptance.
+5. Review independent licensing/rights for all 66 staging previews.
+6. Dispatch only the fresh bounded V31 10-SKU canary after exact-main preflight and Neon credential gates pass.
+
+
+## 2026-12-17 synchronized PR #47 checkpoint — all code QA green
+
+Repository `manish91082-coder/manish91082-coder.github.io`; marketplace workspace `gramsetu/marketplace/`; branch `gramsetu-parallel-delivery-20261217`; synchronization commit `4b5a68367569ee059001d4fa276ac38be6dfae50`; current production main `1839676b3c22fd730c07df63256f8748e64b4bed`. PR #47 is open, draft and mergeable. Branch comparison: 55 ahead, zero behind. The synchronization merge commit preserved the feature tree and added current main as its second parent. Main itself was not changed or deployed.
+
+### Synced-head QA results
+- Browser run [50062702446](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50062702446): **182 Chromium desktop/mobile passed; 6 WebKit passed**.
+- Normalizer/publisher run [50062702453](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50062702453): SUCCESS.
+- Earlier same-tree browser/normalizer pair 50059664263 and 50059664118 also passed. The synced-head check confirms the merge-history update did not break the marketplace tree.
+
+### Image review and publication
+- The visible contact sheet is a 70-output normalization review sheet; it is not a 66-image storefront gallery. It includes the four manually held outputs.
+- 66 images are committed to the feature branch only, exact-SKU matched, 720×540 WebP, unique paths and zero duplicate binaries. Catalogue has 1,196 records; 133 source candidates; 70 normalized review outputs; 63 automatic rejects/failures; four manual holds; one AI concept held separately; 1,129 pending.
+- Full-resolution holds: `KBR-01-014` contains a red watermark and distracting decorative background; `KBR-01-018` is a whole block rather than cubes; `MP-0166` is generic puree with no verifiable onion identity; `MP-0181` is generic yellow paste with no verifiable ginger pickle/paste identity.
+- Rights-cleared=0, production-eligible=0, main-published=0. No category/cross-SKU fallback and no generic category illustration on product cards.
+
+### Backend and production governance
+- Neon dev branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007 applied; force-RLS and privilege audit pass. Direct authenticated intake writes and anonymous RPC/read privileges remain denied; authenticated submission RPC is granted.
+- Zero registration intake and review event rows. Real email OTP and fictional registration RPC/idempotency behavior tests remain unexecuted because no QA mailbox is available. Production Neon untouched.
+- `production_ready=false`; public registration, KYC, organisation approval, seller activation, live stock/prices, checkout, payments, orders and fulfilment remain disabled. Owner device, screen-reader and Hindi acceptance pending.
+
+### Next execution gates
+1. Complete authorized Neon Auth email OTP and fictional registration RPC behavioral tests, including idempotency and applicant/reviewer access boundaries.
+2. Obtain physical Android/iOS, TalkBack/VoiceOver and Hindi readability owner acceptance.
+3. Complete source-rights review for all 66 staging previews.
+4. Run V7 Code Preflight on exact current main `1839676b3c22fd730c07df63256f8748e64b4bed`; the latest successful preflight is on older SHA `53f8911ed79eb090e0bde502dd96006e2f5c8ad4` and is not current approval.
+5. After the exact-main preflight and Neon sync credentials pass, dispatch only the fresh bounded V31 10-SKU manifest with OPENVERSE-COMMONS-V2.7 and 10/10 SKU-form rules. Do not dispatch the historical paused retry trigger.
+6. Continue exact-SKU discovery for the remaining 1,062 no-source products and alternate-source recovery for retained candidate records.
+
+PR #47 remains draft. Do not merge or enable production until all remaining gates are accepted.
+
+
+## 2026-12-17 exact application-head QA and normalization checkpoint
+
+- Tested application commit: `c276ce059918eeab1673abce6067f5f25b2aabed`; PR #47 remains open and draft on `gramsetu-parallel-delivery-20261217`. Current main remains `1839676b3c22fd730c07df63256f8748e64b4bed`; branch was 57 commits ahead and zero behind at verification. The planned documentation-only checkpoint adds nine commits, so the reconciled branch delta is 66 ahead / zero behind.
+- Browser QA [#50064612556](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612556) completed successfully: 182 Chromium desktop/mobile tests and 6 WebKit desktop/mobile tests passed. The run includes route/workspace, registration UI, exact-SKU image/pending-state, service-worker/offline, mobile-layout and accessibility assertions.
+- Image normalization [#50064612608](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612608) completed successfully. Across 1,196 products and 133 exact-SKU source candidates it recorded 70 normalized review outputs: 66 existing staging previews plus four new review-only outputs; 63 automatic rejects/failures; and 1,129 image-pending products. The 70-item contact sheet is review evidence, not the storefront gallery.
+- The feature branch retains 66 unique exact-SKU 720×540 WebP staging previews, zero duplicate binaries and no category/cross-SKU fallback. One AI concept remains separate. Rights-cleared=0, production-eligible=0 and published-to-main=0.
+- Four newly reviewed candidates remain held: `KBR-01-014` (watermark/clutter), `KBR-01-018` (whole block rather than cubes), `MP-0166` (onion form not verifiable) and `MP-0181` (ginger pickle/paste identity not verifiable).
+- Neon dev branch `br-fancy-credit-bitdm3xt`: migrations 0001–0007 are present; both `registration_intakes` and `registration_review_events` have RLS and FORCE RLS. Authenticated direct intake INSERT/UPDATE/DELETE and anonymous intake SELECT/INSERT/RPC execution are denied; authenticated SELECT and submission-RPC execution are granted. Both registration tables and registration audit-event count remain zero.
+- Email OTP, a real authorized registration RPC roundtrip and behavioral idempotency/ownership/reviewer tests are still not run because no authorized QA mailbox is available. The static/grant/RLS audit is not a substitute. Production Neon is untouched.
+- Deployed-origin Live Pages QA was not run for this PR branch. Its workflow is triggered on `main` push or `workflow_dispatch`; no feature deployment or production deploy was initiated.
+- Keep PR #47 draft; keep `production_ready=false`. Remaining gates are exact-current-main V7 preflight, Neon behavioral auth/RPC tests, live-origin QA, physical-device/screen-reader/Hindi owner acceptance and rights review.
+
+
+## 2026-12-17 Neon synthetic behavioural acceptance (rollback-only)
+
+On Neon project `wild-glitter-21378769`, branch `br-fancy-credit-bitdm3xt`, a rollback-only test exercised the registration RPC and access policies using synthetic, unverified-in-the-real-world test identities. PASS: submit RPC accepted a structurally valid fictional Producer application; same-key replay returned the same intake ID; applicant could read own intake; unrelated applicant could not; a synthetic `VERIFIER` could read the intake and append/read a review event; applicant could not read reviewer events; direct authenticated intake INSERT denied; review-event UPDATE/DELETE denied; anonymous intake SELECT denied.
+
+The whole subtransaction was rolled back. An independent count immediately afterwards returned zero synthetic Auth users, zero synthetic `platform_roles`, zero `registration_intakes`, zero `registration_review_events` and zero `REGISTRATION_SUBMITTED` audit events. This did not perform email OTP or test a genuine browser Auth session. Actual OTP acceptance still needs an authorised QA mailbox; production Neon was not touched.
+
+Additional current run state: normalizer #50067535174 completed successfully and confirmed existing 66-image staging allowlist is unchanged; review report totals remain 70 normalized outputs (66 existing + 4 review-only), 63 rejects/failures and 1,129 image-pending. PR browser QA #50067535103 is still in progress on documentation-updated head `255c5fd3b79b7673298a8382ae97af229676b526`; do not call it passed until terminal. Scheduled dispatcher #50067907829 succeeded with all queue/preflight/dispatch steps skipped because the canonical historical trigger is paused/disabled. Current-main Live Pages run #50048010966 passed 34/34 desktop/mobile checks. Latest V7 preflight #49990477356 passed on older main SHA `b1ed7dd245bce4149531119a9356044e794d2e60`, not current main `1839676b3c22fd730c07df63256f8748e64b4bed`.
+
+
+## 2026-12-17 registration validation rejection tests
+
+A second rollback-only synthetic test passed all fail-closed negative cases on the isolated Neon dev branch:
+- Consent payload and server snapshot mismatch rejected as `CONSENT_SNAPSHOT_MISMATCH`.
+- Unapproved top-level bank-account field rejected as `UNSUPPORTED_REGISTRATION_FIELD`.
+- Unapproved applicant email field rejected by the allowlist.
+- Oversized registration payload rejected as `REGISTRATION_PAYLOAD_TOO_LARGE`.
+- Missing authenticated subject rejected as `AUTH_REQUIRED`.
+
+All writes were contained in an exception subtransaction and rolled back. Independent post-test counts remained zero for synthetic users, registration intakes, review events and registration-submission audit events. These are DB/RPC validation tests only; real email OTP and a real browser Auth session remain pending.

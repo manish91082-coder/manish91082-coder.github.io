@@ -1,0 +1,4 @@
+{
+  "buildCommand": "if [ \"$VERCEL_GIT_COMMIT_REF\" = gramsetu-parallel-delivery-20261217 ]; then export GRAMSETU_SHARED_COMMERCE_SHA=\"$VERCEL_GIT_COMMIT_SHA\"; fi; node scripts/configure-vercel-marketplace-preview.mjs",
+  "outputDirectory": "."
+}

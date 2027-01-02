@@ -1,0 +1,497 @@
+{
+  "baseline": "7b8e179e8fdbce47b08e1633dc6b1db4e3424154",
+  "source_pack_sha256": "25e761e553d242bcaad9087970605463519dcaafac0eb8cd6fee9bbacbef168b",
+  "source_pack_members": {
+    "05-historical-design-and-audits/GramSetu-Source-Parity-Audit-Hindi.md": "62d642b442b237a39d55f3e29c50279feada03f609cf9e7980408b31216b5ac6",
+    "03-current-demo-reference/GramSetu-Unified-Verification-Hindi.md": "66c80d777e08d372b99e20f088ede8f52cdb421d3f317b1cf11d1851b59cc89f"
+  },
+  "groups": [
+    {
+      "id": "T01",
+      "title": "Cross-cutting shell/accessibility",
+      "decisions": [
+        1,
+        3,
+        25,
+        26,
+        63,
+        66,
+        67,
+        68,
+        69,
+        78,
+        106,
+        107,
+        108
+      ],
+      "roles": "guest, buyer, all roles",
+      "ui_source_candidates": [
+        "gramsetu/marketplace/city-commercial-catalogue.js",
+        "gramsetu/marketplace/city-commercial-app.js",
+        "gramsetu/marketplace/city-commercial-easy.js",
+        "gramsetu/marketplace/city-commercial-bag.js"
+      ],
+      "native_sql_candidates": [
+        "gramsetu/marketplace/db/proposed/0161_city_commercial_catalogue_publication.sql",
+        "gramsetu/marketplace/db/proposed/0176_city_commercial_public_media.sql",
+        "gramsetu/marketplace/db/proposed/0203_city_commercial_collection_browse.sql"
+      ],
+      "browser_restore_or_spec_candidates": [
+        "gramsetu/marketplace/e2e/city-commercial-collection-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-easy-mode-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-home-visual.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-layout-restore.cjs"
+      ],
+      "required_same_build_acceptance": "Both markets, three collections + provenance/cow, four actions/shortcuts, 47 contextual tabs and Hindi search/pack price. Real 320px reflow/keyboard/TalkBack/VoiceOver; no placeholder mistaken for action.",
+      "independent_real_or_approval_gate": "TECH+OPS actual low-literacy and device acceptance",
+      "evidence_status": "SOURCE_REFERENCES_ONLY: current exact integrated run not established"
+    },
+    {
+      "id": "T02",
+      "title": "Identity, privacy, drafts, recovery",
+      "decisions": [
+        2,
+        4,
+        5,
+        6,
+        32,
+        50,
+        58,
+        112,
+        114
+      ],
+      "roles": "guest, customer, producer, seller, center, outsider",
+      "ui_source_candidates": [
+        "gramsetu/marketplace/city-commercial-transport.js",
+        "gramsetu/marketplace/city-commercial-enrollment.js",
+        "gramsetu/marketplace/city-commercial-evidence-intake.js",
+        "gramsetu/marketplace/city-commercial-buyer.js"
+      ],
+      "native_sql_candidates": [
+        "gramsetu/marketplace/db/proposed/0143_city_commercial_enrollment.sql",
+        "gramsetu/marketplace/db/proposed/0146_city_commercial_actor_activation.sql",
+        "gramsetu/marketplace/db/proposed/0155_city_commercial_buyer_workflow.sql",
+        "gramsetu/marketplace/db/proposed/0184_city_commercial_private_evidence_intake.sql",
+        "gramsetu/marketplace/db/proposed/0187_city_commercial_private_evidence_rate.sql",
+        "gramsetu/marketplace/db/proposed/0196_city_commercial_enrollment_review_workqueue.sql",
+        "gramsetu/marketplace/db/proposed/0201_city_commercial_owner_aftercare_read.sql"
+      ],
+      "browser_restore_or_spec_candidates": [
+        "gramsetu/marketplace/e2e/city-commercial-account-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-enrollment-review.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-enrollment.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-evidence-intake.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-server-transport-restore.cjs"
+      ],
+      "required_same_build_acceptance": "Fresh verified roles, reload, draft preservation on offline, shared phone signout/account switch denial, manual PIN/no private number center assisted, consent, deletion/correction, failed recovery revokes old session; no network fallback or secret export.",
+      "independent_real_or_approval_gate": "Real provider identity/recovery, privacy/retention review and verified contacts",
+      "evidence_status": "SOURCE_REFERENCES_ONLY: current exact integrated run not established"
+    },
+    {
+      "id": "T03",
+      "title": "Enrollment, qualification and documents",
+      "decisions": [
+        22,
+        30,
+        37,
+        51,
+        60,
+        91,
+        92
+      ],
+      "roles": "producer, reviewer, operations, seller, franchise, distributor, delivery",
+      "ui_source_candidates": [
+        "gramsetu/marketplace/city-commercial-enrollment.js",
+        "gramsetu/marketplace/city-commercial-enrollment-review.js",
+        "gramsetu/marketplace/city-commercial-membership-documents.js",
+        "gramsetu/marketplace/city-commercial-evidence-intake.js",
+        "gramsetu/marketplace/city-commercial-delivery.js"
+      ],
+      "native_sql_candidates": [
+        "gramsetu/marketplace/db/proposed/0124_city_p0_seller_admission.sql",
+        "gramsetu/marketplace/db/proposed/0127_city_p0_seller_draft_site.sql",
+        "gramsetu/marketplace/db/proposed/0137_city_p0_franchise_admission.sql",
+        "gramsetu/marketplace/db/proposed/0140_city_p0_distributor_pending_admission.sql",
+        "gramsetu/marketplace/db/proposed/0143_city_commercial_enrollment.sql",
+        "gramsetu/marketplace/db/proposed/0146_city_commercial_actor_activation.sql",
+        "gramsetu/marketplace/db/proposed/0165_city_commercial_delivery_admission.sql",
+        "gramsetu/marketplace/db/proposed/0182_city_commercial_membership_documents.sql",
+        "gramsetu/marketplace/db/proposed/0184_city_commercial_private_evidence_intake.sql",
+        "gramsetu/marketplace/db/proposed/0196_city_commercial_enrollment_review_workqueue.sql",
+        "gramsetu/marketplace/db/proposed/0204_city_commercial_membership_request_binding.sql"
+      ],
+      "browser_restore_or_spec_candidates": [
+        "gramsetu/marketplace/e2e/city-commercial-delivery-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-enrollment-review.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-enrollment.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-evidence-intake.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-membership-documents.spec.cjs"
+      ],
+      "required_same_build_acceptance": "Each role application→terms→independent verifier→distinct Ops→approved scope; real server-generated correct dated/versioned document; reject/suspend/expiry, same actor double approval denial; no fictional government certificate.",
+      "independent_real_or_approval_gate": "Actual legal entity and partner documents, independent reviewers",
+      "evidence_status": "SOURCE_REFERENCES_ONLY: current exact integrated run not established"
+    },
+    {
+      "id": "T04",
+      "title": "Listing provenance, safety, food, nutrition",
+      "decisions": [
+        7,
+        8,
+        19,
+        20,
+        21,
+        34,
+        35,
+        36,
+        40,
+        93
+      ],
+      "roles": "producer, seller, verifier, operations, buyer",
+      "ui_source_candidates": [
+        "gramsetu/marketplace/city-commercial-catalogue.js",
+        "gramsetu/marketplace/city-commercial-catalogue-import.js",
+        "gramsetu/marketplace/city-commercial-evidence-intake.js",
+        "gramsetu/marketplace/city-commercial-stock.js"
+      ],
+      "native_sql_candidates": [
+        "gramsetu/marketplace/db/proposed/0128_city_p0_reviewed_variant_draft.sql",
+        "gramsetu/marketplace/db/proposed/0130_city_p0_variant_evidence_publication.sql",
+        "gramsetu/marketplace/db/proposed/0131_city_p0_inbound_inventory.sql",
+        "gramsetu/marketplace/db/proposed/0148_city_commercial_offer_scope.sql",
+        "gramsetu/marketplace/db/proposed/0161_city_commercial_catalogue_publication.sql",
+        "gramsetu/marketplace/db/proposed/0163_city_commercial_catalogue_authorized_context.sql",
+        "gramsetu/marketplace/db/proposed/0169_city_commercial_catalogue_evidence_runtime.sql",
+        "gramsetu/marketplace/db/proposed/0176_city_commercial_public_media.sql",
+        "gramsetu/marketplace/db/proposed/0203_city_commercial_collection_browse.sql"
+      ],
+      "browser_restore_or_spec_candidates": [
+        "gramsetu/marketplace/e2e/city-commercial-catalogue-import.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-catalogue.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-evidence-intake.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-stock-restore.cjs"
+      ],
+      "required_same_build_acceptance": "Producer variant/pack/batch and approval, source-backed descriptions + exact media rights, seller price/unit/MRP + safety, inspected quarantine/release, expiry/batch hold target isolation, food nutrition/allergy voice, made-to-order distinct ETA.",
+      "independent_real_or_approval_gate": "Actual SKU/food/legal metrology/rights, expert review and physical stock",
+      "evidence_status": "SOURCE_REFERENCES_ONLY: current exact integrated run not established"
+    },
+    {
+      "id": "T05",
+      "title": "Stock, multi-seller cart, routing, franchise wholesale",
+      "decisions": [
+        9,
+        10,
+        27,
+        33,
+        38,
+        39,
+        42,
+        46,
+        55,
+        59,
+        97,
+        99
+      ],
+      "roles": "buyer, producer, seller, distributor, franchise, operator, outsider",
+      "ui_source_candidates": [
+        "gramsetu/marketplace/city-commercial-stock.js",
+        "gramsetu/marketplace/city-commercial-bag.js",
+        "gramsetu/marketplace/city-commercial-buyer.js",
+        "gramsetu/marketplace/city-commercial-operations.js",
+        "gramsetu/marketplace/city-commercial-catalogue.js"
+      ],
+      "native_sql_candidates": [
+        "gramsetu/marketplace/db/proposed/0123_city_offline_pos_stock_allotment.sql",
+        "gramsetu/marketplace/db/proposed/0125_city_pos_terminal_reconciliation.sql",
+        "gramsetu/marketplace/db/proposed/0145_city_inventory_custody_gateway.sql",
+        "gramsetu/marketplace/db/proposed/0148_city_commercial_offer_scope.sql",
+        "gramsetu/marketplace/db/proposed/0149_city_commercial_pickup_checkout.sql",
+        "gramsetu/marketplace/db/proposed/0154_city_commercial_franchise_retail_scope.sql",
+        "gramsetu/marketplace/db/proposed/0156_city_commercial_wholesale_title.sql",
+        "gramsetu/marketplace/db/proposed/0159_city_commercial_franchise_owned_retail.sql",
+        "gramsetu/marketplace/db/proposed/0162_city_commercial_stock_dashboard.sql",
+        "gramsetu/marketplace/db/proposed/0172_city_commercial_home_order_provenance.sql",
+        "gramsetu/marketplace/db/proposed/0181_city_commercial_title_pos_test.sql"
+      ],
+      "browser_restore_or_spec_candidates": [
+        "gramsetu/marketplace/e2e/city-commercial-bag-app-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-bag.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-collection-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-operations-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-stock-restore.cjs"
+      ],
+      "required_same_build_acceptance": "Real canonical custody transfer/wholesale title, correct and quarantined counts, one ledger; 2 sellers bag partial approve, exact charge/capacity, last unit concurrent POS vs online, receiver mismatch, no advance stock reservation, availability routing nonexclusive.",
+      "independent_real_or_approval_gate": "Actual custody, inventory and service area",
+      "evidence_status": "SOURCE_REFERENCES_ONLY: current exact integrated run not established"
+    },
+    {
+      "id": "T06",
+      "title": "Checkout/payment and COD",
+      "decisions": [
+        11,
+        28,
+        41,
+        48,
+        57,
+        100
+      ],
+      "roles": "customer, seller, finance, center, provider, reviewer",
+      "ui_source_candidates": [
+        "gramsetu/marketplace/city-commercial-buyer.js",
+        "gramsetu/marketplace/city-commercial-center-cash.js",
+        "gramsetu/marketplace/city-commercial-finance.js",
+        "gramsetu/marketplace/city-commercial-home.js",
+        "gramsetu/marketplace/city-commercial-operations.js"
+      ],
+      "native_sql_candidates": [
+        "gramsetu/marketplace/db/checks/0144_commercial_payment_bridge_contract.sql",
+        "gramsetu/marketplace/db/checks/0151_commercial_payment_runtime_contract.sql",
+        "gramsetu/marketplace/db/checks/0158_commercial_runtime_rate_contract.sql",
+        "gramsetu/marketplace/db/proposed/0144_commercial_payment_bridge.sql",
+        "gramsetu/marketplace/db/proposed/0151_commercial_payment_runtime_boundary.sql",
+        "gramsetu/marketplace/db/proposed/0158_commercial_runtime_rate_limits.sql",
+        "gramsetu/marketplace/db/proposed/0164_city_commercial_cancel_refund_authorization.sql",
+        "gramsetu/marketplace/db/proposed/0166_city_commercial_settlement_accounting.sql",
+        "gramsetu/marketplace/db/proposed/0174_city_commercial_home_payment_adapter.sql",
+        "gramsetu/marketplace/db/proposed/0183_city_commercial_center_cash_test.sql",
+        "gramsetu/marketplace/db/proposed/0186_city_commercial_center_cash_ui_packets.sql",
+        "gramsetu/marketplace/db/proposed/0190_city_commercial_center_cash_release_contract.sql",
+        "gramsetu/marketplace/db/proposed/0193_city_commercial_live_launch_gate.sql",
+        "gramsetu/marketplace/db/proposed/0194_city_commercial_live_existing_payment_gate.sql"
+      ],
+      "browser_restore_or_spec_candidates": [
+        "gramsetu/marketplace/e2e/city-commercial-buyer-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-center-cash-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-finance-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-home-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-home-support-app-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-home-visual.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-operations-restore.cjs"
+      ],
+      "required_same_build_acceptance": "Sandbox payment callback authentic, duplicate/amount mismatch/unknown response/late success, original-method refund, verified center cash/COD shift discrepancy close and case remains, payout once by independent Finance; no success based on browser.",
+      "independent_real_or_approval_gate": "Provider sandbox/merchant and exact money/settlement approvals",
+      "evidence_status": "SOURCE_REFERENCES_ONLY: current exact integrated run not established"
+    },
+    {
+      "id": "T07",
+      "title": "Delivery/aftercare/returns/cancellation",
+      "decisions": [
+        12,
+        43,
+        44,
+        45,
+        47,
+        49,
+        54,
+        88,
+        89,
+        90,
+        98,
+        101,
+        102,
+        103,
+        105
+      ],
+      "roles": "buyer, seller, delivery, counter, support, operations, finance",
+      "ui_source_candidates": [
+        "gramsetu/marketplace/city-commercial-aftercare.js",
+        "gramsetu/marketplace/city-commercial-home.js",
+        "gramsetu/marketplace/city-commercial-home-returns.js",
+        "gramsetu/marketplace/city-commercial-delivery.js",
+        "gramsetu/marketplace/city-commercial-operations.js",
+        "gramsetu/marketplace/city-commercial-buyer.js",
+        "gramsetu/marketplace/city-commercial-support.js"
+      ],
+      "native_sql_candidates": [
+        "gramsetu/marketplace/db/proposed/0147_city_commercial_pickup_lifecycle.sql",
+        "gramsetu/marketplace/db/proposed/0152_city_commercial_pickup_returns.sql",
+        "gramsetu/marketplace/db/proposed/0153_city_commercial_refund_authorization.sql",
+        "gramsetu/marketplace/db/proposed/0157_city_commercial_return_workqueue.sql",
+        "gramsetu/marketplace/db/proposed/0160_city_commercial_pickup_cancellation.sql",
+        "gramsetu/marketplace/db/proposed/0164_city_commercial_cancel_refund_authorization.sql",
+        "gramsetu/marketplace/db/proposed/0167_city_commercial_pickup_reauth_runtime.sql",
+        "gramsetu/marketplace/db/proposed/0168_city_commercial_home_delivery_quote.sql",
+        "gramsetu/marketplace/db/proposed/0173_city_commercial_pickup_batch.sql",
+        "gramsetu/marketplace/db/proposed/0175_city_commercial_home_fulfilment_test.sql",
+        "gramsetu/marketplace/db/proposed/0179_city_commercial_support.sql",
+        "gramsetu/marketplace/db/proposed/0180_city_commercial_home_return_refund.sql",
+        "gramsetu/marketplace/db/proposed/0185_city_commercial_home_return_review_packets.sql",
+        "gramsetu/marketplace/db/proposed/0197_city_commercial_pickup_aftercare_recovery.sql",
+        "gramsetu/marketplace/db/proposed/0198_city_commercial_live_pickup_action_packets.sql",
+        "gramsetu/marketplace/db/proposed/0201_city_commercial_owner_aftercare_read.sql"
+      ],
+      "browser_restore_or_spec_candidates": [
+        "gramsetu/marketplace/e2e/city-commercial-aftercare-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-cancellation-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-delivery-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-home-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-home-support-app-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-home-visual.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-operations-restore.cjs"
+      ],
+      "required_same_build_acceptance": "Seller accept→pack→OTP/alternate handover→delivery+receipt; failed attempt; change slot/address before pack atomic; wrong/damaged/change mind authorized return, quarantine (not sellable), inspection + refund + exact accounting; complaint copy/reopen/recheck, historical records during sales stop.",
+      "independent_real_or_approval_gate": "Physical counter/delivery proof, supplier return terms, real support staff",
+      "evidence_status": "SOURCE_REFERENCES_ONLY: current exact integrated run not established"
+    },
+    {
+      "id": "T08",
+      "title": "Operational dashboards, training, audit",
+      "decisions": [
+        13,
+        14,
+        15,
+        16,
+        23,
+        56,
+        104,
+        117
+      ],
+      "roles": "seller, franchise, delivery, operations, finance, support",
+      "ui_source_candidates": [
+        "gramsetu/marketplace/city-commercial-ops-health.js",
+        "gramsetu/marketplace/city-commercial-operations.js",
+        "gramsetu/marketplace/city-commercial-delivery.js",
+        "gramsetu/marketplace/city-commercial-stock.js",
+        "gramsetu/marketplace/city-commercial-finance.js",
+        "gramsetu/marketplace/city-commercial-support.js"
+      ],
+      "native_sql_candidates": [
+        "gramsetu/marketplace/db/proposed/0150_city_commercial_pickup_operator_workqueue.sql",
+        "gramsetu/marketplace/db/proposed/0157_city_commercial_return_workqueue.sql",
+        "gramsetu/marketplace/db/proposed/0162_city_commercial_stock_dashboard.sql",
+        "gramsetu/marketplace/db/proposed/0165_city_commercial_delivery_admission.sql",
+        "gramsetu/marketplace/db/proposed/0166_city_commercial_settlement_accounting.sql",
+        "gramsetu/marketplace/db/proposed/0170_city_commercial_settlement_review_packets.sql",
+        "gramsetu/marketplace/db/proposed/0178_city_commercial_home_settlement.sql",
+        "gramsetu/marketplace/db/proposed/0179_city_commercial_support.sql",
+        "gramsetu/marketplace/db/proposed/0188_city_commercial_ops_health.sql",
+        "gramsetu/marketplace/db/proposed/0196_city_commercial_enrollment_review_workqueue.sql"
+      ],
+      "browser_restore_or_spec_candidates": [
+        "gramsetu/marketplace/e2e/city-commercial-delivery-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-disclosure-app-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-finance-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-operations-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-stock-restore.cjs"
+      ],
+      "required_same_build_acceptance": "All 47 tabs map concrete actions with authorization, today work/earnings and exceptions first, scoped metrics, logs/history, training practice then privilege, affected scope stop/reopen verified, notification choice.",
+      "independent_real_or_approval_gate": "Named staffing and real operations signed handoff",
+      "evidence_status": "SOURCE_REFERENCES_ONLY: current exact integrated run not established"
+    },
+    {
+      "id": "T09",
+      "title": "Offers, sustainable AI, growth, revenue",
+      "decisions": [
+        24,
+        64,
+        65,
+        70,
+        71,
+        72,
+        73,
+        74,
+        76,
+        77,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        86,
+        87,
+        109,
+        110,
+        111,
+        113
+      ],
+      "roles": "buyer, seller, operations, AI internal, marketing",
+      "ui_source_candidates": [
+        "gramsetu/marketplace/city-commercial-catalogue.js",
+        "gramsetu/marketplace/city-commercial-bag.js",
+        "gramsetu/marketplace/city-commercial-app.js"
+      ],
+      "native_sql_candidates": [
+        "gramsetu/marketplace/db/proposed/0161_city_commercial_catalogue_publication.sql",
+        "gramsetu/marketplace/db/proposed/0163_city_commercial_catalogue_authorized_context.sql",
+        "gramsetu/marketplace/db/proposed/0169_city_commercial_catalogue_evidence_runtime.sql",
+        "gramsetu/marketplace/db/proposed/0203_city_commercial_collection_browse.sql"
+      ],
+      "browser_restore_or_spec_candidates": [
+        "gramsetu/marketplace/e2e/city-commercial-catalogue-import.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-catalogue.spec.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-collection-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-layout-restore.cjs"
+      ],
+      "required_same_build_acceptance": "No paid rank/dark patterns, separate search/recommendations, max 3 editable boxes, actual eligibility/price and opt-in alerts, margin reconciliation, distinct consent/approval; data stays internal, pilot metrics and model rollback. Real workflows not inferred from demo.",
+      "independent_real_or_approval_gate": "Actual cost/commission, campaigns and privacy/AI review; external communication only approved",
+      "evidence_status": "SOURCE_REFERENCES_ONLY: current exact integrated run not established"
+    },
+    {
+      "id": "T10",
+      "title": "Gaon Saathi reverse or wholesale inquiry (preserve full Goal)",
+      "decisions": [
+        17,
+        18,
+        29,
+        31,
+        52,
+        53,
+        61,
+        62,
+        75,
+        85,
+        94,
+        95,
+        96
+      ],
+      "roles": "village center, buyer, RFQ seller, operator, licensed partner",
+      "ui_source_candidates": [
+        "gramsetu/marketplace/city-commercial-app.js"
+      ],
+      "native_sql_candidates": [
+        "gramsetu/marketplace/db/proposed/0117_hosted_gaon_service_workspace.sql"
+      ],
+      "browser_restore_or_spec_candidates": [
+        "gramsetu/marketplace/e2e/city-commercial-collection-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-layout-restore.cjs"
+      ],
+      "required_same_build_acceptance": "Preserve reverse goods/rent/repair/quote and no drift. Test reverse journeys separately, max 3 written independent RFQ quotes, individual consents, nonregulated referral. Rule 31 end-to-end both directions before full expansion; P0 City is not full Goal.",
+      "independent_real_or_approval_gate": "Qualified village partners and real two-way field evidence",
+      "evidence_status": "SOURCE_REFERENCES_ONLY: current exact integrated run not established"
+    },
+    {
+      "id": "T11",
+      "title": "Launch, access governance",
+      "decisions": [
+        115,
+        116
+      ],
+      "roles": "guest, buyer, independent Tech/Ops, owner",
+      "ui_source_candidates": [
+        "gramsetu/marketplace/city-commercial-transport.js",
+        "gramsetu/marketplace/city-commercial-build.js",
+        "gramsetu/marketplace/city-commercial-app.js",
+        "gramsetu/marketplace/city-commercial-public-disclosure.js"
+      ],
+      "native_sql_candidates": [
+        "gramsetu/marketplace/db/proposed/0192_city_commercial_public_disclosure.sql",
+        "gramsetu/marketplace/db/proposed/0193_city_commercial_live_launch_gate.sql",
+        "gramsetu/marketplace/db/proposed/0194_city_commercial_live_existing_payment_gate.sql",
+        "gramsetu/marketplace/db/proposed/0199_city_commercial_live_receipt_readback.sql",
+        "gramsetu/marketplace/db/proposed/0200_city_commercial_fiscal_qa_contract.sql",
+        "gramsetu/marketplace/db/proposed/0202_city_commercial_external_fiscal_admission.sql"
+      ],
+      "browser_restore_or_spec_candidates": [
+        "gramsetu/marketplace/e2e/city-commercial-collection-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-disclosure-app-restore.cjs",
+        "gramsetu/marketplace/e2e/city-commercial-server-transport-restore.cjs"
+      ],
+      "required_same_build_acceptance": "Exact SHA/host/DB release packet, default-off rollback, no host login guest, app auth private, limited capacity and no alias exposure; source parity, hosted synthetic then real only after approvals.",
+      "independent_real_or_approval_gate": "Tech+Ops written and applicable owner release, verified business fiscal/provider/cost/field",
+      "evidence_status": "SOURCE_REFERENCES_ONLY: current exact integrated run not established"
+    }
+  ],
+  "base_commercial_menu_count": 15,
+  "original_tabs_in_base_menu": 6,
+  "caveat": "Source candidate mentions are not observed behavior or PASS; use exact hosted/disposable evidence separately."
+}

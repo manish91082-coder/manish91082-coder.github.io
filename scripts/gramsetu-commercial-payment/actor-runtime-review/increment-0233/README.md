@@ -1,0 +1,7 @@
+# 0233 signed TEST offer and box previews only
+Exact SQL d55da0cdf9d709006a7d4cb3413d94ccf1e971b4ad0f1697af9ff92c1e58dc03. Dedicated NOLOGIN two-route read-only preview; no order, reservation, price override, seller charge, payment or ledger mutation. Exact reviewed campaign amounts/consents and current canonical base quote; box components individually reviewed and distinct SKU/scope, same TEST merchant/site/PIN/slot, exact terms, bounded 3 offers and 3 boxes. Additional independently reviewed box SKU intentionally beyond anchor offer; no payable box/discount checkout. JS exact projection independently checks arithmetic, scope and user/session; explicit confirmation required, no automatic selection or provider IDs. Native fixture checks revoked/stale/forged inputs, duplicate SKU and unchanged canonical price/stock/ledger; local isolated rollback.
+
+Run from actor-runtime-review after exact prior review-only overlays:
+  node combined-0233-increment.test.mjs
+  node --test increment-0231/*.test.mjs increment-0232/*.test.mjs increment-0233/*.test.mjs
+Combined exact 132+0205–0233 compile/closed parity and new0230–33 positive/negative local native fixtures. Prior exact0230-predecessor positive fixture evidence remains separately verified in prior package; not re-running all previous native positives saves CI runtime. No host, real auth session, provider or live activation. Prior standalone non-TEST fix remains separate exact tracked correction.

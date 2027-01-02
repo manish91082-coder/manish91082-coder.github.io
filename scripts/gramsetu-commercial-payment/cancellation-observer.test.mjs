@@ -1,0 +1,15 @@
+import{test}from'node:test';import assert from'node:assert/strict';
+import{createCommercialCancellationObserver}from'./cancellation-observer.mjs';
+const orderId='11111111-1111-4111-8111-111111111111',obs='22222222-2222-4222-8222-222222222222';
+const providerOrderId='order_QA',config={mode:'test',allowTest:true,allowCancelReview:true,keyId:'rzp_test_QA',keySecret:'dummy-key-secret-only',accountId:'acc_QA'};
+function fixture({order={},payments={},uncommitted=false}={}){const calls=[],db=[];
+ const o={entity:'order',id:providerOrderId,status:'paid',currency:'INR',amount:3000,amount_paid:3000,amount_due:0,attempts:2,...order};
+ const list={entity:'collection',count:2,items:[{entity:'payment',id:'pay_paid',order_id:providerOrderId,amount:3000,currency:'INR',captured:true,status:'refunded',amount_refunded:3000,email:'private-email'}, {entity:'payment',id:'pay_failed',order_id:providerOrderId,amount:3000,currency:'INR',captured:false,status:'failed',amount_refunded:0}],...payments};
+ const observe=createCommercialCancellationObserver({config,fetchImpl:async(url,opts)=>{calls.push([url,opts.method]);assert.equal(opts.method,'GET');assert.equal(opts.redirect,'error');assert.ok(opts.signal instanceof AbortSignal);return {ok:true,json:async()=>url.endsWith('/payments')?list:o};},runCommitted:async(sql,params)=>{db.push([sql,params]);return {rows:[{value:uncommitted?null:obs}]};}});
+ return{calls,db,observe:()=>observe({orderId,providerOrderId})};
+}
+test('disabled and explicit mode configuration',async()=>{await assert.rejects(createCommercialCancellationObserver()(),{code:'commercial_cancel_observation_disabled'});assert.throws(()=>createCommercialCancellationObserver({config,fetchImpl:()=>{}}));});
+test('paid order exact complete failed/refunded attempts; GET only; immutable DB evidence and no PII',async()=>{const f=fixture();assert.deepEqual(await f.observe(),{observationId:obs,state:'DUAL_REVIEW_REQUIRED'});assert.deepEqual(f.calls.map(x=>x[1]),['GET','GET']);assert.equal(f.db.length,1);assert.ok(!JSON.stringify(f.db).includes('private-email'));assert.match(f.db[0][0],/gramsetu_payment_runtime.record_cancel_observation/);assert.equal(f.db[0][1][0],orderId);});
+test('created/attempted/expired-looking order remains payable, no false terminal proof',async()=>{for(const state of ['created','attempted','expired','cancelled']){const f=fixture({order:{status:state}});await assert.rejects(f.observe());assert.equal(f.db.length,0);}});
+test('incomplete, unknown, duplicated or still-authorized attempts never release',async()=>{for(const p of [{count:1},{count:2,items:[]},{items:[{entity:'payment',id:'pay_auth',order_id:providerOrderId,amount:3000,currency:'INR',captured:false,status:'authorized',amount_refunded:0},{entity:'payment',id:'pay_ref',order_id:providerOrderId,amount:3000,currency:'INR',captured:true,status:'refunded',amount_refunded:3000}]}]){const f=fixture({payments:p});await assert.rejects(f.observe());assert.equal(f.db.length,0);}});
+test('no committed observation no approval success',async()=>{const f=fixture({uncommitted:true});await assert.rejects(f.observe());});

@@ -1,0 +1,5 @@
+2ffe90ca52c19c4dec8f9adf18fac4013d17379e5d5ee33b91d73eb55af9b363  README.md
+bfc9626c1879fd0a4edac27ba22f1d38cb61defe7af8fcaff991ca2b9ee79f46  auth-proxy.mjs
+7d547bd62ed570cce1970c7236c69be5b5a1477a246663c4394411251682b1e4  auth-cookie-order.test.mjs
+3aac88c147f7b68cb5e62edfd9d9f7f5f5a34cd261b316d7456379187f6646bd  auth-cookie-order.browser.mjs
+95b39e922f5f6869a36dd740b64fdb17df6b4ab8dd5b908c443ff0e091e92ea7  auth-proxy-cookie-race.patch

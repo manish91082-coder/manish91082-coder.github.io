@@ -1,0 +1,9 @@
+
+> gramsetu-marketplace-browser-qa@1.0.0 test:webkit
+> playwright test --config=playwright.webkit.config.cjs --list --project=desktop-webkit
+
+Listing tests:
+  [desktop-webkit] › webkit-smoke.spec.cjs:21:1 › WebKit public route and registration smoke: all public route families render
+  [desktop-webkit] › webkit-smoke.spec.cjs:61:1 › WebKit renders all 47 workspace tabs with one valid host and no overflow
+  [desktop-webkit] › webkit-smoke.spec.cjs:89:1 › WebKit primary entry screens pass focused WCAG 2.1 A/AA Axe scans
+Total: 3 tests in 1 file

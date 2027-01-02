@@ -1,0 +1,20 @@
+{
+  "baseArchive": "52e4f31ff26a4d84c00378307ee0266de28376d8b2216eabccbee9535fc47ae1",
+  "baseFiles": {
+    "rich-city-build.js": "1b8a4d7b95b7b8fe8fa0b7524ecc7be7acc56237ab78a6a4cd65a85f3c1a3b46",
+    "rich-city-shell.js": "099202ddcc9b903bbba02da34223de3da02529bfe3552261db00fa275e8079c0"
+  },
+  "baseManifest": "30d559e0a9fb780142e922dd046021737f5f72f54ee3e9431f6f665702d52915",
+  "baseSource": "ccbef46f28315c0eec73a9c640e77781ff9c5298",
+  "defaultClosed": true,
+  "deployed": false,
+  "priorAtomicOverlayManifestSha256": "e36488f8b06f4e54cc913b03ec370cdfbc1c9cb22584ca1b2ba7e6f7d8964627",
+  "productionReady": false,
+  "reviewOnlyFiles": {
+    "rich-city-build.review.js": "f87879e82715aa43402feb37b71cf73e8a1e677ecc8f3f85cba2b00995e0e461",
+    "rich-city-shell.review.js": "e4b9faeaf2f68d4fcb545e9220c7536e4e66b5c3d7e37310abd13db9f13db45e",
+    "rich-mixed-atomic-test.mjs": "4f142763621ad99df1572d194a4d2c9e5ac2c59574e94ce5472a235aca0b12df",
+    "rich-mixed-bag-review.mjs": "691b000c307d1ba9dad71395ba932bad3e0f7b6a5aab968a9753e68f5bc584af",
+    "rich-mixed-payable-test.mjs": "b2b115dd06e67019bd561eca7f6880d8faeeb220ddd3e60c2108bae4e3923e36"
+  }
+}

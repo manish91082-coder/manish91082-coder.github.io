@@ -1,0 +1,27 @@
+--- increment-0236/native_focused.py
++++ increment-0236/native_focused.py
+@@ -97,6 +97,24 @@
+         with db.transaction(force_rollback=True):
+             db.execute("UPDATE marketplace.city_commercial_ops_health_policies SET enabled=false,revoked_at=clock_timestamp() WHERE mode='test'");assert read(deny=True) is None
+         assert read()['counts']==r['counts']
++        # Existing valid signature/profile still cannot bridge to HOME.
++        with db.transaction(force_rollback=True):
++            assert val("SELECT gramsetu_test_private.profile_current(%s)->>'mode'",(lane,))=='test'
++        try:
++            with db.transaction(force_rollback=True):
++                val("SELECT gramsetu_test_private.profile_current('gs_test_commercial_home_status')")
++            raise AssertionError('unadmitted HOME profile accepted')
++        except DBError as e:assert e.sqlstate=='42501'
++        try:
++            with db.transaction(force_rollback=True):
++                db.execute('SET SESSION AUTHORIZATION '+lane)
++                val("SELECT marketplace.list_my_city_commercial_home_work('BUYER',20)")
++            raise AssertionError('valid signed OPS lane reached HOME')
++        except DBError as e:assert e.sqlstate=='42501'
++        finally:trusted()
++        assert read()['counts']==r['counts']
++        print('PASS current signed synthetic OPS profile cannot acquire HOME admission or execute canonical HOME work; original signed route still works')
++
+         assert not val("SELECT has_table_privilege(%s,'marketplace.orders','SELECT')",(lane,)) and not val("SELECT has_function_privilege(%s,'marketplace.read_city_commercial_ops_health(text,text,integer)','EXECUTE')",(lane,))
+         print('PASS native 0236 two actual canonical TEST orders, only one exact approved scope, 2 real signals, limited counts, wrong actor/mode/role/expiry/revocation and raw ACL denial')
+     assert val('SELECT count(*) FROM marketplace.orders')==baseline

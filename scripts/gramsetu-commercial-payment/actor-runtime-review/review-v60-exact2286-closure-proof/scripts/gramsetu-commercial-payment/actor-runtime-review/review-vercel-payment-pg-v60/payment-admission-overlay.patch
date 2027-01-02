@@ -1,0 +1,59 @@
+--- payment-admission-base.mjs
++++ payment-admission-pg.mjs
+@@ -28,7 +28,7 @@
+ const closed=()=>Object.freeze({enabled:false,paymentConfig:null,webhook:null,refund:null});
+ async function wait(fn,ms,signal){if(signal?.aborted)close();const c=new AbortController();let timer,reject;const abort=()=>{c.abort();reject?.(Error('GS_PAYMENT_UNCONFIRMED'))};signal?.addEventListener('abort',abort,{once:true});try{return await Promise.race([new Promise((_,rej)=>{reject=rej;timer=setTimeout(abort,ms)}),Promise.resolve().then(()=>{if(c.signal.aborted||signal?.aborted)close();return fn(c.signal)})])}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort)}}
+ async function responseBound(r,signal){need(r instanceof Response&&r.status>=200&&r.status<=599&&/^application\/json(?:;|$)/i.test(r.headers.get('content-type')||'')&&!r.headers.has('content-encoding'));const reader=r.body?.getReader();need(reader);let n=0;const parts=[];try{for(;;){need(!signal.aborted);const x=await reader.read();if(x.done)break;n+=x.value.byteLength;need(n<=262144);parts.push(Buffer.from(x.value))}}finally{try{await reader.cancel()}catch{}reader.releaseLock()}return new Response(Buffer.concat(parts),{status:r.status,headers:{'content-type':'application/json'}})}
+-async function assemble(o,fixture=false){
++async function assemble(o,fixture=false,orderScope=null){
+  try{
+   const {enabled,sourceRoot,review,reviewSha256,reviewPublicKeys,signatures,readCurrentReview,approval,approvalSha256,privatePayment,preflightPin,proofKey,roleTransports,rateLimitHashSecret,clock=Date.now}=o;let {refundApproval,webhookEndpoint}=o;
+   if(enabled!==true)return closed();
+@@ -64,10 +64,10 @@
+    need(current()&&typeof url==='string'&&options?.redirect==='error'&&options.headers?.Authorization==='Basic '+Buffer.from(r.keyId+':'+privateCfg.keySecret).toString('base64')&&options.headers.Accept==='application/json'&&options.signal instanceof AbortSignal);
+    const u=new URL(url);need(u.origin==='https://api.razorpay.com'&&!u.username&&!u.password&&!u.search&&!u.hash);
+    const path=u.pathname,m=options.method;
+-   if(!refund){need(m==='POST'&&path==='/v1/orders'||m==='GET'&&/^\/v1\/(payments\/pay_|refunds\/rfnd_)[A-Za-z0-9]{1,100}$/.test(path));if(m==='POST'){const b=parseJson(options.body);need(exact(b,['amount','currency','receipt','partial_payment'])&&Number.isSafeInteger(b.amount)&&b.amount>=100&&b.currency==='INR'&&/^gs_[a-f0-9]{36}$/.test(b.receipt)&&b.partial_payment===false)}else need(options.body===undefined)}
++   if(!refund){need(m==='POST'&&path==='/v1/orders'||m==='GET'&&/^\/v1\/(payments\/pay_|refunds\/rfnd_)[A-Za-z0-9]{1,100}$/.test(path));if(m==='POST'){const b=parseJson(options.body);need(exact(b,['amount','currency','receipt','partial_payment'])&&Number.isSafeInteger(b.amount)&&b.amount>=100&&(!orderScope||b.amount===orderScope.amountMinor&&b.currency===orderScope.currency)&&b.currency==='INR'&&/^gs_[a-f0-9]{36}$/.test(b.receipt)&&b.partial_payment===false)}else need(options.body===undefined)}
+    else{need(clock()<refundApproval.validUntilMs);const base='/v1/payments/'+refundApproval.providerPaymentId;need(m==='GET'&&(path===base||path.startsWith(base+'/refunds/')&&/^rfnd_[A-Za-z0-9]{1,100}$/.test(path.slice((base+'/refunds/').length)))||m==='POST'&&path===base+'/refund');if(m==='POST'){const b=parseJson(options.body);need(exact(b,['amount','speed','receipt'])&&b.amount===refundApproval.amountMinor&&b.speed==='normal'&&b.receipt==='gr_'+hash(refundApproval.refundId).slice(0,36))}else need(options.body===undefined)}
+    need(await observe(refund?'REFUND_PROVIDER':'PAYMENT_PROVIDER',options.signal));
+-   return wait(async signal=>{const f=fixture?o.providerFetch:globalThis.fetch;const safeHeaders={Authorization:options.headers.Authorization,Accept:'application/json','Accept-Encoding':'identity',...(m==='POST'?{'Content-Type':'application/json'}:{})};const res=await f(u.href,{method:m,headers:safeHeaders,body:options.body,redirect:'error',cache:'no-store',signal});return responseBound(res,signal)},8000,options.signal)
++   return wait(async signal=>{const f=fixture?o.providerFetch:globalThis.fetch;const safeHeaders={Authorization:options.headers.Authorization,Accept:'application/json','Accept-Encoding':'identity',...(m==='POST'?{'Content-Type':'application/json'}:{})};const res=await f(u.href,{method:m,headers:safeHeaders,body:options.body,redirect:'error',cache:'no-store',signal});const bounded=await responseBound(res,signal);if(!await observe(refund?'REFUND_PROVIDER':'PAYMENT_PROVIDER',signal))unknown();return bounded},8000,options.signal)
+   };
+   const paymentConfig=Object.freeze({approval:Object.freeze({...approval}),approvalSha256,privatePayment:privateCfg,rateLimitHashSecret,preflightPin:Object.freeze({...preflightPin}),proofKey:Buffer.from(proofKey),paymentRunCommitted,rateRunCommitted,preflightConnect,providerFetch:fixedProvider(),verifyCurrentApproval:async(a,{signal}={})=>paymentReviewDigest(a)===approvalSha256&&await observe('PAYMENT_REQUEST',signal)});
+   minted.set(paymentConfig,Object.freeze({reviewSha256,sourceSha:r.sourceSha,origin:r.origin,deploymentId:r.deploymentId,profileSha256:r.profileSha256,paymentApprovalSha256:r.paymentApprovalSha256,current}));
+@@ -92,7 +92,33 @@
+   return Object.freeze({enabled:true,paymentConfig,refund,webhook})
+  }catch{return closed()}
+ }
+-export const createReviewedVercelPaymentConfig=async()=>closed(); // exact committed role transport is not yet commissioned
++// No callback/Client/SQL seam accepted by either reviewed constructor.
++const PG_PACKAGE='646e7153b801e4840d680fff8603648896dff5481f6ff965adb9efa198408c81',PAYMENT_PACKAGE='49707ae1432345b062656cc40838cda21df7515b0f6ed148d4f76b1059f40359';
++const ROOT='scripts/gramsetu-commercial-payment/actor-runtime-review/';
++async function verifiedPackage(dir,expected){
++ const bytes=await readFile(resolve(dir,'SHA256SUMS'));need(hash(bytes)===expected);
++ const names=new Set();for(const line of bytes.toString().trim().split('\n')){const m=/^([a-f0-9]{64})  ([a-zA-Z0-9_/.-]+)$/.exec(line);need(m&&!m[2].startsWith('/')&&!m[2].split('/').includes('..')&&!names.has(m[2])&&hash(await readFile(resolve(dir,m[2])))===m[1]);names.add(m[2])}
++}
++async function composeReviewed(o={},fixture=false){
++ try{
++  if(o.enabled!==true)return closed();
++  need(exact(o,['enabled','sourceRoot','paymentOptions','pgOptions',...(fixture?['providerFetch']:[])])&&typeof o.sourceRoot==='string'&&o.sourceRoot.startsWith('/')&&plain(o.paymentOptions)&&plain(o.pgOptions));
++  const {sourceRoot,paymentOptions:p,pgOptions:g}=o,r=p.review;
++  need(p.enabled===undefined&&p.sourceRoot===undefined&&p.roleTransports===undefined&&p.providerFetch===undefined&&p.clock===undefined&&p.webhookEndpoint===undefined&&r.webhookEndpointReviewSha256===null&&g.enabled===undefined&&g.sourceRoot===undefined&&g.clock===undefined);
++  if(fixture)need(typeof o.providerFetch==='function'&&o.providerFetch!==globalThis.fetch);
++  const base=resolve(sourceRoot,ROOT+'review-vercel-payment-v59'),pgDir=resolve(sourceRoot,ROOT+'review-payment-pg-v59');
++  await verifiedPackage(base,PAYMENT_PACKAGE);await verifiedPackage(pgDir,PG_PACKAGE);
++  const pg=await import(pathToFileURL(resolve(pgDir,'adapter.mjs')).href);
++  const refund=p.refundApproval?Object.fromEntries(['refundId','paymentId','providerPaymentId','amountMinor','currency'].map(k=>[k,p.refundApproval[k]])):null;
++  const scope={...Object.fromEntries(['sourceSha','origin','deploymentId','archiveSha256','artifactManifestSha256','profileSha256','paymentApprovalSha256','preflightPinSha256','accountId','keyId','merchantId'].map(k=>[k,r[k]])),paymentPackageSha256:PAYMENT_PACKAGE,orderScopeSha256:pg.reviewDigest(g.orderScope),refundScopeSha256:refund?pg.reviewDigest(refund):null};
++  need(exact(g.hostScope,Object.keys(scope))&&Object.entries(scope).every(([k,v])=>g.hostScope[k]===v)&&pg.reviewDigest(g.refundScope)===pg.reviewDigest(refund)&&g.profileSha===r.profileSha256&&g.review.validUntilMs<=r.validUntilMs&&g.review.validUntilMs<=p.approval.expiresAtMs&&g.preflightPin&&paymentReviewDigest(g.preflightPin)===paymentReviewDigest(p.preflightPin));
++  const tr=await pg.createReviewedPaymentPgTransports({...g,enabled:true,sourceRoot,clock:Date.now});
++  need(pg.isReviewedPaymentPgTransports(tr,scope)&&roleKeys.every(k=>tr[k].reviewSha256===r.roleTransportReviews[k]));
++  return assemble({...p,enabled:true,sourceRoot,roleTransports:tr,...(fixture?{providerFetch:o.providerFetch}: {})},fixture,Object.freeze({...g.orderScope}));
++ }catch{return closed()}
++}
++export const createReviewedVercelPaymentConfig=options=>composeReviewed(options,false);
++export const createLocalReviewedVercelPaymentConfig=options=>composeReviewed(options,true);
+ export const createLocalVercelPaymentFixture=o=>assemble(o,true);
+ 
+ /** Actual local raw Node HTTP boundary for isolated webhook contract only.

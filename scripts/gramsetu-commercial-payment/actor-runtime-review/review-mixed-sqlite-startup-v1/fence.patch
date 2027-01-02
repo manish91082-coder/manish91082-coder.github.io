@@ -1,0 +1,23 @@
+--- a/fence.mjs
++++ b/fence.mjs
+@@ -35,8 +35,18 @@
+  const md=lstatSync(marker);need(md.isFile()&&!md.isSymbolicLink()&&realpathSync(marker)===marker&&(md.mode&0o077)===0&&md.uid===process.getuid()&&readFileSync(marker,'utf8')===identity+'\n'&&existsSync(path));
+  const s=lstatSync(path);need(s.isFile()&&!s.isSymbolicLink()&&realpathSync(path)===path&&(s.mode&0o077)===0&&s.uid===process.getuid());
+  for(const x of [path+'-wal',path+'-shm',path+'-journal'])if(existsSync(x)){const t=lstatSync(x);need(t.isFile()&&!t.isSymbolicLink()&&realpathSync(x)===x&&(t.mode&0o077)===0&&t.uid===process.getuid());}
+- const db=new DatabaseSync(path);db.exec('PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA busy_timeout=3000; PRAGMA foreign_keys=ON; PRAGMA trusted_schema=OFF;');
+- return db;
++ // Install the bounded wait before opening the WAL schema. Restarts verify
++ // the persisted mode so contenders do not try to set it while opening.
++ const db=new DatabaseSync(path,{timeout:3000});
++ try{
++  if(initialize)db.exec('PRAGMA journal_mode=WAL');
++  need(db.prepare('PRAGMA journal_mode').get().journal_mode==='wal');
++  db.exec('PRAGMA synchronous=FULL; PRAGMA foreign_keys=ON; PRAGMA trusted_schema=OFF;');
++  return db;
++ }catch(error){
++  db.close();
++  throw error;
++ }
+ }
+ const bounded=async(fn,ms=2000)=>{let timer;const a=new AbortController();try{return await Promise.race([Promise.resolve().then(()=>fn(a.signal)),new Promise((_,reject)=>{timer=setTimeout(()=>{a.abort();reject(Error('GS_MIXED_FENCE_CLOSED'))},ms)})])}finally{clearTimeout(timer)}};
+ const outcomeFields=['version','mode','sourceSha','archiveSha256','nativeRouteSha256','origin','database','deploymentId','actor','groupRequest','requestId','attemptId','claimNonce','scopeSha','sessionSha256','consentSha256','disposition','evidenceSha256','observedAtMs','validUntilMs'];

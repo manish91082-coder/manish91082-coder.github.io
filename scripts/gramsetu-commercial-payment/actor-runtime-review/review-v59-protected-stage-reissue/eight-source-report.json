@@ -1,0 +1,632 @@
+{
+  "candidate_receipt_verified_bytes_only": {
+    "enrollment-pg": {
+      "manifest_sha256": "617f6620169fec2d5376917007510259be21a4f331c0a0abe4a314d06a60774f",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v59",
+      "verified_members": 15
+    },
+    "first-party-broker": {
+      "manifest_sha256": "22e585954d2c1bd44689f69f740be5a995b84420d1688a7d8ad046f5d1bda19d",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v59-first-party-broker",
+      "verified_members": 7
+    },
+    "payment-pg": {
+      "manifest_sha256": "646e7153b801e4840d680fff8603648896dff5481f6ff965adb9efa198408c81",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v59",
+      "verified_members": 13
+    },
+    "protected-bootstrap": {
+      "manifest_sha256": "be20fe011a4c28a24f1f72764cca6a135a8e9a8676b6c8a18da6ed00f3f29def",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-protected-bootstrap-v59",
+      "verified_members": 5
+    },
+    "rich-dispatcher": {
+      "manifest_sha256": "b05a38d85c9d6504125e853a87bcaedc77e47fd11f2b14fa130978f5b1524722",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v59-closed",
+      "verified_members": 24
+    },
+    "vercel-enrollment-payment": {
+      "manifest_sha256": "d87682bdc53a968c9d3453d3ea23b8a9080f26261cc9a95b21070258c5a3ceb1",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v59",
+      "verified_members": 20
+    },
+    "vercel-payment": {
+      "manifest_sha256": "49707ae1432345b062656cc40838cda21df7515b0f6ed148d4f76b1059f40359",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v59",
+      "verified_members": 8
+    },
+    "vercel-payment-pg": {
+      "manifest_sha256": "36df70e6821b925cd3689b997ca8cc186f30fe35ab34fa79d01e250405777fa4",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v59",
+      "verified_members": 9
+    }
+  },
+  "closed_archive": {
+    "archive_members": 151,
+    "archive_sha256": "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104",
+    "closed_manifest_sha256": "2c2e583899a01a59f8db5b3df6c424cbed6d3d87eaca129f01f5ec1287e8a007",
+    "null_flags": 39,
+    "source_files": 150
+  },
+  "deployment_ready": false,
+  "historical_reference_only": {
+    "changed_or_missing_paths": [
+      {
+        "current_sha256": "e3e99e1f1004d5482cff85141423f9f90266076149248bedda603ba086632457",
+        "historic_sha256": "74951b479b051c1f57e4854369aab144f35b511396877aad3db03897f6462c7b",
+        "path": "gramsetu/marketplace/app.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "975659ee209c215b860d27641338563c545f25f7883bc1e3e3f7786f196dbeb2",
+        "historic_sha256": "517b382ffdb9a57013ee16d21c80d1d74136c95824071723de976950bf7d4c75",
+        "path": "gramsetu/marketplace/city-commercial-buyer.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "2b0ff03be6bf05d4ca7f76b82c4f47520abc63bf6cede45543906090ea73af58",
+        "historic_sha256": "6f264a901b9f03d46d58f8d45fc847e9fc4ab45f31dc348c571ba782edcf720f",
+        "path": "gramsetu/marketplace/city-commercial-catalogue.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "dd1c54d4b8f5567f251e679d84d3ed66a395f505bd874d6b04319f136690f104",
+        "historic_sha256": "9fab3b8cbaba21fe71ffe08b6a2eaa407c9f746a5f59477c58e1ed7ca11eb34d",
+        "path": "gramsetu/marketplace/city-commercial-enrollment.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "c95b8813ff76b7a8b7592f875fc2a938d303f75e3aae326da17a135853b764b3",
+        "historic_sha256": "b9294d30f72eae8ba9c8380c341dd8475daee00827cf035419f9d71609842c1e",
+        "path": "gramsetu/marketplace/city-commercial-finance.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "bf7dd726b8db881d0859a51f3726df97c230b5c812bf37cf2de0838fae1e25ef",
+        "historic_sha256": "af62df8b4bcf732bfa8cf5b548296fb2edc59c2e7474b427f1c0ef9f778e0fb0",
+        "path": "gramsetu/marketplace/city-commercial-home-returns.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "357eb183d89cb316b0e5fb038869a44be89ca6f70b3073ef3e3d0f1ca603a389",
+        "historic_sha256": "a81a8dd16e2da4182ab503d8e4b54ef0eeee40ee94df08c6131873a3452136e7",
+        "path": "gramsetu/marketplace/city-commercial-home.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "4e43b60256623f4b54f91462cc8837ddba76549e99978c46b22f00d35f0e185c",
+        "historic_sha256": "416456ae0fde58a4b8633d4b01f786d3cdc68217454f0e3588ded4cc09b66fd1",
+        "path": "gramsetu/marketplace/city-commercial-operations.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "927234643d9a99da8a633129902ed5c6f51413d7ac5a308efb23563162796765",
+        "historic_sha256": "0a8c40a3afc6155927c6ca098a5dfe85b867630fee58a7950e21a72f8bad0eab",
+        "path": "gramsetu/marketplace/city-commercial-support.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "ddb2135c5c853236017b7a5c2385d3374d6d0391006d0eadaa2aae9431926e7c",
+        "historic_sha256": "8732e28ed1ccb3cb649754526bbd45d9cb36020711e8372d09330be9a6bfe3ba",
+        "path": "gramsetu/marketplace/experience.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "1c783fe8ce42c1c53c6ffa637f91c0f9ebc551f330f36de0d7513d5ef9f9ceee",
+        "historic_sha256": "1fe4ddbce57ea0af0bfbd080f7fbbf7adf624e418c567c639896366e648a605d",
+        "path": "gramsetu/marketplace/rich-city-build.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "1e7cd0882923a26b6b5c479dc7dbf9ae5f78d9d8833d2347c86bb5b97042eff7",
+        "historic_sha256": "8bffcb4ae78699bb5d414e7288535bdbbe15e87de709a36423d1af831278728a",
+        "path": "gramsetu/marketplace/rich-city-shell.js",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "f847cdc0d8f9b36bd5d6f03000cb8514cf169c3978204edea94504dfad7336f1",
+        "historic_sha256": "83b1a4d683d2b658a2b338d93a96aaa3ca54eafb3027f73e095fec617dc72958",
+        "path": "gramsetu/marketplace/rich-role-summary.mjs",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "93930b4180454b03ab87a4c83ea40cd5691a5989002e15183aa4e999edc4e5c3",
+        "historic_sha256": "7c5e021eb9f710f219cb11bfe3036f7281b7a997c8b65912b6e55886bc652554",
+        "path": "gramsetu/marketplace/rich-saved-addresses.mjs",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "3f55fb2bc77a0e1e5c9bba8d6e66e7a4ef1df4fef2a9e58c6a6f4421bee09f54",
+        "historic_sha256": "4674ef8ff211e10dfc68e6581e5370bb0b96e066aa1da70bd1a54237611749d5",
+        "path": "gramsetu/marketplace/rich-shell-binding-v8.mjs",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "ff98c64a0b0996d13ba2bf3a45db18746d9605ab6d89d2c9db8be6422fe4e715",
+        "historic_sha256": "0e01993274a7992bad1e2d48f01756e42769e1d683fa0b452f19e7b91eb53c3a",
+        "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0233/offer-box-preview.mjs",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "bfc9626c1879fd0a4edac27ba22f1d38cb61defe7af8fcaff991ca2b9ee79f46",
+        "historic_sha256": "88ed2fa5519c455642800a6ebf582f7d058d0581b76b67022055ed7e750ab739",
+        "path": "scripts/gramsetu-commercial-payment/auth-proxy.mjs",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      },
+      {
+        "current_sha256": "f6337e85f196e7f5018c85ca8829ac6a7eac9ecbc5cb1b1dc771ec3efad0a3bf",
+        "historic_sha256": "6a1c83d536a13b2defdd50f3a5bb8b4db46687ba4ae6cc294fe8b71cd4893998",
+        "path": "scripts/gramsetu-commercial-payment/host-adapter.mjs",
+        "status": "CHANGED_REVIEW_REQUIRED"
+      }
+    ],
+    "inventory_sha256": "73ab39bec9869fdae3596b89ba89cd27c7004201604eeab26e9d1716cfc4e4a1",
+    "member_classification_counts": {
+      "BYTE_IDENTICAL_UNREVIEWED": 575,
+      "CHANGED_REVIEW_REQUIRED": 18,
+      "SOURCE_BOUND_HISTORICAL_REISSUE_REQUIRED": 79
+    },
+    "source_sha": "c27ff918b2b34c17dae3c031d73fb3840ea9b86b"
+  },
+  "independent_admission_verified": false,
+  "missing_external_authority": [
+    "immutable observed protected host/issuer/JWKS",
+    "independent Tech/Ops current source/route/role approval",
+    "durable first-party broker and independent rollback-resistant highwater",
+    "actual restricted isolated DB roles and managed synthetic session",
+    "genuine provider TEST merchant separately"
+  ],
+  "note": "No runtime closure or deployment produced. Byte identity is reusable source evidence only; every dependency and actual runtime remains independently reviewed.",
+  "required_packages": {
+    "enrollment-pg": {
+      "current_status": "FRESH_SOURCE_BOUND_REISSUE_MISSING",
+      "direct_pins": [
+        {
+          "current_sha256": "51c1ceed15ff0d71cae177c70bca4637707a0393a56e06bc79fbe6d9f07630e4",
+          "historic_sha256": "51c1ceed15ff0d71cae177c70bca4637707a0393a56e06bc79fbe6d9f07630e4",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0209_city_operational_actor_runtime.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "eed2fa46a28cf50d50c4049d05b58374d6c859670641fad6a298669234e6cf93",
+          "historic_sha256": "eed2fa46a28cf50d50c4049d05b58374d6c859670641fad6a298669234e6cf93",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0210-operational-external-routes.json",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "6a1f4769b011d5e00df29beab247459aae250ce3e5bd281392db34a978aad317",
+          "historic_sha256": "6a1f4769b011d5e00df29beab247459aae250ce3e5bd281392db34a978aad317",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/0210_city_operational_actor_wiring.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "5259399e1056f4dbc4b577c10baa67372e554b963a5ecb08c36c6536affa86ba",
+          "historic_sha256": "5259399e1056f4dbc4b577c10baa67372e554b963a5ecb08c36c6536affa86ba",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/bounds.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "45158d05eb88bedd627072e669e4d6a5dae08af0f456f4bba0d33810e5ceefb8",
+          "historic_sha256": "45158d05eb88bedd627072e669e4d6a5dae08af0f456f4bba0d33810e5ceefb8",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0227/0227_city_delivery_test_operational.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "e7237e39dc6f2611f3fab761fcfff0aa1c5bfc98a36aed590a3e26a14b9a13e8",
+          "historic_sha256": "e7237e39dc6f2611f3fab761fcfff0aa1c5bfc98a36aed590a3e26a14b9a13e8",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/live-native-driver.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "60aa67a6dc731e0e41013303a703c71a148239fa047f220bb83848d005ed4d8e",
+          "historic_sha256": "60aa67a6dc731e0e41013303a703c71a148239fa047f220bb83848d005ed4d8e",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/live-rpc-contract.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "65e5bb1655bec0536a15ffea874afba310d02f1d7a8ef3cdfecdd1eef68097c0",
+          "historic_sha256": "65e5bb1655bec0536a15ffea874afba310d02f1d7a8ef3cdfecdd1eef68097c0",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/SHA256SUMS",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "eade20f79a048b99800f70700b3c35701a9f0fdd40efacb74f6cf112a7617e7f",
+          "historic_sha256": "eade20f79a048b99800f70700b3c35701a9f0fdd40efacb74f6cf112a7617e7f",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/strict-pg-client.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        }
+      ],
+      "expected_entrypoints": [
+        "adapter.mjs",
+        "package-lock.json",
+        "package.json",
+        "strict-pg-client.mjs"
+      ],
+      "historic_manifest_sha256": "78c8a555b64465ac3b1227e6bccc7fd15455a5c9bf564a2fc0ffd498cf6f98b6",
+      "historic_package": "review-enrollment-pg-c27",
+      "verified_members": 11
+    },
+    "first-party-broker": {
+      "current_status": "FRESH_SOURCE_BOUND_REISSUE_MISSING",
+      "direct_pins": [],
+      "expected_entrypoints": [
+        "broker-server.mjs",
+        "contract.mjs",
+        "rate-worker.mjs",
+        "store.mjs"
+      ],
+      "historic_manifest_sha256": "6f96fc6a18240a99a6ee57049df3bb001e21cbe9e5c0e2a7fb3b0b29bbb35e83",
+      "historic_package": "review-first-party-broker-c27",
+      "verified_members": 8
+    },
+    "payment-pg": {
+      "current_status": "FRESH_SOURCE_BOUND_REISSUE_MISSING",
+      "direct_pins": [
+        {
+          "current_sha256": "ac245f410bcdbd7416f1ab4430633a5e0b6e2c57bc55a0785af6081efe76db19",
+          "historic_sha256": "ac245f410bcdbd7416f1ab4430633a5e0b6e2c57bc55a0785af6081efe76db19",
+          "path": "gramsetu/marketplace/db/proposed/0144_commercial_payment_bridge.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "793efdef35e6e6214039fe54ab195e01aa6a027599cbee23370f3611fc298367",
+          "historic_sha256": "793efdef35e6e6214039fe54ab195e01aa6a027599cbee23370f3611fc298367",
+          "path": "gramsetu/marketplace/db/proposed/0151_commercial_payment_runtime_boundary.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "dabb90b30ded4b72560688d2db9ea1935db2727517985fa131daf9ccdd241021",
+          "historic_sha256": "dabb90b30ded4b72560688d2db9ea1935db2727517985fa131daf9ccdd241021",
+          "path": "gramsetu/marketplace/db/proposed/0153_city_commercial_refund_authorization.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "168cf1e5d9bc641896a29af6748cab0ac735df097c0f42fa2dc05c6d309c1407",
+          "historic_sha256": "168cf1e5d9bc641896a29af6748cab0ac735df097c0f42fa2dc05c6d309c1407",
+          "path": "gramsetu/marketplace/db/proposed/0158_commercial_runtime_rate_limits.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "3914076bc930dde18865aaa2fd5dd5131505155462a965abb26ddf2229fb4d2f",
+          "historic_sha256": "3914076bc930dde18865aaa2fd5dd5131505155462a965abb26ddf2229fb4d2f",
+          "path": "gramsetu/marketplace/db/proposed/0160_city_commercial_pickup_cancellation.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "c27335e2dd0a4f88341c8015e51904dda4bc1cb781a2929623df84d7c3c00290",
+          "historic_sha256": "c27335e2dd0a4f88341c8015e51904dda4bc1cb781a2929623df84d7c3c00290",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/baseline-sha256.json",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "5259399e1056f4dbc4b577c10baa67372e554b963a5ecb08c36c6536affa86ba",
+          "historic_sha256": "5259399e1056f4dbc4b577c10baa67372e554b963a5ecb08c36c6536affa86ba",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/bounds.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "3ad0d30ed33619f7402f189cf41167763b9ec482efb53e5dc2f3e20587b0bf4f",
+          "historic_sha256": "3ad0d30ed33619f7402f189cf41167763b9ec482efb53e5dc2f3e20587b0bf4f",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0213-0214/0213_city_payment_buyer_preflight.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "08eeb3ef1e491918292438619af3d14e78f7d848f034ed5bc5f26038ac07af82",
+          "historic_sha256": "08eeb3ef1e491918292438619af3d14e78f7d848f034ed5bc5f26038ac07af82",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0226/0226_city_signed_test_payment_aftercare.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "7cc5d620e8bb3e229eaa0a4061aed29e74e7c023d9026a88cf00c8a93fee0400",
+          "historic_sha256": "7cc5d620e8bb3e229eaa0a4061aed29e74e7c023d9026a88cf00c8a93fee0400",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0226/payment-buyer-preflight.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "e7237e39dc6f2611f3fab761fcfff0aa1c5bfc98a36aed590a3e26a14b9a13e8",
+          "historic_sha256": "e7237e39dc6f2611f3fab761fcfff0aa1c5bfc98a36aed590a3e26a14b9a13e8",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/live-native-driver.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "60aa67a6dc731e0e41013303a703c71a148239fa047f220bb83848d005ed4d8e",
+          "historic_sha256": "60aa67a6dc731e0e41013303a703c71a148239fa047f220bb83848d005ed4d8e",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/live-rpc-contract.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "333c10ba7359a41236aaf715d190c0eefd6dc1b6bb1e1a0276fc2a42a30546ca",
+          "historic_sha256": "333c10ba7359a41236aaf715d190c0eefd6dc1b6bb1e1a0276fc2a42a30546ca",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/package-lock.json",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "ee95a615c505b63a23bc750e7537c83a45d61796d0481dfda17af32885ce5b88",
+          "historic_sha256": "ee95a615c505b63a23bc750e7537c83a45d61796d0481dfda17af32885ce5b88",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-current-native-enrollment-904-portable/derive-enrollment-acl.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "65e5bb1655bec0536a15ffea874afba310d02f1d7a8ef3cdfecdd1eef68097c0",
+          "historic_sha256": "65e5bb1655bec0536a15ffea874afba310d02f1d7a8ef3cdfecdd1eef68097c0",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/SHA256SUMS",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "eade20f79a048b99800f70700b3c35701a9f0fdd40efacb74f6cf112a7617e7f",
+          "historic_sha256": "eade20f79a048b99800f70700b3c35701a9f0fdd40efacb74f6cf112a7617e7f",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/strict-pg-client.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "historic_sha256": "463e2894523ec5757e08a7a5875870c85412d9e7bbf27f7e9b87449d3e4ba659",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-c27/SHA256SUMS",
+          "status": "SOURCE_BOUND_HISTORICAL_REISSUE_REQUIRED"
+        },
+        {
+          "current_sha256": "779ac628393859c9d666fd262af15ed74cc883fd3d537f609437264a2e28ee70",
+          "historic_sha256": "779ac628393859c9d666fd262af15ed74cc883fd3d537f609437264a2e28ee70",
+          "path": "scripts/gramsetu-commercial-payment/postgres-port.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "1daca32a8a0136d9c135384851dea3ab0d9bfaa0b0c6a3f6c4dfbcf5a80659e6",
+          "historic_sha256": "1daca32a8a0136d9c135384851dea3ab0d9bfaa0b0c6a3f6c4dfbcf5a80659e6",
+          "path": "scripts/gramsetu-commercial-payment/rate-limiter.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "9e9787f33030794b547527f26f8be382770e0010cd33154c19b74c8ede10b325",
+          "historic_sha256": "9e9787f33030794b547527f26f8be382770e0010cd33154c19b74c8ede10b325",
+          "path": "scripts/gramsetu-commercial-payment/refund-worker.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        }
+      ],
+      "expected_entrypoints": [
+        "adapter.mjs",
+        "native-acl.mjs",
+        "package-lock.json",
+        "package.json",
+        "strict-pg-client.mjs"
+      ],
+      "historic_manifest_sha256": "b82000af9752dff9cb9214ae81c7ed3d8290a6be112fadf87dc76a8573c7d940",
+      "historic_package": "review-payment-pg-c27",
+      "verified_members": 12
+    },
+    "protected-bootstrap": {
+      "current_status": "FRESH_SOURCE_BOUND_REISSUE_MISSING",
+      "direct_pins": [],
+      "expected_entrypoints": [
+        "server-entry.mjs",
+        "stage-private-function.mjs"
+      ],
+      "historic_manifest_sha256": "56f15b976ca4ecd974bde23b8740960b8e6f6915f0fb89dd995757a100fecd12",
+      "historic_package": "review-protected-host-bootstrap-c27",
+      "verified_members": 11
+    },
+    "rich-dispatcher": {
+      "current_status": "FRESH_SOURCE_BOUND_REISSUE_MISSING",
+      "direct_pins": [],
+      "expected_entrypoints": [
+        "bounds.mjs",
+        "enrollment-http.mjs",
+        "host-binder/rich-reviewed-host-binding.mjs",
+        "live-native-driver.mjs",
+        "live-rpc-contract.mjs",
+        "pickup-offer-http.mjs",
+        "pinned-enrollment-driver.mjs",
+        "pinned-pickup-offer-driver.mjs",
+        "refund-discovery-driver.mjs"
+      ],
+      "historic_manifest_sha256": "a91ab47e7a8370066c0218b827ba6a9f20213a998b4e8a5e3c06dae680e89229",
+      "historic_package": "review-rich-dispatcher-enrollment-c27-closed",
+      "verified_members": 21
+    },
+    "vercel-enrollment-payment": {
+      "current_status": "FRESH_SOURCE_BOUND_REISSUE_MISSING",
+      "direct_pins": [
+        {
+          "current_sha256": "b0239889eee6a5b3ded922ee7f14b3e9a1b837c74cae0a5ebf06b7a516b460c3",
+          "historic_sha256": "b0239889eee6a5b3ded922ee7f14b3e9a1b837c74cae0a5ebf06b7a516b460c3",
+          "path": "gramsetu/marketplace/operational-artifact-loader.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "3f55fb2bc77a0e1e5c9bba8d6e66e7a4ef1df4fef2a9e58c6a6f4421bee09f54",
+          "historic_sha256": "4674ef8ff211e10dfc68e6581e5370bb0b96e066aa1da70bd1a54237611749d5",
+          "path": "gramsetu/marketplace/rich-shell-binding-v8.mjs",
+          "status": "CHANGED_REVIEW_REQUIRED"
+        },
+        {
+          "current_sha256": "2265e2eddbbb09f4351634a60c9111f9aea740ab9480fdc58d488288567d80e8",
+          "historic_sha256": "2265e2eddbbb09f4351634a60c9111f9aea740ab9480fdc58d488288567d80e8",
+          "path": "gramsetu/marketplace/village-city-browser-bridge-v8.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "historic_sha256": "78c8a555b64465ac3b1227e6bccc7fd15455a5c9bf564a2fc0ffd498cf6f98b6",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-c27/SHA256SUMS",
+          "status": "SOURCE_BOUND_HISTORICAL_REISSUE_REQUIRED"
+        },
+        {
+          "current_sha256": "65e5bb1655bec0536a15ffea874afba310d02f1d7a8ef3cdfecdd1eef68097c0",
+          "historic_sha256": "65e5bb1655bec0536a15ffea874afba310d02f1d7a8ef3cdfecdd1eef68097c0",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/SHA256SUMS",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "historic_sha256": "a91ab47e7a8370066c0218b827ba6a9f20213a998b4e8a5e3c06dae680e89229",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-c27-closed/SHA256SUMS",
+          "status": "SOURCE_BOUND_HISTORICAL_REISSUE_REQUIRED"
+        },
+        {
+          "historic_sha256": "fb7e23527efc10ab22f3183c74d726911f761ccdf43bb9b18fc45f161b760a07",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-c27-closed/rich-test-host-dispatcher.mjs",
+          "status": "SOURCE_BOUND_HISTORICAL_REISSUE_REQUIRED"
+        },
+        {
+          "current_sha256": "748b111adfdaff24e37144f9d53c8a62d26a91349257361dc55ccc5121996b45",
+          "historic_sha256": "748b111adfdaff24e37144f9d53c8a62d26a91349257361dc55ccc5121996b45",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/SHA256SUMS",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        }
+      ],
+      "expected_entrypoints": [
+        "composition.mjs",
+        "dispatcher.mjs",
+        "enrollment-host-policy.mjs",
+        "ingress.mjs",
+        "platform-admission.mjs",
+        "refund-discovery-driver.mjs"
+      ],
+      "historic_manifest_sha256": "c3a3666649df1db3fa8de159a9f4cee324d570b8a0918a9da191f05877b3db1b",
+      "historic_package": "review-vercel-enrollment-payment-c27",
+      "verified_members": 14
+    },
+    "vercel-payment": {
+      "current_status": "FRESH_SOURCE_BOUND_REISSUE_MISSING",
+      "direct_pins": [
+        {
+          "current_sha256": "08eeb3ef1e491918292438619af3d14e78f7d848f034ed5bc5f26038ac07af82",
+          "historic_sha256": "08eeb3ef1e491918292438619af3d14e78f7d848f034ed5bc5f26038ac07af82",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0226/0226_city_signed_test_payment_aftercare.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "7cc5d620e8bb3e229eaa0a4061aed29e74e7c023d9026a88cf00c8a93fee0400",
+          "historic_sha256": "7cc5d620e8bb3e229eaa0a4061aed29e74e7c023d9026a88cf00c8a93fee0400",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0226/payment-buyer-preflight.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "historic_sha256": "a91ab47e7a8370066c0218b827ba6a9f20213a998b4e8a5e3c06dae680e89229",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-c27-closed/SHA256SUMS",
+          "status": "SOURCE_BOUND_HISTORICAL_REISSUE_REQUIRED"
+        },
+        {
+          "current_sha256": "497698945072f002150c7a2e4b882accffc7c98bdf8135517004988a9ce03975",
+          "historic_sha256": "497698945072f002150c7a2e4b882accffc7c98bdf8135517004988a9ce03975",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-test-payment-commissioning/rich-test-payment-server.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "748b111adfdaff24e37144f9d53c8a62d26a91349257361dc55ccc5121996b45",
+          "historic_sha256": "748b111adfdaff24e37144f9d53c8a62d26a91349257361dc55ccc5121996b45",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/SHA256SUMS",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "779ac628393859c9d666fd262af15ed74cc883fd3d537f609437264a2e28ee70",
+          "historic_sha256": "779ac628393859c9d666fd262af15ed74cc883fd3d537f609437264a2e28ee70",
+          "path": "scripts/gramsetu-commercial-payment/postgres-port.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "1daca32a8a0136d9c135384851dea3ab0d9bfaa0b0c6a3f6c4dfbcf5a80659e6",
+          "historic_sha256": "1daca32a8a0136d9c135384851dea3ab0d9bfaa0b0c6a3f6c4dfbcf5a80659e6",
+          "path": "scripts/gramsetu-commercial-payment/rate-limiter.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "c06855b5c2f5b76a02b8fe622bb1ce8666d3a7dfb0969bad6ef9a5d44e9e780c",
+          "historic_sha256": "c06855b5c2f5b76a02b8fe622bb1ce8666d3a7dfb0969bad6ef9a5d44e9e780c",
+          "path": "scripts/gramsetu-commercial-payment/razorpay.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "9e9787f33030794b547527f26f8be382770e0010cd33154c19b74c8ede10b325",
+          "historic_sha256": "9e9787f33030794b547527f26f8be382770e0010cd33154c19b74c8ede10b325",
+          "path": "scripts/gramsetu-commercial-payment/refund-worker.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "43eb59d28bf71b25c4c97a038162c4fb4dff24c6ffb5da678d486793239bca15",
+          "historic_sha256": "43eb59d28bf71b25c4c97a038162c4fb4dff24c6ffb5da678d486793239bca15",
+          "path": "scripts/gramsetu-commercial-payment/runtime.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        }
+      ],
+      "expected_entrypoints": [
+        "payment-admission.mjs"
+      ],
+      "historic_manifest_sha256": "463e2894523ec5757e08a7a5875870c85412d9e7bbf27f7e9b87449d3e4ba659",
+      "historic_package": "review-vercel-payment-c27",
+      "verified_members": 7
+    },
+    "vercel-payment-pg": {
+      "current_status": "FRESH_SOURCE_BOUND_REISSUE_MISSING",
+      "direct_pins": [
+        {
+          "current_sha256": "08eeb3ef1e491918292438619af3d14e78f7d848f034ed5bc5f26038ac07af82",
+          "historic_sha256": "08eeb3ef1e491918292438619af3d14e78f7d848f034ed5bc5f26038ac07af82",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0226/0226_city_signed_test_payment_aftercare.sql",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "7cc5d620e8bb3e229eaa0a4061aed29e74e7c023d9026a88cf00c8a93fee0400",
+          "historic_sha256": "7cc5d620e8bb3e229eaa0a4061aed29e74e7c023d9026a88cf00c8a93fee0400",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/increment-0226/payment-buyer-preflight.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "historic_sha256": "a91ab47e7a8370066c0218b827ba6a9f20213a998b4e8a5e3c06dae680e89229",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-c27-closed/SHA256SUMS",
+          "status": "SOURCE_BOUND_HISTORICAL_REISSUE_REQUIRED"
+        },
+        {
+          "current_sha256": "497698945072f002150c7a2e4b882accffc7c98bdf8135517004988a9ce03975",
+          "historic_sha256": "497698945072f002150c7a2e4b882accffc7c98bdf8135517004988a9ce03975",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-test-payment-commissioning/rich-test-payment-server.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "748b111adfdaff24e37144f9d53c8a62d26a91349257361dc55ccc5121996b45",
+          "historic_sha256": "748b111adfdaff24e37144f9d53c8a62d26a91349257361dc55ccc5121996b45",
+          "path": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/SHA256SUMS",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "779ac628393859c9d666fd262af15ed74cc883fd3d537f609437264a2e28ee70",
+          "historic_sha256": "779ac628393859c9d666fd262af15ed74cc883fd3d537f609437264a2e28ee70",
+          "path": "scripts/gramsetu-commercial-payment/postgres-port.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "1daca32a8a0136d9c135384851dea3ab0d9bfaa0b0c6a3f6c4dfbcf5a80659e6",
+          "historic_sha256": "1daca32a8a0136d9c135384851dea3ab0d9bfaa0b0c6a3f6c4dfbcf5a80659e6",
+          "path": "scripts/gramsetu-commercial-payment/rate-limiter.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "c06855b5c2f5b76a02b8fe622bb1ce8666d3a7dfb0969bad6ef9a5d44e9e780c",
+          "historic_sha256": "c06855b5c2f5b76a02b8fe622bb1ce8666d3a7dfb0969bad6ef9a5d44e9e780c",
+          "path": "scripts/gramsetu-commercial-payment/razorpay.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "9e9787f33030794b547527f26f8be382770e0010cd33154c19b74c8ede10b325",
+          "historic_sha256": "9e9787f33030794b547527f26f8be382770e0010cd33154c19b74c8ede10b325",
+          "path": "scripts/gramsetu-commercial-payment/refund-worker.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        },
+        {
+          "current_sha256": "43eb59d28bf71b25c4c97a038162c4fb4dff24c6ffb5da678d486793239bca15",
+          "historic_sha256": "43eb59d28bf71b25c4c97a038162c4fb4dff24c6ffb5da678d486793239bca15",
+          "path": "scripts/gramsetu-commercial-payment/runtime.mjs",
+          "status": "BYTE_IDENTICAL_UNREVIEWED"
+        }
+      ],
+      "expected_entrypoints": [
+        "payment-admission.mjs"
+      ],
+      "historic_manifest_sha256": "8e33b55f935082155372ff2aae0d7dad21de817277f96b4b60b891115797060a",
+      "historic_package": "review-vercel-payment-pg-c27",
+      "verified_members": 8
+    }
+  },
+  "source_sha": "059632e23da2faede05c0d057bf1ef6523926a1b",
+  "source_tree": "54cf71d8b6fbb27a2cb31dc9dd726a1375bff456",
+  "staging_ready": false,
+  "state": "SOURCE_RECEIPT_BYTES_VERIFIED_NOT_RUNTIME_CLOSURE",
+  "version": "GS_V59_PROTECTED_CLOSURE_PREFLIGHT_V1"
+}

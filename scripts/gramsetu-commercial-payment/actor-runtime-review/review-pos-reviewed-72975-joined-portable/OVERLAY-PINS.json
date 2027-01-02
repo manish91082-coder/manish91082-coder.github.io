@@ -1,0 +1,14 @@
+{
+  "baseSource": "72975fa90604c6e550518d8f64f4971e88adb976",
+  "baseManifest": "23d9880cd9bf99dfc9dc12f34a92b9ec9db5a9bd5c8d2b3c3b83b117b5e09241",
+  "baseFiles": {
+    "rich-city-shell.js": "1e7cd0882923a26b6b5c479dc7dbf9ae5f78d9d8833d2347c86bb5b97042eff7",
+    "rich-city-build.js": "1c783fe8ce42c1c53c6ffa637f91c0f9ebc551f330f36de0d7513d5ef9f9ceee"
+  },
+  "reviewOnlyFiles": {
+    "rich-city-shell.review.js": "9c69ee2b2f56129b19d3dd8f4ce2fb29f6cee4c0aa9d96b826bfc06cb6c187e3",
+    "rich-city-build.review.js": "a7cdc4d0cc0af4258ee76ef1fd37c548441b071338356095c2287cba9b0fa98a",
+    "rich-pos-reviewed-client.mjs": "4dbf335d810f98f264107a714d93df37517d4062e263e1ea4a1e9adb6dafb29b"
+  },
+  "productionReady": false
+}

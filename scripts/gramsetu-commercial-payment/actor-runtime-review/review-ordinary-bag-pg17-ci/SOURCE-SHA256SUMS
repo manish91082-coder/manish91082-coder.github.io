@@ -1,0 +1,8 @@
+2a80549883d93a1fa28a8b6969f8edb559abee0666924bc828cccfcaad3deddc  ./README.md
+f500793595162dc59a3e3436b49d2e154fcd9e0667a7cf2a6c654c9d65b2a6f9  ./bag-reconciliation62/capture.cjs
+c1a5ca8a9d6c0b3323cc41168cc8aa32291958aef07d0cf095dddbe8d66e084f  ./bag-reconciliation62/city-commercial-bag.candidate.js
+bf4b8e3d49c52e9d5c88e4c67573eb53cdedd360b995c6c45fba3dcbd654871b  ./detached-aftercare63/aftercare.sql
+758a12f60aa888fe8c3942f4c117eb6a81462c32c581e26d5e13f7d661c9e236  ./detached-native61/fixture.sql
+7e3da5d795f301851ff034a9718ddf305b8b3c40c0c381fd773f0c1977d0d0c3  ./native-race64/native-race.py
+2fd204a2e19ccffc3f06c56ed8ae38bc978ae6ee21fddf9e4c9748a8a973ae2f  ./run-reviewed.sh
+49f67aa45d0004ba3877466131bfaa161a4783f0eb5feecfeabf415d268d1865  ./verify-summary.py

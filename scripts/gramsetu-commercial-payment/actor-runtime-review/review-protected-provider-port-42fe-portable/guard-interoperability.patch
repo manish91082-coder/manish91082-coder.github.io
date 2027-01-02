@@ -1,0 +1,28 @@
+--- a/bounded-razorpay-test-fetch.mjs
++++ b/bounded-razorpay-test-fetch.mjs
+@@ -15,10 +15,14 @@
+ const same=(left,right)=>typeof left==='string'&&Buffer.byteLength(left)===Buffer.byteLength(right)&&timingSafeEqual(Buffer.from(left),Buffer.from(right));
+ function reviewedRequest(url,options,authorization){
+  need(typeof url==='string'&&url.length<=512&&url.startsWith(BASE+'/')&&!/[\\%?#\s]/.test(url)&&new URL(url).href===url);
+- need(options&&Object.getPrototypeOf(options)===Object.prototype&&Object.keys(options).every(k=>['method','headers','body','redirect','signal'].includes(k))&&options.redirect==='error'&&options.signal instanceof AbortSignal&&!options.signal.aborted);
++ need(options&&Object.getPrototypeOf(options)===Object.prototype&&Object.keys(options).every(k=>['method','headers','body','redirect','signal','cache'].includes(k))&&options.redirect==='error'&&options.signal instanceof AbortSignal&&!options.signal.aborted);
++ // Existing strict protected TEST issuer already supplies this exact no-store
++ // and identity-encoding pair. Accept that pair only; never forward others.
++ const protectedPort=Object.hasOwn(options,'cache');
++ need(protectedPort?(options.cache==='no-store'&&options.headers?.['Accept-Encoding']==='identity'):!Object.hasOwn(options.headers??{},'Accept-Encoding'));
+  const path=url.slice(BASE.length),method=options.method,post=method==='POST';
+  need(method==='GET'?reads.test(path):post&&(path==='/orders'||refundPost.test(path)));
+- need(exact(options.headers,post?['Authorization','Accept','Content-Type']:['Authorization','Accept'])&&same(options.headers.Authorization,authorization)&&options.headers.Accept==='application/json'&&(!post||options.headers['Content-Type']==='application/json'));
++ need(exact(options.headers,[...['Authorization','Accept'],...(post?['Content-Type']:[]),...(protectedPort?['Accept-Encoding']:[])])&&same(options.headers.Authorization,authorization)&&options.headers.Accept==='application/json'&&(!post||options.headers['Content-Type']==='application/json'));
+  let body;
+  if(post){
+   need(typeof options.body==='string'&&Buffer.byteLength(options.body)<=BODY_MAX);
+@@ -73,7 +77,7 @@
+    const deadline=new Promise((_,reject)=>{stop=()=>{c.abort();reject(Error('GS_TEST_PROVIDER_TRANSPORT_CLOSED'))};timer=setTimeout(stop,deadlineMs);req.signal.addEventListener('abort',stop,{once:true})});
+    const call=(async()=>{
+     need(!c.signal.aborted&&!req.signal.aborted);
+-    r=await fetchImpl(url,{method:req.method,headers:{Authorization:authorization,Accept:'application/json','Accept-Encoding':'identity',...(req.method==='POST'?{'Content-Type':'application/json'}:{})},body:req.body,redirect:'error',signal:c.signal});
++    r=await fetchImpl(url,{method:req.method,headers:{Authorization:authorization,Accept:'application/json','Accept-Encoding':'identity',...(req.method==='POST'?{'Content-Type':'application/json'}:{})},body:req.body,redirect:'error',cache:'no-store',signal:c.signal});
+     if(c.signal.aborted){try{void r?.body?.cancel()?.catch(()=>{})}catch{};deny()}
+     return await boundedResponse(r,url,c.signal);
+    })();

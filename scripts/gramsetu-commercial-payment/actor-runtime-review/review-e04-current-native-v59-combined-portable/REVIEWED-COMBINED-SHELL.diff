@@ -1,0 +1,68 @@
+--- previous/gramsetu/marketplace/rich-city-shell.js
++++ combined/gramsetu/marketplace/rich-city-shell.js
+@@ -1,3 +1,6 @@
++import {mountSignedMixedBagReview} from './rich-mixed-bag-review.mjs';
++import {mountMixedAtomicTest} from './rich-mixed-atomic-test.mjs';
++import {mountMixedPayableTest} from './rich-mixed-payable-test.mjs';
+ import {createPickupRequestRecoveryClient} from './rich-pickup-request-recovery.mjs';
+ import {mountSignedBatchTest} from './rich-batch-action-test.mjs';
+ import {isBatchAftercarePath,mountSignedBatchAftercareTest} from './rich-batch-aftercare-review.mjs';
+@@ -379,7 +382,27 @@
+   if(opsWorkAllowed(p)){const view=current,action=opsWorkRoutes.get(p);heading(host,action==='orders'?'आवंटित पिकअप ऑर्डर · नियंत्रित परीक्षण':'आवंटित पिकअप परिवहन और माल की स्थिति · नियंत्रित परीक्षण','केवल अधिकृत सीमित रिकॉर्ड का पढ़ना। कोई वास्तविक कार्रवाई या वैश्विक नियंत्रण नहीं।');const target=node('section');host.append(target);panelMount=mountOpsWork(target,{action,reader:opsWorkClient[action],isCurrent:()=>active()&&current===view});return;}
+   if(wishlistAllowed(p)){const view=current;heading(host,'मेरी पसंद के उत्पाद संदर्भ · नियंत्रित परीक्षण','केवल अपना निजी पसंद रिकॉर्ड। खरीद, स्टॉक आरक्षण या वास्तविक भुगतान नहीं।');appendCustomerNav(host,p);const target=node('section');host.append(target);panelMount=mountRichWishlist(target,{client:wishlistClient,isCurrent:()=>active()&&current===view});return;}
+   if(opsHealthAllowed(p)){const view=current;heading(host,'संचालन के प्राथमिक संकेत · नियंत्रित परीक्षण','सिर्फ आवंटित सीमित पिकअप समीक्षा। कोई वैश्विक अलर्ट, संचालन अधिकार या भुगतान कार्रवाई नहीं।');const target=node('section');host.append(target);panelMount=mountOpsHealthSummary(target,{readHealth:opsHealthReader,isCurrent:()=>active()&&current===view});return;}
+-  if(savedAddressAllowed(p)){const view=current;heading(host,'मेरे जाँचे डिलीवरी पते · नियंत्रित परीक्षण','यह निजी रीड-ओनली क्षेत्र समीक्षा है। किसी पते पर नया ऑर्डर या होम डिलीवरी सक्रिय नहीं।');appendCustomerNav(host,p);const target=node('section');host.append(target);panelMount=mountSavedAddressSummary(target,{readPage:savedAddressReader,isCurrent:()=>active()&&current===view});return;}
++  if(savedAddressAllowed(p)){
++   const view=current,isOwnView=()=>active()&&current===view&&savedAddressAllowed(p)&&actorValid(view?.actor);
++   heading(host,'मेरे जाँचे डिलीवरी पते · नियंत्रित परीक्षण','यह निजी रीड-ओनली क्षेत्र समीक्षा है। किसी पते पर नया ऑर्डर या होम डिलीवरी सक्रिय नहीं।');appendCustomerNav(host,p);
++   let draftReview=null;
++   // Separate exact local TEST write/status approvals; existing owner summary remains independent.
++   if(RICH_CITY_BUILD?.mode==='test'&&reviewedBuild.RICH_CITY_PENDING_ADDRESS_WRITE_UI_BUILD&&reviewedBuild.RICH_CITY_PENDING_ADDRESS_STATUS_UI_BUILD){
++    try{
++     const [write,status]=await Promise.all([import('./rich-pending-address-write.mjs'),import('./rich-pending-address-status.mjs')]);
++     const getSession=async()=>{if(!isOwnView())throw Error('GS_PENDING_ADDRESS_CLOSED');const s=await view.config.getSession();if(!isOwnView()||s?.user?.id!==view.actor)throw Error('GS_PENDING_ADDRESS_CLOSED');return s;};
++     const args={build:RICH_CITY_BUILD,actor:view.actor,getSession};
++     const [client,statusClient]=await Promise.all([write.createPendingAddressClient({...args,approval:reviewedBuild.RICH_CITY_PENDING_ADDRESS_WRITE_UI_BUILD}),status.createPendingStatusClient({...args,approval:reviewedBuild.RICH_CITY_PENDING_ADDRESS_STATUS_UI_BUILD})]);
++     if(isOwnView())draftReview={client,statusClient,mount:status.mountPendingAddressLifecycle};
++    }catch{}
++   }
++   if(!isOwnView())return;
++   const target=node('section',null,{'data-rich-confirmed-addresses':'true'});host.append(target);
++   const summary=mountSavedAddressSummary(target,{readPage:savedAddressReader,isCurrent:isOwnView,pendingDraftSeparate:!!draftReview});
++   let pending=null;
++   if(draftReview){const draftHost=node('section',null,{class:'gs-card','data-rich-pending-address':'true'});host.append(draftHost);pending=draftReview.mount(draftHost,{client:draftReview.client,statusClient:draftReview.statusClient,isCurrent:isOwnView});}
++   panelMount={dispose(){summary.dispose();pending?.dispose?.();}};return;
++  }
+   if(statementAllowed(p)){const view=current,role=statementRoutes.get(p);heading(host,'अपने खाते का वित्त विवरण · नियंत्रित परीक्षण','सिर्फ अधिकृत निजी विवरण; वास्तविक भुगतान या निकासी नहीं।');appendFinanceRefundLink(host,p);const target=node('section');host.append(target);panelMount=mountRichBeneficiaryStatement(target,{role:role.toUpperCase(),readPage:statementReaders.get(role),isCurrent:()=>active()&&current===view});appendSettlement(host,p);return;}
+   if(settlementAllowed(p)){heading(host,'वित्तीय समीक्षा · नियंत्रित परीक्षण','निजी मंज़ूर TEST प्रमाण का लेखा मिलान मात्र। कोई पैसा जारी नहीं।');appendFinanceRefundLink(host,p);appendSettlement(host,p);return;}
+   if(linkedFinanceRefundAllowed(p)){heading(host,'वित्त रिकॉर्ड की नियंत्रित जाँच','वित्त विवरण की अलग सेवा अभी उपलब्ध नहीं है। कोई भुगतान, निकासी या धनवापसी कार्रवाई सक्रिय नहीं।');appendFinanceRefundLink(host,p);return;}
+@@ -510,6 +533,29 @@
+    }catch{host.querySelector('[data-rich-batch-aftercare-test=true]')?.remove();}
+    return;
+   }
++  // Exclusive local synthetic mixed-bag review/action. These modules never
++  // provide a native endpoint or authority. Other optional capabilities cannot
++  // coexist with one of these independently signed test bindings.
++  const mixedOptions=[
++   ['RICH_CITY_MIXED_BAG_REVIEW_TEST_UI_BUILD','https://gs-mixed-bag-review.invalid',['/workspace/customer/cart'],mountSignedMixedBagReview],
++   ['RICH_CITY_MIXED_ATOMIC_TEST_UI_BUILD','https://gs-mixed-atomic.invalid',['/workspace/customer/cart','/workspace/customer/orders'],mountMixedAtomicTest],
++   ['RICH_CITY_MIXED_PAYABLE_TEST_UI_BUILD','https://gs-mixed-payable.invalid',['/workspace/customer/orders'],mountMixedPayableTest]
++  ],mixedSelected=mixedOptions.filter(([name])=>localBuild[name]!=null);
++  if(mixedSelected.length&&['/workspace/customer/cart','/workspace/customer/orders'].includes(p)){
++   const optionalActive=Object.entries(localBuild).filter(([name,value])=>name.startsWith('RICH_CITY_')&&name!=='RICH_CITY_BUILD'&&value!=null);
++   if(mixedSelected.length!==1||optionalActive.length!==1||!active())return;
++   const [name,origin,paths,open]=mixedSelected[0],b=RICH_CITY_BUILD;
++   if(!paths.includes(p)||!b||b.enabled!==true||b.mode!=='test'||b.rpcMode!=='same_origin_village_city_v8'||b.origin!==origin||location.origin!==origin)return;
++   let manifest;try{manifest=JSON.parse(b.routeManifestJson);}catch{return;}
++   const routeKeys=['guest','private','operations','auth','payment','packet','aftercare','refundStatus'];
++   if(manifest?.version!=='GS_VILLAGE_CITY_ROUTE_MANIFEST_V8'||manifest.mode!=='test'||manifest.audience!=='full_synthetic'||manifest.sourceSha!==b.sourceSha||manifest.origin!==origin||!manifest.routes||Object.keys(manifest.routes).length!==routeKeys.length||!routeKeys.every(k=>Array.isArray(manifest.routes[k]))||manifest.routes.auth.join(',')!=='session,signin,logout'||routeKeys.filter(k=>k!=='auth').some(k=>manifest.routes[k].length!==0)||!manifest.offerArtifacts||Object.getPrototypeOf(manifest.offerArtifacts)!==Object.prototype||Object.keys(manifest.offerArtifacts).length!==0)return;
++   const section=document.createElement('section');section.setAttribute('data-rich-mixed-dormant','true');section.setAttribute('aria-label','अलग स्थानीय मिश्रित थैला टेस्ट');host.append(section);
++   try{
++    const m=await open({panel:section,route:p,actor:view.actor,build:b,approval:localBuild[name],getSession:view.config.getSession,isCurrent:active});
++    if(m&&active())homeMounts.push({dispose(){m.dispose();section.remove();}});else{m?.dispose();section.remove();}
++   }catch{section.remove();}
++   return;
++  }
+   if(['/workspace/customer/cart','/workspace/customer/orders','/workspace/seller/orders','/workspace/franchise/pickup-proof'].includes(p)&&localBuild.RICH_CITY_BATCH_TEST_UI_BUILD&&active()){
+    try{const section=node('section',null,{'data-rich-batch-test':'true','aria-label':'दो स्वतंत्र विक्रेता · नियंत्रित टेस्ट थैला'});host.append(section);
+     const m=await mountSignedBatchTest({panel:section,path:p,actor:view.actor,build:RICH_CITY_BUILD,approval:localBuild.RICH_CITY_BATCH_TEST_UI_BUILD,getSession:view.config.getSession,isCurrent:active});

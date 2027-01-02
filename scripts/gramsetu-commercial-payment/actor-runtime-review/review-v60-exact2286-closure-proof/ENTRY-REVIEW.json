@@ -1,0 +1,51 @@
+{
+  "deployment_ready": false,
+  "identity": {
+    "archive_sha256": "9d288108bdcc2b63ed83155733b39570bd56bd90bbc9ca63e9a16b3b780f91cb",
+    "closed_manifest_sha256": "ed67cbb564efaa857ca5a910deabe36a3f012210547886db29e23e44f0946ee9",
+    "group": "protected-bootstrap",
+    "source_sha": "228657b4e85f687e938498c32c74105810166740",
+    "source_tree": "03afd740decf7abf8d90e31597528a718cf8afbb"
+  },
+  "independent_admission_verified": false,
+  "package_source_sha": "2957b48f39b59270c48c4508480fbe28c83d0875",
+  "package_source_tree": "cb71ac3f5a674eeb3b9984620cbbf9b7c98b7624",
+  "source_entry_sha256": "18bd42404c4c4779d1d47f74f7e3decd9cc5c3880a4ebafb0594aa4d3f2f40a6",
+  "verified_seven_source_manifests": {
+    "enrollment-pg": {
+      "manifest_sha256": "49c9d605be0b5a875901492d5a68718b459a0e07a22a2b1decbc4d108ff1b6df",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-v60",
+      "verified_members": 15
+    },
+    "first-party-broker": {
+      "manifest_sha256": "dd3bfd43b2c0e1d5d41513cebad8090d1c24ea7c7448236640477e35ebbbdb93",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-v60-first-party-broker",
+      "verified_members": 7
+    },
+    "payment-pg": {
+      "manifest_sha256": "56ed1c47f7113b0cb020dc08ed834bfbda994e975739e769867943d2e566fe02",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-payment-pg-v60",
+      "verified_members": 13
+    },
+    "rich-dispatcher": {
+      "manifest_sha256": "c367e5b1a55a6f156c7a2d0ca7faa02a50e1c3ee8c392000af486f97ce5e54b5",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-v60-closed",
+      "verified_members": 24
+    },
+    "vercel-enrollment-payment": {
+      "manifest_sha256": "fc2d841de5375c20cb30ec1c691d65e5317458aaa36c2b6f9fd5ca50bd137296",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-enrollment-payment-v60",
+      "verified_members": 20
+    },
+    "vercel-payment": {
+      "manifest_sha256": "93c1b26a24da858d1e3533695e3ccbbb5d11e389d7c0f52c94785993d1bb1644",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-v60",
+      "verified_members": 8
+    },
+    "vercel-payment-pg": {
+      "manifest_sha256": "d8f578189e39963455e9633c6dfe24297d3a77885518d7abc49fcfbb96526901",
+      "root": "scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-payment-pg-v60",
+      "verified_members": 9
+    }
+  }
+}

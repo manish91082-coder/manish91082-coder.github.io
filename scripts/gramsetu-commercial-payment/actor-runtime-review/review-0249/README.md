@@ -1,0 +1,23 @@
+# 0249 scoped stock signed admission boundary (review-only, deliberately closed)
+Source reference: 7b7e3e41eccaad82bcceac87d3cb53ce4856fb60 and reviewed 0248. No new active migration, grant issuer, login, production mount, public deployment, money, real data, or role-authority changes.
+
+## Actual boundary
+The existing 0212 stock route `list_my_city_commercial_stock_dashboard(integer)` is a generic `self_list` signed operation. Its role/lane permission and limit are not a stock role/site/lot capability. It remains unchanged; no old grant is reused or upgraded.
+
+The new private owner-only `read_exact_signed_scope_v1(handle)` requires the actual TEST-profile-bound signed route `read_my_city_stock_role_scope_v1` and new resource kind `stock_scope_v1`, the exact handle and canonical arguments. The existing current-grant/proof verifier is called before registry lookup. Then the bridge requires the exact grant actor, application role, site, lot, lane, immutable scope hash over the complete binding/version including operator membership and custody grant, argument hash, and grant validity within binding validity. The reviewed 0248 helper rechecks canonical activation, owner/title/custody and current operator, site and lot; it evaluates no sale authority.
+
+The role/lane combinations are intentionally minimal: seller original and authorized franchise title use catalogue seller lane; franchise/distributor custody use custody receive lane only. No generic source-receive, dispatch, buyer, OPS or issuer admission. The diagnostic predicate is not authorization and never writes or issues grants.
+
+The current signed grant resource-kind constraint and current_grant admission list reject the new kind/operation. Thus the bridge is intentionally not callable by a real runtime lane; no permission is granted from this SQL. The current profile is still exact dual-signed and default closed. The SQL does not weaken any old check or function owner. A temporary specific test ACL with matching dual-signed profile pin is used only in the rollback-only fixture to prove a genuine old signed grant is denied at the new proof boundary (not simply because of missing ACL).
+
+## Issuer/definer go/no-go
+**No go:** current operation grammar has no stock_scope_v1; current server dispatch has no such route; actual issuer grant and least-privilege bridge owner do not exist. The new function is owner-only and must not be granted externally in this form.
+
+To mount in TEST after independent security review:
+- Provision a separate reviewed narrow capability issuer and grant checker with identity separation, no global operations or raw data access. New grant uniquely binds the versioned scope digest (including review evidence and member/site/lot), exact new operation, handle and lane; issue only on current canonical evidence and reviewed independent actors. Preserve existing self_list grant policy.
+- Re-review the signed TEST profile/manifest grammar, explicitly adding only new operation+resource, role-lane pin and required ACL. Dedicated least-privilege canonical definer bridge with locked current scope facts; neither issuer nor proof owner gets raw inventory access. Never grant the owner-only review function to runtime lanes.
+- Native PostgreSQL 17 genuine two-backend lock/read/revoke/expiry and replay tests are still required, including scope row, role membership, custody route, title/purchase/merchant/provenance revocation; use canonical merchant→actor→upstream/source/child lock ordering. No deadlock/atomic expiry claim from this single-connection native fixture. Test revoked/foreign profile, wrong route/args, changed grant/handle, no old aggregate fallback. Confirm exact allowlist and RLS owner/ACL parity.
+- Only after admission + native regression, integrate app route inventory and role/site-specific cards on the authorized TEST server; keep legacy stock dashboard for existing legacy use only. Run same-actor role-switch browser/hosted checks on an authorized isolated signed profile. No real merchant/payment/public rollout.
+
+## Reproduce
+From existing actor-runtime-review parent, use pinned dependency install `npm ci --ignore-scripts`, then `node review-0249/verify.mjs`. Additive CI command only; do not alter frozen increment enumeration or prior gates. Harness replays exact canonical 132 migrations, pinned 0205–0248 reviews, and verified 0225 signed TEST fixture prefix with only explicit local test ACL and target assertions. All synthetic changes are in a rollback-only transaction. Existing canonical function definitions, ACLs and policies are compared before/after candidate. Nothing is signed outside the disposable test.

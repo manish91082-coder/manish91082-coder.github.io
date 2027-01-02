@@ -1,0 +1,48 @@
+original_tab,hindi_name,exact_route,source_status,controlled_group,local_evidence_scope,hosted_exact_build,production_activation,acceptance_groups
+customer/overview,मेरी झलक,/workspace/customer/overview,CONTROLLED_TEST_ROUTE_MAPPED,checkout_owner,"Restricted buyer order/cart/overview; same local native order via bridge, mock DOM test",NOT_VERIFIED,DEFAULT_CLOSED,T01 T02 T05 T06 T07
+customer/orders,मेरे ऑर्डर,/workspace/customer/orders,CONTROLLED_TEST_ROUTE_MAPPED,checkout_owner,"Restricted buyer order/cart/overview; same local native order via bridge, mock DOM test",NOT_VERIFIED,DEFAULT_CLOSED,T05 T06 T07
+customer/cart,कार्ट preview,/workspace/customer/cart,CONTROLLED_TEST_ROUTE_MAPPED,checkout_owner,"Restricted buyer order/cart/overview; same local native order via bridge, mock DOM test",NOT_VERIFIED,DEFAULT_CLOSED,T05
+customer/wishlist,पसंद की चीज़ें,/workspace/customer/wishlist,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T09
+customer/addresses,डिलीवरी पता,/workspace/customer/addresses,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T02 T07
+customer/support,मदद और शिकायत,/workspace/customer/support,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T07
+producer/overview,मेरी झलक,/workspace/producer/overview,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T04 T05
+producer/profile,मेरा परिचय,/workspace/producer/profile,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T02 T03
+producer/application,आवेदन,/workspace/producer/application,CONTROLLED_TEST_ROUTE_MAPPED,enrollment,"Actor-bound enrollment form; buyer/seller native registration, other role forms mock only",NOT_VERIFIED,DEFAULT_CLOSED,T03
+producer/products,मेरे उत्पाद,/workspace/producer/products,CONTROLLED_TEST_ROUTE_MAPPED,catalogue_read,Scoped read-only catalogue work; native programmatic catalogue publication; raw writes not mounted,NOT_VERIFIED,DEFAULT_CLOSED,T04
+producer/orders,ऑर्डर,/workspace/producer/orders,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T05 T07
+producer/settlements,हिसाब,/workspace/producer/settlements,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T06
+producer/verification,जाँच की स्थिति,/workspace/producer/verification,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T04
+seller/overview,मेरी झलक,/workspace/seller/overview,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T04 T05 T06 T07 T08
+seller/application,व्यवसाय पंजीकरण,/workspace/seller/application,CONTROLLED_TEST_ROUTE_MAPPED,enrollment,"Actor-bound enrollment form; buyer/seller native registration, other role forms mock only",NOT_VERIFIED,DEFAULT_CLOSED,T03 T04 T05 T06 T07 T08
+seller/products,उत्पाद सूची,/workspace/seller/products,CONTROLLED_TEST_ROUTE_MAPPED,catalogue_read,Scoped read-only catalogue work; native programmatic catalogue publication; raw writes not mounted,NOT_VERIFIED,DEFAULT_CLOSED,T04
+seller/add-product,नया उत्पाद,/workspace/seller/add-product,CONTROLLED_TEST_ROUTE_MAPPED,catalogue_read,Scoped read-only catalogue work; native programmatic catalogue publication; raw writes not mounted,NOT_VERIFIED,DEFAULT_CLOSED,T04
+seller/inventory,स्टॉक,/workspace/seller/inventory,CONTROLLED_TEST_ROUTE_MAPPED,stock_read,Scoped stock read; same SKU native inventory proof via separate opaque action routes,NOT_VERIFIED,DEFAULT_CLOSED,T05
+seller/orders,ऑर्डर,/workspace/seller/orders,CONTROLLED_TEST_ROUTE_MAPPED,seller_accept,Seller assigned accept; native bridge and controlled mock DOM,NOT_VERIFIED,DEFAULT_CLOSED,T05 T07
+seller/service-area,डिलीवरी क्षेत्र,/workspace/seller/service-area,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T05 T07
+seller/billing,बिल और हिसाब,/workspace/seller/billing,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T06
+partner/overview,मेरी झलक,/workspace/partner/overview,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T07 T08
+partner/application,पार्टनर पंजीकरण,/workspace/partner/application,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T07 T08
+partner/delivery-application,डिलीवरी पंजीकरण,/workspace/partner/delivery-application,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T07 T08
+partner/tasks,मेरे काम,/workspace/partner/tasks,CONTROLLED_TEST_ROUTE_MAPPED,stock_read,Scoped stock read; same SKU native inventory proof via separate opaque action routes,NOT_VERIFIED,DEFAULT_CLOSED,T03 T07 T08
+partner/coverage,सेवा क्षेत्र,/workspace/partner/coverage,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T07 T08
+partner/deliveries,डिलीवरी,/workspace/partner/deliveries,CONTROLLED_TEST_ROUTE_MAPPED,stock_read,Scoped stock read; same SKU native inventory proof via separate opaque action routes,NOT_VERIFIED,DEFAULT_CLOSED,T03 T07 T08
+partner/settlement,सेवा का हिसाब,/workspace/partner/settlement,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T07 T08
+partner/training,काम सीखें,/workspace/partner/training,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T08
+franchise/overview,मेरी झलक,/workspace/franchise/overview,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T05 T06 T08
+franchise/territories,क्षेत्र देखें,/workspace/franchise/territories,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T05 T06 T08
+franchise/application,आवेदन,/workspace/franchise/application,CONTROLLED_TEST_ROUTE_MAPPED,enrollment,"Actor-bound enrollment form; buyer/seller native registration, other role forms mock only",NOT_VERIFIED,DEFAULT_CLOSED,T03 T05 T06 T08
+franchise/operations,संचालन,/workspace/franchise/operations,CONTROLLED_TEST_ROUTE_MAPPED,stock_read,Scoped stock read; same SKU native inventory proof via separate opaque action routes,NOT_VERIFIED,DEFAULT_CLOSED,T03 T05 T06 T08
+franchise/billing,फीस और हिसाब,/workspace/franchise/billing,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T05 T06 T08
+franchise/training,प्रशिक्षण,/workspace/franchise/training,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T08
+ops/overview,नियंत्रण कक्ष,/workspace/ops/overview,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T04 T06 T07 T08 T09 T11
+ops/verification,विक्रेता जाँच,/workspace/ops/verification,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T04
+ops/catalogue,कैटलॉग,/workspace/ops/catalogue,CONTROLLED_TEST_ROUTE_MAPPED,catalogue_read,Scoped read-only catalogue work; native programmatic catalogue publication; raw writes not mounted,NOT_VERIFIED,DEFAULT_CLOSED,T03 T04 T06 T07 T08 T09 T11
+ops/legacy-images,पुरानी 584 image library,/workspace/ops/legacy-images,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T04
+ops/orders,ऑर्डर,/workspace/ops/orders,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T04 T06 T07 T08 T09 T11
+ops/logistics,परिवहन,/workspace/ops/logistics,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T05 T07
+ops/finance,बिलिंग और भुगतान,/workspace/ops/finance,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T06
+ops/partners,पार्टनर नेटवर्क,/workspace/ops/partners,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T03 T04 T06 T07 T08 T09 T11
+ops/ai,AI सहायता,/workspace/ops/ai,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T09
+ops/audit,ऑडिट रिकॉर्ड,/workspace/ops/audit,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T08 T11
+ops/media-review,चित्र QA समीक्षा,/workspace/ops/media-review,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T04
+ops/system,MP Master / सेटिंग,/workspace/ops/system,EXACT_LINK_ONLY_CLOSED,pending,Exact menu link only; no verified working endpoint.,NOT_VERIFIED,DEFAULT_CLOSED,T08 T11

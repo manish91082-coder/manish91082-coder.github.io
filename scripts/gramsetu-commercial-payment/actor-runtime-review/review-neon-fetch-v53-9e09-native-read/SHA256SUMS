@@ -1,0 +1,10 @@
+dd440e416fd46cc22ed2ff074289bbe079f0f0c6e7cd858c01e465b03f2007d7  ./EXACT-SOURCE-PINS.txt
+40eb872e3fbc2a4542527117a919294c1ea5b27589ec7b5455eaab4f25fe9082  ./README.md
+aadfec7e95d72501d17abfb27c02b2742f39ea9429339d1e24efb25d17e918f6  ./fixture-overlay/drive.py
+9fea6164d80a4d0ee171a2817958a1eeafee57734c36bdde6017ac9a1b444770  ./fixture-overlay/native-fetch-hook.py
+66b5ae561c738462c5edfcfcbd6868ef038b47185ff123d9b35cc16e45307eae  ./fixture-overlay/verify.mjs
+c6f1e8120355170a85ad565dd336122f842972508b25d9833d64bb82d62b6f8a  ./host-binder/approved-text-handler.mjs
+2bec5806ab092bff026f224bbbd575671bc4cb46e5dbdc906b8d28a13ab9eb62  ./host-binder/rich-reviewed-host-binding.mjs
+cf8c750c59f582bd7f6d13087e9c4bcd38345fcc48e4af670897777f112398bd  ./host-binder/rich-text-deployment.mjs
+cae76b908bc81be7206d02d5279c3a1e21b3fbbd03716339d8737aa0980b2bf2  ./native-fetch-adapter.mjs
+37311f17fdd22f8dbd362cbf5a6dae22b6923800e00d41f09c9b726de2dab390  ./native-fetch-driver.mjs

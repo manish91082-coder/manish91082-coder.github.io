@@ -1,0 +1,28 @@
+{
+  "source": "6eb3f10a0b12686c86c6b6815a8db04aa4592bb6",
+  "archive": "9a1c7e816183effc46d3e89799bc287f1c0e46365551389aa4019227196cb429",
+  "manifest": "c606473add93df2f2aadab5b4532fd7748be33d4941828164271ee7cda7922aa",
+  "runtime": "ed714cd5df678a1f998fe0e87f595a5138d57ea2b55764b41429dc12b27130af",
+  "route": "3f1982a4f1bd8d652c9b31ccb6a005649af92ba8a8a036db9372575626ba0f58",
+  "componentHashes": {
+    "city-commercial-home.js": "357eb183d89cb316b0e5fb038869a44be89ca6f70b3073ef3e3d0f1ca603a389",
+    "rich-home-buyer-write-test.mjs": "c0fc12f78d71ee2562da39d11abaf85d86bf4306f4f3ed75db0b5f7e105be442",
+    "rich-home-staff-write-test.mjs": "8e1644b8b4c5b35d23611218cd375b1425461ca9e98428d9e71f3d2822610a9f",
+    "rich-home-cod-test.mjs": "839e1c32344402b4724821abe47a8d3b156b1d42447ceb4a2d51aced1d9bf8fa"
+  },
+  "reviewFixtureHashes": {
+    "0256_home_cod_test_intent_review.sql": "e3eff463d18d3a6a7921b2785672323be3e2fa48ac4dfb097a8758443c9ca461",
+    "0257_home_cod_test_custody.sql": "8e7fed5416df4047bb635f356cd7065221e4cf5437306ccb9bb2faa211e3691d",
+    "0258_home_cod_test_daily.sql": "65d43d7e9d0c0355faae41f92ea07e865181ae369cee37ffd01a66c39b4ea255",
+    "0259_home_cod_test_refund_receipt.sql": "5f3be6a1d187329d4d7c1730dce2bef50beb024323a1a697a1c85398a16b982e",
+    "browser-home.mjs": "7e02fe197e4464e23bf1af7a6766b924d78c10862a5577d57cc8ca411285ad9f",
+    "cod_chain.py": "0b98f299a9a0821c62ec3ec60ffa2e792440f152972440cb32568925e3657552",
+    "cod_intent.py": "3f9c7769fc22a2d2940118859d5420c7c370c674bd2f51d6560622a3debb9dd3",
+    "home-cod-signed.sql": "ae924ba2fa6a7c7478baf44022f0d92e0b78961de67fb933e0e1631a69a7c682",
+    "home-signed-buyer.sql": "dd976f487bc30211fac2a681a2f08e8dd5e81251c44415f83b090a9e0e456baf",
+    "home-signed-staff.sql": "009c12b2d305ba7bd317186aa357d1c9358c41a029e5bda94fd4089cfd0bd7e7",
+    "native-home-ui.py": "211bb66c303116f9e3628da168672dee32227a65b60d60c6765c765ca20c7ec7",
+    "verify.mjs": "a61b1b84e4bab08bce5f718ce1ae9842921c480663b5d44148ec387895dc9528"
+  },
+  "status": "UNEXECUTED_REISSUE"
+}

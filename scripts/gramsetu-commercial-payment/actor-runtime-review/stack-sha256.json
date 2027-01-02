@@ -1,0 +1,34 @@
+[
+  {
+    "path": "0205_city_commercial_server_actor_runtime.sql",
+    "sha256": "e2c0d0cc5ac015e1b5959044d48ece432a8244600a41a643e73cab2cc745c470"
+  },
+  {
+    "path": "0206_city_commercial_core_actor_wiring.sql",
+    "sha256": "632ca4bde5d4c4d97b277d19e292f31e42abeb262f38bb055e41932d67438173"
+  },
+  {
+    "path": "0207_city_commercial_delivery_membership_documents.sql",
+    "sha256": "651309c40e2958c639611acfb5ed5817623b31f0fea902d6d8fa5db1464790c6"
+  },
+  {
+    "path": "0208_city_commercial_source_inbound.sql",
+    "sha256": "aef9d4f703fca828d0160b5f1d2b806f25914cf28e8447d53a10663f653b73fb"
+  },
+  {
+    "path": "0209_city_operational_actor_runtime.sql",
+    "sha256": "51c1ceed15ff0d71cae177c70bca4637707a0393a56e06bc79fbe6d9f07630e4"
+  },
+  {
+    "path": "0210_city_operational_actor_wiring.sql",
+    "sha256": "6a1f4769b011d5e00df29beab247459aae250ce3e5bd281392db34a978aad317"
+  },
+  {
+    "path": "0211_city_commercial_home_online_admission_foundation.sql",
+    "sha256": "06637a04f0e627fd227d8aaa2d4ed99ada4736b04cd00be585ba47378e0a65de"
+  },
+  {
+    "path": "0212_city_catalogue_stock_operational_wiring.sql",
+    "sha256": "14cc1f8c1fbfbdf2286dbcaf3e8106e4ae4d2fd22cbbf82207c1f84f183fcfcd"
+  }
+]

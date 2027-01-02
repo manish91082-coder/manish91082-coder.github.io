@@ -1,0 +1,15 @@
+# 0252 E09/E11 signed TEST aftercare + exact UI review
+Independent review; no active migration, mounted protected/public site, real supplier contact, provider payment, bank posting or launch.
+
+## Passed same-transaction proof (native + controlled Chromium)
+Current exact cb23e98 source replays 132 canonical migrations and pinned 0205–0246. Existing signed 0231 test service runs a same-order actor chain through canonical approved seller listing, stock receipt/quarantine, pickup reservation and seller acceptance, simulated provider TEST capture, independent pack/handover, customer receipt and wrong-item support/escalation, two-authority return request admission, seller approval, independent franchise center receipt, segregation and original-method TEST refund. Its current source SHA is verified separately against current exact cb23e98 source (historical 0231 fixture manifest is not used as the current source hash).
+
+Additive native checks: original capture ₹30; exact original-method refund ₹25 joined to original capture event/merchant/currency; retained fee net ₹5; exactly one capture/refund journal and four balanced debit/credit postings; no payout/bank settlement claimed. Sellable source and destination quantities unchanged through aftercare; return quarantine quantity one and available zero; no restock. Fresh owner return/receipt list and wrong buyer scope check. All accounts/proofs/rows synthetic and rolled back.
+
+Controlled actual-browser integration: current exact city-commercial-refund-discovery.mjs from rich shell owner/Finance route uses explicit test-only adapter. Finance list/read and owner after session rotation drive actual signed native service stages, rather than supplying browser fake statuses. Revoked Finance scope refresh cleared rows. Current aftercare seller/center/buyer modules and original customer receipt module displayed exact signed canonical returned snapshots in desktop 1440 and mobile 390 fixtures, with read-only mutation buttons suppressed and foreign records cleared; no browser-side refund/payment mutation. Browser fixture adapters are not current hosted server handlers.
+
+## Go/no-go boundary
+The completed 103-stage native chain and final controlled Chromium exit 0 do not establish actual payment provider integration, external settlement/bank reconciliation, signed hosted runtime mount or field testing. A protected TEST server needs exact admission/transport role review and authorized same-build hosted evidence. Never weaken existing actor isolation or grant raw ledger tables; never use dummy receipts as actual release proof.
+
+## Reproduce
+Use existing actor-runtime-review pinned PGlite and current marketplace/e2e Playwright dependencies. From actor-runtime-review parent run node review-0252/verify.mjs with installed Chromium. Native child service and synthetic JSON responses exist only inside the disposable process; no profile secrets/persistent output or external site. This candidate is outside previous frozen increment enumeration and changes no prior gates.

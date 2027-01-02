@@ -1,0 +1,2 @@
+# Detached review 0228: catalogue current dashboard isolation
+Exact SQL adc7d6f50b577138d574dcdfb013569666a1f92bfe4e9451eeb6404a8f77f736 changes one canonical body only; current signed producer/seller scope must survive activation/membership and site access. Legacy own author historical read retained. Detached presentation-only summary requires fresh bridge; no public route or grants. Local native fixture/JS mock; genuine hosted identity not proved.

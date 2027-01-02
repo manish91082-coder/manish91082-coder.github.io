@@ -1,0 +1,49 @@
+    marker = '    await go(docpath(role));await ready();assert.equal(await docs.locator'
+    require(browser.count(marker) == 1, "delivery application anchor changed")
+    addition = """    let deliveryReference;
+    if (role === 'DELIVERY') {
+      const original = panel.locator('[data-city-commercial-enrollment] [data-enrollment-reference]');
+      await original.waitFor({state:'visible'});
+      deliveryReference = await original.innerText();
+      assert.match(deliveryReference,/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i);
+    }
+"""
+    browser = browser.replace(marker, addition + marker)
+    marker = "    console.error('PASS actual V8 enrollment+documents '+role);"
+    require(browser.count(marker) == 1, "delivery application anchor changed")
+    addition = """    if (role === 'DELIVERY') {
+      let repeatSubmissions = 0;
+      const observeSubmit = request => {
+        const operation = new URL(request.url()).pathname.split('/').pop();
+        if (['submit_city_commercial_delivery_enrollment','submit_city_commercial_enrollment'].includes(operation)) repeatSubmissions++;
+      };
+      page.on('request',observeSubmit);
+      try {
+        for (const width of [390,1440]) {
+          await page.setViewportSize({width,height:900});
+          await go('/workspaces');
+          const link = panel.getByRole('link',{name:/डिलीवरी पंजीकरण/}).and(panel.locator('a[href="#/workspace/partner/delivery-application"]'));
+          await link.waitFor({state:'visible'});
+          assert.equal(await link.count(),1);
+          await link.click();
+          assert.equal(new URL(page.url()).hash,'#/workspace/partner/delivery-application');
+          for (const reload of [false,true]) {
+            if (reload) await page.reload();
+            await panel.getByText('डिलीवरी पार्टनर · नियंत्रित पंजीकरण',{exact:true}).waitFor();
+            const form = panel.locator('[data-city-commercial-enrollment]');
+            const reference = form.locator('[data-enrollment-reference]');
+            await reference.waitFor({state:'visible'});
+            assert.equal(await reference.count(),1);
+            assert.equal(await reference.innerText(),deliveryReference);
+            await form.getByText('इस खाते की डिलीवरी पार्टनर क्षमता की वर्तमान जाँच पास।',{exact:false}).waitFor();
+            await panel.getByText(/कोई वास्तविक सेवा, भंडार, नकद या भुगतान सक्रिय नहीं/).waitFor();
+          }
+          assert.equal(repeatSubmissions,0);
+          console.error('PASS original partner delivery application readback '+width);
+        }
+      } finally { page.off('request',observeSubmit); }
+      await go(docpath(role));
+      await ready();
+    }
+"""
+    browser = browser.replace(marker, addition + marker)

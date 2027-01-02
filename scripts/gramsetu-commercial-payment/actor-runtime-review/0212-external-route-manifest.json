@@ -1,0 +1,446 @@
+{
+  "read_city_commercial_catalogue_policy": {
+    "lanes": [
+      "gs_ops_catalogue_seller_rpc",
+      "gs_ops_catalogue_producer_rpc"
+    ],
+    "resource_kind": "catalogue_policy",
+    "resource_key": null,
+    "params": [
+      [
+        "p_category",
+        "text"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.read_city_commercial_catalogue_policy(text)",
+    "canonical_signature": "marketplace.read_city_commercial_catalogue_policy(text)",
+    "result": "jsonb",
+    "canonical_source_sha256": "f6b7ef2fc89c1dd04bd0daf327e7d3b9a209d155e14c40c958def58e83c48464",
+    "derived_fields": []
+  },
+  "list_my_city_commercial_catalogue_work": {
+    "lanes": [
+      "gs_ops_catalogue_seller_rpc",
+      "gs_ops_catalogue_producer_rpc",
+      "gs_ops_catalogue_verifier_rpc",
+      "gs_ops_catalogue_publish_rpc"
+    ],
+    "resource_kind": "self_list",
+    "resource_key": null,
+    "params": [
+      [
+        "p_limit",
+        "integer"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.list_my_city_commercial_catalogue_work(integer)",
+    "canonical_signature": "marketplace.list_my_city_commercial_catalogue_work(integer)",
+    "result": "jsonb",
+    "canonical_source_sha256": "8b4c426471ca9385507abacc774ca78b67470713210b4629fb2fcfb55f64a300",
+    "derived_fields": []
+  },
+  "read_my_city_commercial_catalogue_context": {
+    "lanes": [
+      "gs_ops_catalogue_seller_rpc",
+      "gs_ops_catalogue_producer_rpc"
+    ],
+    "resource_kind": "self_list",
+    "resource_key": null,
+    "params": [
+      [
+        "p_category",
+        "text"
+      ],
+      [
+        "p_search",
+        "text"
+      ],
+      [
+        "p_limit",
+        "integer"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.read_my_city_commercial_catalogue_context(text,text,integer)",
+    "canonical_signature": "marketplace.read_my_city_commercial_catalogue_context(text,text,integer)",
+    "result": "jsonb",
+    "canonical_source_sha256": "3342f7a2754877e538e115652844c409c2498e5e6fb15d6f0f277bfa5dc141e4",
+    "derived_fields": []
+  },
+  "read_my_city_commercial_catalogue_permissions": {
+    "lanes": [
+      "gs_ops_catalogue_seller_rpc",
+      "gs_ops_catalogue_producer_rpc",
+      "gs_ops_catalogue_verifier_rpc",
+      "gs_ops_catalogue_publish_rpc"
+    ],
+    "resource_kind": "catalogue_draft",
+    "resource_key": "p_draft",
+    "params": [
+      [
+        "p_draft",
+        "uuid"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.read_my_city_commercial_catalogue_permissions(uuid)",
+    "canonical_signature": "marketplace.read_my_city_commercial_catalogue_permissions(uuid)",
+    "result": "jsonb",
+    "canonical_source_sha256": "0b1845873097c8d21d5b41663d22874e0539eaefafe8bd43207c8911a85a72e5",
+    "derived_fields": []
+  },
+  "read_city_commercial_catalogue_review_evidence": {
+    "lanes": [
+      "gs_ops_catalogue_verifier_rpc"
+    ],
+    "resource_kind": "catalogue_draft",
+    "resource_key": "p_draft",
+    "params": [
+      [
+        "p_draft",
+        "uuid"
+      ],
+      [
+        "p_manifest",
+        "uuid"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.read_city_commercial_catalogue_review_evidence(uuid,uuid)",
+    "canonical_signature": "marketplace.read_city_commercial_catalogue_review_evidence(uuid,uuid)",
+    "result": "jsonb",
+    "canonical_source_sha256": "b206cd4ae5f98c28a5bec69c2e69f274f97ad1c1dea486fbe776f66b766e8850",
+    "derived_fields": []
+  },
+  "submit_city_commercial_catalogue_draft": {
+    "lanes": [
+      "gs_ops_catalogue_seller_rpc"
+    ],
+    "resource_kind": "catalogue_draft",
+    "resource_key": "p_draft",
+    "params": [
+      [
+        "p_draft",
+        "uuid"
+      ],
+      [
+        "p_policy",
+        "uuid"
+      ],
+      [
+        "p_location",
+        "uuid"
+      ],
+      [
+        "p_family",
+        "uuid"
+      ],
+      [
+        "p_producer_site",
+        "uuid"
+      ],
+      [
+        "p_name",
+        "text"
+      ],
+      [
+        "p_variant",
+        "text"
+      ],
+      [
+        "p_quantity",
+        "integer"
+      ],
+      [
+        "p_unit",
+        "text"
+      ],
+      [
+        "p_materials",
+        "text"
+      ],
+      [
+        "p_activity",
+        "text"
+      ],
+      [
+        "p_price_minor",
+        "bigint"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.submit_city_commercial_catalogue_draft(uuid,uuid,uuid,uuid,uuid,text,text,integer,text,text,text,bigint,boolean)",
+    "canonical_signature": "marketplace.submit_city_commercial_catalogue_draft(uuid,uuid,uuid,uuid,uuid,text,text,integer,text,text,text,bigint,boolean)",
+    "result": "uuid",
+    "canonical_source_sha256": "608d927de71aa6290a81294da9fd453cb7c25a299b1385109c4c0bc3b4147a78",
+    "derived_fields": []
+  },
+  "confirm_city_commercial_catalogue_producer": {
+    "lanes": [
+      "gs_ops_catalogue_producer_rpc"
+    ],
+    "resource_kind": "catalogue_draft",
+    "resource_key": "p_draft",
+    "params": [
+      [
+        "p_draft",
+        "uuid"
+      ],
+      [
+        "p_request",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.confirm_city_commercial_catalogue_producer(uuid,uuid,boolean)",
+    "canonical_signature": "marketplace.confirm_city_commercial_catalogue_producer(uuid,text,uuid,boolean)",
+    "result": "uuid",
+    "canonical_source_sha256": "0de39f9ea8b82d10000c8bdfaf3621a4b2146725d15e70555e0964d66af51c5d",
+    "derived_fields": [
+      "p_terms_sha256"
+    ]
+  },
+  "review_city_commercial_catalogue": {
+    "lanes": [
+      "gs_ops_catalogue_verifier_rpc"
+    ],
+    "resource_kind": "catalogue_draft",
+    "resource_key": "p_draft",
+    "params": [
+      [
+        "p_draft",
+        "uuid"
+      ],
+      [
+        "p_manifest",
+        "uuid"
+      ],
+      [
+        "p_request",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.review_city_commercial_catalogue(uuid,uuid,uuid,boolean)",
+    "canonical_signature": "marketplace.review_city_commercial_catalogue(uuid,uuid,uuid,boolean)",
+    "result": "uuid",
+    "canonical_source_sha256": "b8cc160fe0f6067f0e8cc88d092fc37e0dca42ed79ba0e91e62c3063840abe77",
+    "derived_fields": []
+  },
+  "publish_city_commercial_catalogue": {
+    "lanes": [
+      "gs_ops_catalogue_publish_rpc"
+    ],
+    "resource_kind": "catalogue_draft",
+    "resource_key": "p_draft",
+    "params": [
+      [
+        "p_draft",
+        "uuid"
+      ],
+      [
+        "p_request",
+        "uuid"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.publish_city_commercial_catalogue(uuid,uuid,boolean)",
+    "canonical_signature": "marketplace.publish_city_commercial_catalogue(uuid,uuid,boolean)",
+    "result": "jsonb",
+    "canonical_source_sha256": "1f6392a7f0555faffcebb0eeae5136c9193a77874105774a7e2e511edb38740f",
+    "derived_fields": []
+  },
+  "receive_city_commercial_source_inventory": {
+    "lanes": [
+      "gs_ops_source_receive_rpc"
+    ],
+    "resource_kind": "inbound_receipt",
+    "resource_key": "p_receipt",
+    "params": [
+      [
+        "p_listing",
+        "uuid"
+      ],
+      [
+        "p_location",
+        "uuid"
+      ],
+      [
+        "p_receipt",
+        "uuid"
+      ],
+      [
+        "p_shipment_ref",
+        "uuid"
+      ],
+      [
+        "p_quantity",
+        "integer"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.receive_city_commercial_source_inventory(uuid,uuid,uuid,uuid,integer,boolean)",
+    "canonical_signature": "marketplace.receive_city_commercial_source_inventory(uuid,uuid,uuid,uuid,integer,boolean)",
+    "result": "jsonb",
+    "canonical_source_sha256": "6233c532a3a3c6aa793e7103213f3ca427d856c396c1d98f7284fe8c7f9e9f53",
+    "derived_fields": []
+  },
+  "inspect_city_commercial_source_inventory": {
+    "lanes": [
+      "gs_ops_source_inspect_rpc"
+    ],
+    "resource_kind": "inbound_receipt",
+    "resource_key": "p_receipt",
+    "params": [
+      [
+        "p_receipt",
+        "uuid"
+      ],
+      [
+        "p_inspection",
+        "uuid"
+      ],
+      [
+        "p_counted",
+        "integer"
+      ],
+      [
+        "p_accepted",
+        "integer"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.inspect_city_commercial_source_inventory(uuid,uuid,integer,integer,boolean)",
+    "canonical_signature": "marketplace.inspect_city_commercial_source_inventory(uuid,uuid,integer,integer,boolean)",
+    "result": "jsonb",
+    "canonical_source_sha256": "9031c747165afce976bb0c69b09093abb9b39878cefd230ec6e576e7b178e592",
+    "derived_fields": []
+  },
+  "dispatch_city_inventory_custody": {
+    "lanes": [
+      "gs_ops_custody_dispatch_rpc"
+    ],
+    "resource_kind": "custody_transfer",
+    "resource_key": "p_transfer_id",
+    "params": [
+      [
+        "p_transfer_id",
+        "uuid"
+      ],
+      [
+        "p_route_id",
+        "uuid"
+      ],
+      [
+        "p_source_lot_id",
+        "uuid"
+      ],
+      [
+        "p_quantity",
+        "integer"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.dispatch_city_inventory_custody(uuid,uuid,uuid,integer,boolean)",
+    "canonical_signature": "marketplace.dispatch_city_inventory_custody(uuid,uuid,uuid,numeric,text,boolean)",
+    "result": "jsonb",
+    "canonical_source_sha256": "f32eef8fc0030e561d01d50a43ccec88383dffc90d84eb6479a30b8276b1b7e6",
+    "derived_fields": [
+      "p_evidence_sha256"
+    ]
+  },
+  "receive_city_inventory_custody": {
+    "lanes": [
+      "gs_ops_custody_receive_rpc"
+    ],
+    "resource_kind": "custody_transfer",
+    "resource_key": "p_transfer_id",
+    "params": [
+      [
+        "p_transfer_id",
+        "uuid"
+      ],
+      [
+        "p_received_quantity",
+        "integer"
+      ],
+      [
+        "p_received_intact",
+        "boolean"
+      ],
+      [
+        "p_confirmed",
+        "boolean"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.receive_city_inventory_custody(uuid,integer,boolean,boolean)",
+    "canonical_signature": "marketplace.receive_city_inventory_custody(uuid,numeric,boolean,text,boolean)",
+    "result": "jsonb",
+    "canonical_source_sha256": "388a3aeb74d515853ef7c6a663d64c5906c89e87e6448356790cfb8149141076",
+    "derived_fields": [
+      "p_evidence_sha256"
+    ]
+  },
+  "list_city_inventory_custody_work": {
+    "lanes": [
+      "gs_ops_custody_dispatch_rpc",
+      "gs_ops_custody_receive_rpc"
+    ],
+    "resource_kind": "self_list",
+    "resource_key": null,
+    "params": [
+      [
+        "p_direction",
+        "text"
+      ],
+      [
+        "p_limit",
+        "integer"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.list_city_inventory_custody_work(text,integer)",
+    "canonical_signature": "marketplace.list_city_inventory_custody_work(text,integer)",
+    "result": "jsonb",
+    "canonical_source_sha256": "443f18ee6429edc5b4c458513807bd0828dcfdd6d8408ac6efa91462985783d3",
+    "derived_fields": []
+  },
+  "list_my_city_commercial_stock_dashboard": {
+    "lanes": [
+      "gs_ops_catalogue_seller_rpc",
+      "gs_ops_source_receive_rpc",
+      "gs_ops_custody_dispatch_rpc",
+      "gs_ops_custody_receive_rpc"
+    ],
+    "resource_kind": "self_list",
+    "resource_key": null,
+    "params": [
+      [
+        "p_limit",
+        "integer"
+      ]
+    ],
+    "signature": "gramsetu_ops_runtime.list_my_city_commercial_stock_dashboard(integer)",
+    "canonical_signature": "marketplace.list_my_city_commercial_stock_dashboard(integer)",
+    "result": "jsonb",
+    "canonical_source_sha256": "94bee340216a470d897c2484b27d55662c11186789d56421483b1a6ebf6c565a",
+    "derived_fields": []
+  }
+}

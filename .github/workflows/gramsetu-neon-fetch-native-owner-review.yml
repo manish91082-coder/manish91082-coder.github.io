@@ -1,0 +1,53 @@
+name: GramSetu exact V5.3 native Fetch owner-read review
+
+# Isolated synthetic owner read on disposable native PGlite. No managed service
+# credentials, production deployment, real account, provider or real data.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/gramsetu-neon-fetch-native-owner-review.yml'
+      - 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-neon-fetch-v53-9e09-native-read/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: gramsetu-neon-fetch-native-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pinned-native-owner-read:
+    name: Historical exact 9e09 owner read via native Fetch and canonical SQL (local synthetic, not hosted)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source package, build exact closed archive and replay native proof
+        env:
+          EXPECTED_TRIGGER: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_TRIGGER"
+          S=9e09d43b3932da65853ca69e2947e06b1b4fbe9f
+          test "$(git rev-parse "$S^{tree}")" = 4623c36bde6b8505551fa41a7495367a9735edfb
+          P="$GITHUB_WORKSPACE/scripts/gramsetu-commercial-payment/actor-runtime-review/review-neon-fetch-v53-9e09-native-read"
+          (cd "$P"; printf '%s  SHA256SUMS\n' 5de55924934f719055eb1069d58c21538106eae9b19c1225887f9a7ab0f6d710 | sha256sum -c -; sha256sum -c SHA256SUMS)
+          Q=$(mktemp -d)
+          trap 'rm -rf "$Q"' EXIT
+          mkdir -p "$Q/source" "$Q/extract"
+          git archive "$S" gramsetu/marketplace scripts/gramsetu-commercial-payment scripts/package_gramsetu_rich_city_closed_v5_3.py scripts/rich-city-closed-source-allowlist-v5-3.json | tar -x -C "$Q/source"
+          (cd "$Q/source"; sha256sum -c "$P/EXACT-SOURCE-PINS.txt")
+          python3 "$Q/source/scripts/package_gramsetu_rich_city_closed_v5_3.py" --repo "$GITHUB_WORKSPACE" --sha "$S" --out "$Q/review.zip"
+          printf '%s  %s\n' aec49d5a82cf121977018ef67bcb91f29ee28e0b8da317354bb2093a3771f828 "$Q/review.zip" | sha256sum -c -
+          python3 -m zipfile -e "$Q/review.zip" "$Q/extract"
+          cd "$Q/source/scripts/gramsetu-commercial-payment/actor-runtime-review"
+          npm ci --ignore-scripts --no-audit --no-fund
+          mkdir -p review-neon-fetch-v53-native
+          cp "$P"/fixture-overlay/* review-neon-fetch-v53-native/
+          GS_SOURCE_ROOT="$Q/source" GS_CLOSED_ROOT="$Q/extract/gramsetu/marketplace" GS_FETCH_NATIVE_DRIVER="$P/native-fetch-driver.mjs" node review-neon-fetch-v53-native/verify.mjs

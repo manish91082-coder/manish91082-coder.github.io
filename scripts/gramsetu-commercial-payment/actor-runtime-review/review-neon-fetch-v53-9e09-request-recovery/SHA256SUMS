@@ -1,0 +1,10 @@
+dd440e416fd46cc22ed2ff074289bbe079f0f0c6e7cd858c01e465b03f2007d7  ./EXACT-SOURCE-PINS.txt
+1a412ea6fa17864d5d74b9ec2b0756719d3c38da3ba8191d1933173f0f95ef10  ./README.md
+e520c5d0135d7d7dcdd5e09bd3f7ccfded16b47bd1ad3bcdf097c31de0e0eef4  ./fixture-overlay/drive.py
+77794544fd77bcb4aa4114532548f77546c44f3297cfa837df76de37f0adcfc5  ./fixture-overlay/native-fetch-hook.py
+80d09c9468e0650576d1d5182b6f8b5f0d7d5abb44a8b926b9d1bf32ae6fb33c  ./fixture-overlay/request-recovery-review-down.sql
+02d436b9585d4cfaf748ed2b4a2afa793a70f8ac1d71859efd71e45f38aa9855  ./fixture-overlay/request-recovery-review.sql
+c3d797b258f3e8d08994a8e236125327ff74cecab2cf1975cae62535dc13f13a  ./fixture-overlay/verify-rollback.mjs
+c8e2dfcfc0d745dd905e937f6754c01ea5b1ed11f7f8452484c43571966043a0  ./fixture-overlay/verify.mjs
+316919144e4a879cb8eb082c74ac801aae34c51e41761b401a11d3fde24c0c0b  ./native-request-recovery.mjs
+3b10ca5e60b52798470e7e5c7e59d7f9dc346de9618f034d74815f2f20845055  ./recovery-driver.mjs

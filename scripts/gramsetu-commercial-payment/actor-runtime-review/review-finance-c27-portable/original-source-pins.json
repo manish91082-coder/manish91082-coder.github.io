@@ -1,0 +1,17 @@
+{
+  "v3/source.patch": "2296cee0a0466efaaed471fddb9479e5d6c16104bea95f0acd6a190722cf0c9b",
+  "v3/finance-dom.py": "ac1b1eda89543f2defbc3dd6c192932c9d6ba0353a721506e9a9603dcb0d0696",
+  "v3/verify-browser.mjs": "10e6fb427e58c7e03c191e6d0b313b7392925f93f15003ae500a83089495a115",
+  "v3/source-pins.json": "b9c4dbfaa89f37e842f802b6b0410c9d42de99ab3369658a783be7ef8019f758",
+  "v3/patch.py": "a71b26a96fd33ef8b10ea6547597175cf6583cf2321594f3c0fb00c87e849b5f",
+  "v3/rich-city-shell.js": "92fd451e1954bd89ff84d0f6e6cf7208d3a7d4017b3627284ba451723bf8d58f",
+  "v3/city-commercial-finance.js": "f721b900221814a43e02eb9348feb650191825f4e320a9fe5be3499134fd6b99",
+  "v3/rich-city-build.js": "12c3f9edf6977f0c2f27ab5996d643ee0664351f640f028cd40b78906a7359d4",
+  "v3/rich-finance-settlement-client.mjs": "7f71b1aca1bea2b2171450e590cdeaef9957210fdb17a2d13a2cdedb77045a69",
+  "v3/exercise-browser.py": "982412d2e6d201b4f08c32399c47badf63a6594c6fb1a6d9c60eb8e92bd95038",
+  "v4/generate.py": "15a64838217fd87c25fe665e4cc84ba43d35adf0bc4e73e61c01154cb3bfb26d",
+  "v4/recovery.sql": "63dc7bbd3dac34654250a72864bc18fe89d9f4a8a045660f1b855164af5932c8",
+  "v4/verify-browser.mjs": "987f338ed76afe5075589ad60ff1c2b64bcb7017522dabce4884e352c6dfa8da",
+  "v4/exercise-browser.py": "8a6685ed317afeb5568ae7aaa6a1481f089fb0a8d7da71478f4b5009fbc2a42c",
+  "native/candidate-core.sql": "b03dc19cdd3b9ef277b52d38109e7f545e9a3d9d172a3469bf683b6e0f782683"
+}

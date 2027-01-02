@@ -1,0 +1,18 @@
+{
+  "source_sha256": "1db2b845a779b692cdeaae059df580ce29064666d1dddc4d19be6b5e8380b9ec",
+  "source_manifest_sha256": "5659b7976c6dff8ef2835dedf2d6b274eefdb06d9229fbde2fd2f51cc88509af",
+  "exact_original_count": 47,
+  "counts": {
+    "CONTROLLED_TEST_ROUTE_MAPPED": 15,
+    "EXACT_LINK_ONLY_CLOSED": 32
+  },
+  "hosted_complete_count": 0,
+  "commercial_activated_count": 0,
+  "native_packet_click_paths": [
+    "/workspace/seller/source-receipt",
+    "/workspace/verifier/source-inspection",
+    "/workspace/seller/custody-dispatch",
+    "/workspace/partner/custody-receive"
+  ],
+  "note": "Testing group membership not evidence every route independently passed. 47 exact link/menu preserved; only compiled controlled source mappings, all default closed; 72-stage same native chain, four actual physical DOM routes, all other steps programmatic or separate mock. Original matrix immutable."
+}

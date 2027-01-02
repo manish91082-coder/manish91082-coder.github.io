@@ -1,0 +1,133 @@
+{
+  "schema_version": "gramsetu-product-image-review-allowlist/1.0",
+  "reviewed_on": "2026-12-22",
+  "review_method": "Visual inspection of all 70 normalized 720x540 WebP review images, after exact SKU matching and multi-pass English/Hindi OCR. A follow-up reconciled archived source page titles and reviewed the held binaries. The khoya and chhena originals were separately checked for exact form, source credit, checksum and whole-frame OCR. The split roasted chickpea original was checked using the same gates. The paneer and ghee originals also passed visual form, checksum and whole-frame OCR review. The raw split pea source was checked for declared original identity, whole-frame OCR and exact product form.",
+  "status": "FEATURE_BRANCH_STAGING_PREVIEW_ONLY",
+  "approved_product_ids": [
+    "CRAFT-0018",
+    "CRAFT-0029",
+    "CRAFT-0034",
+    "CRAFT-0040",
+    "CRAFT-0043",
+    "CRAFT-0045",
+    "CRAFT-0047",
+    "CRAFT-0048",
+    "CRAFT-0049",
+    "CRAFT-0052",
+    "CRAFT-0054",
+    "CRAFT-0064",
+    "FRD-015",
+    "FRD-030",
+    "FRD-034",
+    "FRD-047",
+    "FRD-050",
+    "KBR-01-002",
+    "KBR-01-008",
+    "KBR-01-011",
+    "KBR-01-012",
+    "KBR-01-015",
+    "KBR-01-019",
+    "KBR-01-036",
+    "KBR-01-037",
+    "KBR-01-038",
+    "KBR-01-040",
+    "KBR-01-043",
+    "KBR-01-045",
+    "KBR-01-046",
+    "KBR-01-057",
+    "KBR-01-059",
+    "KBR-01-061",
+    "KBR-02-013",
+    "KBR-02-017",
+    "KBR-02-018",
+    "KBR-04-025",
+    "KBR-04-027",
+    "KBR-05-035",
+    "KBR-06-007",
+    "KBR-06-009",
+    "KBR-06-010",
+    "KBR-06-013",
+    "KBR-06-022",
+    "LOCAL-0017",
+    "LOCAL-0032",
+    "MP-0008",
+    "MP-0072",
+    "MP-0087",
+    "MP-0088",
+    "MP-0091",
+    "MP-0100",
+    "MP-0125",
+    "MP-0139",
+    "MP-0141",
+    "MP-0154",
+    "MP-0162",
+    "MP-0167",
+    "MP-0168",
+    "MP-0183",
+    "MP-0264",
+    "OPP-0021",
+    "OPP-0025",
+    "OPP-0084",
+    "OPP-0085",
+    "OPP-0096"
+  ],
+  "held_product_ids": [
+    {
+      "product_id": "KBR-01-014",
+      "reason": "Visible watermark near lower image edge."
+    },
+    {
+      "product_id": "KBR-01-018",
+      "reason": "Whole cheese block shown, while the catalogue item is cubes."
+    },
+    {
+      "product_id": "MP-0166",
+      "reason": "Image does not establish the exact paste ingredient/form sufficiently."
+    },
+    {
+      "product_id": "MP-0181",
+      "reason": "Image does not establish the exact paste ingredient/form sufficiently."
+    },
+    {
+      "product_id": "CRAFT-0033",
+      "reason": "Photograph is an auction collection of bells, not the Dhokra animal figurine."
+    },
+    {
+      "product_id": "CRAFT-0038",
+      "reason": "Original source identifies an antique ship bell; it does not match the listed handmade craft bell."
+    },
+    {
+      "product_id": "CRAFT-0039",
+      "reason": "Original source is a Tore Borg sculpture listing and does not establish Chhatarpur terracotta provenance."
+    },
+    {
+      "product_id": "CRAFT-0083",
+      "reason": "Original source identifies a Mauritius pottery vase, not Betul terracotta."
+    },
+    {
+      "product_id": "KBR-01-020",
+      "reason": "Photograph shows cream already whipped, not the liquid whipping cream SKU."
+    },
+    {
+      "product_id": "LOCAL-0027",
+      "reason": "Original source and visual show dry ready-to-fry papad, not prepared Bhind pani puri."
+    },
+    {
+      "product_id": "CRAFT-0028",
+      "reason": "The archived source binary matches the rejected Indoscraft terracotta house. The SKU specifies a wooden miniature."
+    }
+  ],
+  "gates": {
+    "exact_product_id_match": true,
+    "source_product_id_equals_product_id": true,
+    "frame": "720x540",
+    "aspect_ratio": "4:3",
+    "format": "WebP",
+    "visible_text_brand_logo_watermark_or_packaging_text": false,
+    "cross_sku_or_category_fallback": false,
+    "no_cropping_or_retouching_to_hide_marks": true,
+    "commercial_rights_cleared": false,
+    "production_publication_allowed": false
+  },
+  "decision": "Only allowlisted SKUs may be staged. Form, provenance and visual holds remain excluded from the catalogue. Commercial rights and production approval are independent gates."
+}

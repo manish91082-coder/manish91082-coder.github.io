@@ -1,0 +1,8 @@
+a91ab47e7a8370066c0218b827ba6a9f20213a998b4e8a5e3c06dae680e89229  scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-c27-closed/SHA256SUMS
+fb7e23527efc10ab22f3183c74d726911f761ccdf43bb9b18fc45f161b760a07  scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-enrollment-c27-closed/rich-test-host-dispatcher.mjs
+78c8a555b64465ac3b1227e6bccc7fd15455a5c9bf564a2fc0ffd498cf6f98b6  scripts/gramsetu-commercial-payment/actor-runtime-review/review-enrollment-pg-c27/SHA256SUMS
+65e5bb1655bec0536a15ffea874afba310d02f1d7a8ef3cdfecdd1eef68097c0  scripts/gramsetu-commercial-payment/actor-runtime-review/review-pg-transport/SHA256SUMS
+748b111adfdaff24e37144f9d53c8a62d26a91349257361dc55ccc5121996b45  scripts/gramsetu-commercial-payment/actor-runtime-review/review-vercel-protected-ingress-904/SHA256SUMS
+4674ef8ff211e10dfc68e6581e5370bb0b96e066aa1da70bd1a54237611749d5  gramsetu/marketplace/rich-shell-binding-v8.mjs
+b0239889eee6a5b3ded922ee7f14b3e9a1b837c74cae0a5ebf06b7a516b460c3  gramsetu/marketplace/operational-artifact-loader.mjs
+2265e2eddbbb09f4351634a60c9111f9aea740ab9480fdc58d488288567d80e8  gramsetu/marketplace/village-city-browser-bridge-v8.mjs

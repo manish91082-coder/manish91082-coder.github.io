@@ -1,0 +1,60 @@
+{
+  "bootstrap": {
+    "deployment_ready": false,
+    "identity": {
+      "archive_sha256": "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104",
+      "closed_manifest_sha256": "2c2e583899a01a59f8db5b3df6c424cbed6d3d87eaca129f01f5ec1287e8a007",
+      "group": "protected-bootstrap",
+      "source_sha": "059632e23da2faede05c0d057bf1ef6523926a1b",
+      "source_tree": "54cf71d8b6fbb27a2cb31dc9dd726a1375bff456"
+    },
+    "independent_admission_verified": false,
+    "old_bootstrap_reference_only": {
+      "entrypoint_pins": {
+        "server-entry.mjs": "167c216a1d5db7d3c1b1b3da49a1b29b7fdf72cd03d6897a6224c8fa01a47b82",
+        "stage-private-function.mjs": "966e3f10ed3ed5240876ff9797b4d9ffc03255b578637fb64ef69261f8248970"
+      },
+      "group": "review-protected-host-bootstrap-c27",
+      "manifest_sha256": "56f15b976ca4ecd974bde23b8740960b8e6f6915f0fb89dd995757a100fecd12"
+    },
+    "required_external_authority": [
+      "actual protected immutable deployment, issuer/JWKS and isolation observations",
+      "independent Tech/Ops signers and exact approved source/route/role scope",
+      "actual durable broker, external rollback-resistant highwater, current observer and rate/nonce/consumption state",
+      "restricted isolated DB roles and actual managed synthetic sessions",
+      "separate genuine provider TEST merchant approval"
+    ],
+    "required_fresh_source_inputs": [
+      "current independently reviewed rich-dispatcher and vercel-enrollment-payment exact fresh manifest digests and new source paths",
+      "fresh enrollment-pg, payment-pg, vercel-payment, vercel-payment-pg and first-party-broker exact manifests and roles",
+      "new current private server import/runtime dependency closure and complete inventory, not old 672-file inventory",
+      "independently reviewed exact method/path manifest, raw ingress and source-bound current role/operation gates; no promotion of dormant .invalid flags",
+      "current protected entry source diff independently reviewed from prior v2 packet and hard deadline; verify exact source/archive/issuer/host bindings and preserve strict denial/unknown readback"
+    ],
+    "required_source_siblings": [
+      "enrollment-pg",
+      "first-party-broker",
+      "payment-pg",
+      "rich-dispatcher",
+      "vercel-enrollment-payment",
+      "vercel-payment",
+      "vercel-payment-pg"
+    ],
+    "staging_ready": false,
+    "state": "BLOCKED_7_FRESH_SIBLINGS_AND_CURRENT_BOOTSTRAP_REVIEW",
+    "verified_candidate_source_siblings": null,
+    "version": "GS_V59_PROTECTED_BOOTSTRAP_REISSUE_INPUTS_V1"
+  },
+  "broker": {
+    "actual_nonlocal_admission": false,
+    "candidate_manifest_sha256": "22e585954d2c1bd44689f69f740be5a995b84420d1688a7d8ad046f5d1bda19d",
+    "candidate_members": 7,
+    "source_identity": {
+      "archive_sha256": "ebd38852591f293624f307b9bc15898040b4d4ec0f3877f283edd9d1629bd104",
+      "closed_manifest_sha256": "2c2e583899a01a59f8db5b3df6c424cbed6d3d87eaca129f01f5ec1287e8a007",
+      "group": "first-party-broker",
+      "source_sha": "059632e23da2faede05c0d057bf1ef6523926a1b",
+      "source_tree": "54cf71d8b6fbb27a2cb31dc9dd726a1375bff456"
+    }
+  }
+}

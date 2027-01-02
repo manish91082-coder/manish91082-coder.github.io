@@ -1,15 +1,49 @@
-import "./app.js";
-import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults } from "./registrations.js";
+import {cityPosReviewEnabled,mountCityPosReview} from "./city-pos-review.js";
+import { cityInboundFixtureEnabled, mountCityInboundFixture } from "./city-inbound-fixture.js";
+import { cityVariantEvidenceFixtureEnabled, mountCityVariantEvidenceFixture } from "./city-variant-evidence-fixture.js";
+import { cityVariantFixtureEnabled, mountCityVariantFixture } from "./city-variant-fixture.js";
+import { cityPosFixtureEnabled, mountCityPosFixture } from "./city-pos-fixture.js";
+import { renderP0IntakeQueue } from "./p0-intake-queue.js";
+import { renderP0RoleIntake } from "./p0-role-intake.js";
+import { codShiftFixtureEnabled, mountCodShiftFixture } from "./cod-shift-fixture.js";
+import { pickupOperationsFixtureEnabled, mountPickupOperationsFixture } from "./pickup-operations-fixture.js";
+import { pickupFinanceFixtureEnabled, mountPickupFinanceFixture } from "./pickup-finance-fixture.js";
+import { franchiseReturnWorkFixtureEnabled, mountFranchiseReturnWorkFixture } from "./franchise-return-work-fixture.js";
+import { franchiseOrdersFixtureEnabled, mountFranchiseOrdersFixture } from "./franchise-orders-fixture.js";
+import { pickupRatingsFixtureEnabled, mountPickupRatingsFixture } from "./pickup-ratings-fixture.js";
+import { franchisePickupFixtureEnabled, mountFranchisePickupFixture } from "./franchise-pickup-fixture.js";
+import { gaonLifecycleFixtureEnabled, mountGaonLifecycleFixture } from "./gaon-lifecycle-fixture.js";
+import { catalogueReady } from "./app.js";
+import { gaonCollectiveQuotesEnabled, mountGaonCollectiveQuotes } from "./gaon-collective-quotes.js";
+import { mountAssistedRequest } from "./assisted-request.js";
+import { assistedIntakeFixtureEnabled, mountAssistedIntakeFixture } from "./assisted-intake-fixture.js";
+import { returnCustodyFixtureEnabled, mountReturnCustodyFixture } from "./return-custody-fixture.js";
+import { supportTriageFixtureEnabled, mountSupportTriageFixture } from "./support-triage-fixture.js";
+import { transferReconciliationFixtureEnabled, mountTransferReconciliationFixture } from "./transfer-reconciliation-fixture.js";
+import { listingQueueFixtureEnabled, mountListingQueueFixture } from "./listing-queue-fixture.js";
+import { wholesaleRfqFixtureEnabled, mountWholesaleRfqFixture } from "./wholesale-rfq-fixture.js";
+import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministrativeMaster, initializeRegistrationDefaults,
+  isRegistrationDraftMode, stagingDraftUserId, renderProductSpecificationsAssist } from "./registrations.js";
+import { isBackendStagingEnabled, isHostedMarketplaceEnabled, listMyRegistrationIntakes, listPublicDiscoveryCatalogue, listRegistrationReviewQueueStaging, reviewRegistrationStaging } from "./backend.js";
+import { readWithLocalHindiVoice } from "./local-hindi-speech.js";
 
 (function () {
   "use strict";
 
+  function legacyStagingEnabled() {
+    return !window.__gsRichCityShell && isBackendStagingEnabled() && !isHostedMarketplaceEnabled();
+  }
+
   var root = document.getElementById("app-root");
-  var state = { catalogue: null, mpMaster: null, mediaManifest: null, images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0 };
+  var richCity = window.__gsRichCityShell || null;
+  var state = { catalogue: null, mpMaster: null, productImageManifest: null, productImageBySku: Object.create(null), images: [], legacyImages: [], v26Images: [], v26AggregationExceptions: [], catalogueImageIndex: null, catalogueImageBySku: Object.create(null), dataWarnings: [], legacyVisibleCount: 48, scheduled: false, toastTimer: null, crossRoleJourneyLoaded: false, crossRoleJourney: null, customerCart: null, activeProductDraftId: null, producerSourceQuery: "", producerSourceLimit: 48, producerSourceMatchCount: 0, stagingApplications: [], stagingApplicationsUserId: "", stagingApplicationsLoading: false, stagingApplicationsLoaded: false, stagingApplicationsError: "", stagingApplicationsRequestToken: 0, stagingReviewQueue: [], stagingReviewUserId: "", stagingReviewLoading: false, stagingReviewLoaded: false, stagingReviewError: "", stagingReviewDiagnostic: null, stagingReviewRequestToken: 0, stagingReviewBusyId: "" };
+  var catalogueMetadataReady = false, catalogueOverlayStarted = false;
   document.addEventListener("gramsetu:catalogue-ready", function (event) {
     var catalogue = event.detail && event.detail.catalogue;
     if (catalogue && Array.isArray(catalogue.records)) {
       state.catalogue = catalogue;
+      state.catalogueSource = "STATIC_GITHUB";
+      maybeLoadCatalogueOverlay();
       scheduleRender();
     }
   });
@@ -48,6 +82,40 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     }).join("");
   }
 
+  // LGD snapshot admitted with this build; a later release needs a reviewed snapshot.
+  function usableMpDirectory(master) {
+    if (master?.schema_version !== "gramsetu-mp-administrative-master/1.0" ||
+        master.state?.code !== "23" || master.snapshot?.source_date !== "07Dec2026") return false;
+    const levels = ["districts", "blocks", "subdistricts"];
+    if (!levels.every(level => Array.isArray(master[level]) && master[level].length > 0 &&
+        master.summary?.[level] === master[level].length)) return false;
+    if (master.blocks.length !== 313 || master.subdistricts.length !== 445) return false;
+    const expectedCodes = new Set("390 391 392 393 394 395 396 397 398 399 400 401 402 403 404 405 406 407 408 409 410 411 412 413 414 415 416 417 418 419 420 421 422 423 424 425 426 427 428 429 430 431 432 433 434 435 436 437 638 639 667 722 766 784 785".split(" "));
+    const hasName = value => typeof value === "string" && value.trim().length > 0;
+    const totals = new Map();
+    const names = new Set();
+    for (const district of master.districts) {
+      if (!expectedCodes.delete(district?.code) || !hasName(district.name) || !hasName(district.ui_name)) return false;
+      const name = district.ui_name.normalize("NFC").trim().toLowerCase();
+      if (names.has(name)) return false;
+      names.add(name);
+      totals.set(district.code, {blocks: 0, subdistricts: 0});
+    }
+    if (expectedCodes.size) return false;
+    for (const level of ["blocks", "subdistricts"]) {
+      const seen = new Set();
+      for (const row of master[level]) {
+        const parent = totals.get(row?.district_code);
+        if (!parent || !hasName(row.name) || !hasName(row.code) || seen.has(row.code)) return false;
+        seen.add(row.code);
+        parent[level]++;
+      }
+    }
+    return master.districts.every(district => {
+      const count = totals.get(district.code);
+      return district.block_count === count.blocks && district.subdistrict_count === count.subdistricts;
+    });
+  }
   function mpDistrictRecord(name) {
     if (!state.mpMaster) return null;
     return state.mpMaster.districts.find(function (x) { return x.ui_name === name || x.name === name; }) || null;
@@ -114,7 +182,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
   function mpMasterPanel(districtName) {
     if (!state.mpMaster) return '<section class="gs-card" data-testid="mp-admin-master"><h3>MP Administrative Master</h3><p>Master data अभी उपलब्ध नहीं है।</p></section>';
-    var master = state.mpMaster, selected = mpDistrictRecord(districtName || selectedDistrict()) || mpDistrictRecord("Ujjain");
+    var master = state.mpMaster, selected = mpDistrictRecord(districtName || selectedDistrict()) || mpDistrictRecord("Ujjain") || master.districts[0];
     var rows = master.districts.slice().sort(function (a,b) { return a.ui_name.localeCompare(b.ui_name, "en"); }).map(function (x) {
       return '<tr data-gs-mp-master-row data-search="' + esc(x.ui_name.toLowerCase()) + '"><td><b>' + esc(x.ui_name) + '</b><small class="gs-mp-code">LGD ' + esc(x.code) + '</small></td><td>' + x.block_count + '</td><td>' + x.subdistrict_count + '</td><td><button class="gs-action ghost" type="button" data-gs-mp-master-pick="' + esc(x.ui_name) + '">देखें</button></td></tr>';
     }).join("");
@@ -270,22 +338,26 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var demo=getOpsDemo();
     var catalogue=state.catalogue&&Array.isArray(state.catalogue.records)?state.catalogue.records:[];
     var html='<div class="gs-ops-page" data-ops-page="'+esc(sub)+'">';
-    html+='<div class="gs-ops-simulation-banner"><b>SIMULATION ONLY</b><span>यहाँ के records और actions केवल इस browser session में हैं। कोई seller approve, listing publish, order dispatch या payment execute नहीं होता।</span></div>';
+    html+='<div class="gs-ops-simulation-banner"><b>DEMO PANELS ONLY</b><span>नीचे के DEMO records और preview actions केवल इस browser session में हैं। Staging reviewer panel, जब enabled हो, अलग authenticated Neon RPC और server-side role gate इस्तेमाल करता है।</span></div>';
     if(sub==="overview") {
       html+=opsModuleHead("CONTROL ROOM","संचालन नियंत्रण कक्ष","Review queues, catalogue integrity, fulfilment exceptions और human-review tasks का एक ही दृश्य।");
-      html+='<div class="gs-grid"><div data-testid="ops-open-reviews">'+metric("खुले आवेदन",String(demo.applicants.filter(x=>["SUBMITTED","UNDER_REVIEW","NEEDS_INFORMATION"].includes(x.status)).length),"केवल synthetic review queue","▤")+'</div>'+metric("Catalogue references",number(catalogue.length),"Seed references, orderable products नहीं","◫")+metric("Demo order scenarios",String(demo.orders.length),"कोई वास्तविक ग्राहक order नहीं","▣")+metric("Session audit events",String(demo.events.length),"केवल इस tab/session में","◷")+metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : 0),"LGD reference master","⌖")+metric("Blocks / tehsils",String(state.mpMaster ? state.mpMaster.summary.blocks + " / " + state.mpMaster.summary.subdistricts : "0 / 0"),"Distinct administrative levels","▦")+'</div>';
+      html+='<div class="gs-grid"><div data-testid="ops-open-reviews">'+metric("खुले आवेदन",String(demo.applicants.filter(x=>["SUBMITTED","UNDER_REVIEW","NEEDS_INFORMATION"].includes(x.status)).length),"केवल synthetic review queue","▤")+'</div>'+metric("Catalogue references",number(catalogue.length),"Seed references, orderable products नहीं","◫")+metric("Demo order scenarios",String(demo.orders.length),"कोई वास्तविक ग्राहक order नहीं","▣")+metric("Session audit events",String(demo.events.length),"केवल इस tab/session में","◷")+metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : "उपलब्ध नहीं"),"LGD reference master","⌖")+metric("Blocks / tehsils",String(state.mpMaster ? state.mpMaster.summary.blocks + " / " + state.mpMaster.summary.subdistricts : "उपलब्ध नहीं"),"Distinct administrative levels","▦")+'</div>';
       html+='<div class="gs-ops-quick-grid">'+[
         ["आवेदन समीक्षा","Identity, organisation, site और evidence checklist","verification"],
         ["Catalogue moderation","Source reference, locality और evidence gaps","catalogue"],
         ["Order / fulfilment","Packing, handover और exception scenarios","orders"],
         ["Partner network","Capability और territory request review","partners"],
         ["AI suggestions","Evidence-linked सुझाव, human disposition","ai"],
-        ["MP territory master","55 districts, 313 blocks, 445 sub-districts","system"],
+        ["MP territory master","जिला, विकासखंड और तहसील की संदर्भ सूची","system"],
         ["Audit trail","इस session के preview actions","audit"]
       ].map(x=>'<a class="gs-card gs-ops-quick-link" href="#/workspace/ops/'+x[2]+'"><p class="gs-kicker">OPS MODULE</p><h3>'+x[0]+'</h3><p>'+x[1]+'</p><span>खोलें →</span></a>').join("")+'</div>';
       html+='<div class="gs-card"><h3>Release guardrails</h3>'+checks([{title:"Public marketplace pages",note:"Catalogue/source information only",done:true},{title:"Seller and origin verification",note:"Server-side evidence and reviewer decision required",done:false},{title:"Media rights and exact-SKU match",note:"All existing images remain preview-only until cleared",done:false},{title:"Price, stock and serviceability",note:"No checkout before authorised data is connected",done:false},{title:"Authenticated intake and RBAC/RLS",note:"Backend release gate, not a browser-only control",done:false}])+'</div>';
     } else if(sub==="verification") {
-      html+=opsModuleHead("VERIFICATION INBOX","आवेदन और प्रमाण समीक्षा","Identity, organisation, operating site और origin/activity evidence अलग-अलग जाँचें। यहाँ कोई वास्तविक applicant नहीं है।");
+      if (legacyStagingEnabled()) {
+        loadStagingReviewQueue(false);
+        html += renderStagingReviewPanel();
+      }
+      html+=opsModuleHead("VERIFICATION INBOX","आवेदन और प्रमाण समीक्षा","नीचे के synthetic examples केवल demo हैं। वास्तविक staging queue ऊपर अलग authenticated reviewer RPC से आती है।");
       html+='<div class="gs-grid three">'+metric("Submitted / in review",String(demo.applicants.filter(x=>x.status!=="REVIEWED_IN_DEMO").length),"Demo queue only","▤")+metric("Human review required",String(demo.applicants.length),"कोई AI-only approval नहीं","◉")+metric("Activated sellers","0","Live activation is disabled","✓")+'</div>';
       html+='<div class="gs-toolbar"><input type="search" class="gs-field" aria-label="आवेदन रिकॉर्ड को Demo ID, भूमिका या जिले से खोजें" placeholder="DEMO ID, role या district खोजें" data-gs-ops-search><span class="gs-pill warn">सभी synthetic records</span></div><div class="gs-grid two">';
       html+=demo.applicants.map(function(x){return opsRecordCard(x.title,x.type+" · "+x.district,x.id,x.status,"<p class=\"gs-ops-note\">Review checklist: "+x.checklist.map(esc).join(" · ")+"</p>",opsAction("जानकारी माँगें","ops-verification-needs-info",x.id)+" "+opsAction("Checklist reviewed","ops-verification-reviewed",x.id)+" "+opsAction("Hold","ops-verification-hold",x.id),"");}).join("");
@@ -419,12 +491,23 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
     var CROSS_ROLE_JOURNEY_KEY = "gramsetu.cross-role-demo-journey.v1";
 
+  function crossRoleJourneyStorageKey() {
+    var owner = isRegistrationDraftMode() && stagingDraftUserId();
+    return owner ? CROSS_ROLE_JOURNEY_KEY + ":staging:" + encodeURIComponent(owner) : CROSS_ROLE_JOURNEY_KEY;
+  }
+
   function getCrossRoleJourney() {
+    var storageKey = crossRoleJourneyStorageKey();
+    if (state.crossRoleJourneyKey !== storageKey) {
+      state.crossRoleJourneyKey = storageKey;
+      state.activeProductDraftId = null;
+      state.crossRoleJourneyLoaded = false;
+    }
     if (!state.crossRoleJourneyLoaded) {
       state.crossRoleJourneyLoaded = true;
       state.crossRoleJourney = null;
       try {
-        var raw = window.sessionStorage.getItem(CROSS_ROLE_JOURNEY_KEY);
+        var raw = window.sessionStorage.getItem(storageKey);
         var saved = raw ? JSON.parse(raw) : null;
         if (saved && ["gramsetu-cross-role-demo/1.0", "gramsetu-cross-role-demo/1.1", "gramsetu-cross-role-demo/1.2", "gramsetu-cross-role-demo/1.3", "gramsetu-cross-role-demo/1.4"].indexOf(saved.schema_version) >= 0 &&
             saved.id === "DEMO-JOURNEY-001" && saved.product &&
@@ -439,11 +522,13 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
   }
 
   function persistCrossRoleJourney() {
+    var storageKey = state.crossRoleJourneyKey;
+    if (!storageKey || storageKey !== crossRoleJourneyStorageKey()) return;
     try {
       if (state.crossRoleJourney) {
-        window.sessionStorage.setItem(CROSS_ROLE_JOURNEY_KEY, JSON.stringify(state.crossRoleJourney));
+        window.sessionStorage.setItem(storageKey, JSON.stringify(state.crossRoleJourney));
       } else {
-        window.sessionStorage.removeItem(CROSS_ROLE_JOURNEY_KEY);
+        window.sessionStorage.removeItem(storageKey);
       }
     } catch (error) {
       // The flow remains usable for this page session if browser storage is blocked.
@@ -697,6 +782,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       return item.id === productId && item.kind !== "service" && item.category_group !== "services";
     });
     if (!product) return null;
+    getCrossRoleJourney();
     state.crossRoleJourney = {
       schema_version: "gramsetu-cross-role-demo/1.4",
       id: "DEMO-JOURNEY-001",
@@ -1330,7 +1416,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
       var p = selectedDraft.product_family || {};
       var e = selectedDraft.producer_evidence_references || {};
       editor =
-        '<section class="gs-shared-draft-editor" data-testid="producer-shared-draft-editor" data-draft-id="' + esc(selectedDraft.id) + '">' +
+        '<section class="gs-shared-draft-editor" data-testid="producer-shared-draft-editor" data-draft-id="' + esc(selectedDraft.id) + '" data-draft-revision="' + esc(selectedDraft.producer_revision || 0) + '">' +
           '<div class="gs-shared-draft-heading"><div><p class="gs-kicker">PRODUCER · SESSION DRAFT</p><h4>' + esc(selectedDraft.id) + '</h4><small>Source reference: ' + esc(selectedDraft.source_reference.product_id) + ' · ' + esc(selectedDraft.source_reference.name) + '</small></div>' + chip(selectedDraft.producer_draft_status || "DRAFT_INCOMPLETE_PREVIEW", "warn") + '</div>' +
           '<p class="gs-form-note">Catalogue reference केवल discovery/source context है। यह producer ownership, maker identity, product origin या exact sellable SKU प्रमाणित नहीं करता।</p>' +
           '<div class="gs-form-grid">' +
@@ -1343,6 +1429,7 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
             '</select></label>' +
             sharedDraftTextarea("Materials / ingredients / construction", "gs-producer-draft-materials", p.material_or_ingredients, "Category-appropriate non-sensitive description", 240) +
             sharedDraftTextarea("Specifications / attributes", "gs-producer-draft-specifications", p.specifications, "Dimensions, grade, material, shelf-life or other relevant specs", 500) +
+            renderProductSpecificationsAssist() +
           '</div>' +
           '<h4>Evidence reference checklist</h4><p class="gs-form-note">यहाँ केवल reference ID या non-sensitive source URL/locator दें। File upload, private identity documents और verification इस phase में enabled नहीं हैं। Any entered reference remains UNVERIFIED.</p>' +
           '<div class="gs-form-grid">' +
@@ -1825,16 +1912,25 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var locality = saved && saved.locality && typeof saved.locality === "object" ? saved.locality : {};
     var knownDistricts = districts();
     var district = knownDistricts.indexOf(String(locality.district || "")) >= 0 ? String(locality.district) : selectedDistrict();
+    var items = Object.keys(quantities).map(function (id) { return { product_id: id, quantity: quantities[id] }; });
+    var restoredLocality = {
+      district: district,
+      block: typeof locality.block === "string" ? locality.block : "",
+      subdistrict: typeof locality.subdistrict === "string" ? locality.subdistrict : ""
+    };
+    var reviewMatches = saved?.version === 1 && saved.review_ready === true &&
+      items.length > 0 && Array.isArray(saved.items) && saved.items.length === items.length &&
+      Object.keys(restoredLocality).every(function (key) { return restoredLocality[key] === locality[key]; }) &&
+      items.every(function (item, index) {
+        var previous = saved.items[index];
+        return previous?.product_id === item.product_id && previous.quantity === item.quantity;
+      });
     state.customerCart = {
       version: 1,
-      items: Object.keys(quantities).map(function (id) { return { product_id: id, quantity: quantities[id] }; }),
-      locality: {
-        district: district,
-        block: typeof locality.block === "string" ? locality.block : "",
-        subdistrict: typeof locality.subdistrict === "string" ? locality.subdistrict : ""
-      },
+      items: items,
+      locality: restoredLocality,
       locality_saved: !!(saved && saved.locality_saved === true),
-      review_ready: !!(saved && saved.review_ready === true)
+      review_ready: reviewMatches
     };
     return state.customerCart;
   }
@@ -1890,10 +1986,10 @@ import { renderRegistrationWizard, initRegistrationInteractions, setMpAdministra
     var lineMarkup = records.map(function (entry) {
       var record = entry.record, item = entry.item;
       var district = record.district || "स्थान की पुष्टि बाकी";
-      var categoryName = record.category || record.category_group || "कैटलॉग संदर्भ";
+      var categoryName = record.catalogue_category_review_pending === true ? "श्रेणी की पुष्टि बाकी" : (record.category || record.category_group || "कैटलॉग संदर्भ");
       return '<article class="gs-cart-line" data-cart-line data-product-id="' + esc(record.id) + '">' +
         '<a class="gs-cart-art-link" href="#/product/' + encodeURIComponent(record.id) + '" aria-label="' + esc(record.name) + ' का product reference खोलें">' +
-          '<div class="product-art gs-cart-product-art" data-product-id="' + esc(record.id) + '" aria-label="' + esc(record.name_hi || record.name) + ' की उत्पाद-छवि"></div></a>' +
+          '<div class="product-art gs-cart-product-art" data-product-id="' + esc(record.id) + '"></div></a>' +
         '<div class="gs-cart-line-body"><div class="gs-cart-line-heading"><div><span class="gs-kicker">CATALOGUE REFERENCE · ' + esc(record.id) + '</span><h3>' + esc(record.name_hi || record.name || "नाम उपलब्ध नहीं") + '</h3></div><a class="gs-cart-detail-link" href="#/product/' + encodeURIComponent(record.id) + '">विवरण ↗</a></div>' +
         '<p class="gs-cart-description">' + esc(String(record.description_hi || record.description || "उत्पाद का अतिरिक्त विवरण उपलब्ध नहीं।")) + '</p>' +
         '<div class="gs-cart-status-grid"><span>विक्रेता · पुष्टि बाकी</span><span>कीमत · Quote pending</span><span>स्टॉक · जाँचा नहीं</span><span>स्थान · ' + esc(district) + '</span><span>डिलीवरी · Serviceability pending</span><span>श्रेणी · ' + esc(categoryName) + '</span></div>' +
@@ -1927,26 +2023,26 @@ function renderRoleDemo(role,sub,district,region,recs) {
     if (role === "franchise") html += renderSharedFranchiseRequestPanel(sub);
     if(role==="customer") {
       if(sub==="overview") {
-        html+='<div class="gs-grid">'+metric("Live orders","0","कोई वास्तविक order record नहीं","▣")+metric("Saved references",String(demo.saved.length),"Session-only पसंद सूची","♡")+metric("Area preference",esc(demo.area.district),"Delivery availability नहीं","⌖")+metric("Support previews",String(demo.support.length),"कोई live ticket नहीं","?")+'</div>';
+        html+='<div class="gs-grid">'+metric("वास्तविक ऑर्डर की स्थिति उपलब्ध नहीं है","केवल अभ्यास","यह पेज वास्तविक ऑर्डर की जानकारी नहीं देख सकता।","▣")+metric("Saved references",String(demo.saved.length),"Session-only पसंद सूची","♡")+metric("Area preference",esc(demo.area.district),"Delivery availability नहीं","⌖")+metric("Support previews",String(demo.support.length),"कोई live ticket नहीं","?")+'</div>';
         html+='<div class="gs-grid two">'+card("तीन product divisions","Catalogue references खोजें",'<div class="gs-action-row">'+link("गाँव के उत्पाद","#/browse/village-origin","primary")+link("स्थानीय स्वाद","#/browse/local-food")+link("कला और शिल्प","#/browse/arts-crafts")+'</div>')+'</div>';
-        html+=mpScopeSelector(demo.area.district,"ग्राहक का जिला / ब्लॉक / तहसील preference",true,true,"customer");
+        html+=mpScopeSelector(demo.area.district,"ग्राहक का जिला / ब्लॉक / तहसील preference",true,true,"customer",demo.area.block,demo.area.subdistrict);
         html+='<div class="gs-action-row">'+roleDemoButton("क्षेत्र preference रखें","ws-area-save","customer","","primary")+'</div>';
         html+='<div class="gs-card"><h3>खोज शुरू करें</h3><p>Product detail पर स्रोत, locality और verification state देखें।</p><div class="gs-action-row">'+link("पूरा catalogue","#/browse/village-origin","primary")+link("सभी पंजीकरण","#/join")+'</div></div>';
       } else if(sub==="orders") {
-        html+='<div class="gs-grid two">'+card("Order lifecycle","Checkout अभी बंद है",'<div class="gs-timeline"><div class="active"><b>चयन</b><small>Product reference</small></div><div><b>Offer</b><small>Price + seller</small></div><div><b>Checkout</b><small>Serviceability</small></div><div><b>Fulfil</b><small>Pack / dispatch</small></div><div><b>Close</b><small>Delivery / support</small></div></div>')+card("वास्तविक ऑर्डर","0",'<p class="gs-muted">कोई payment/order engine जुड़ा नहीं।</p><div class="gs-action-row">'+link("Product खोजें","#/browse/village-origin","primary")+'</div>')+'</div>';
+        html+='<div class="gs-grid two">'+card("Order lifecycle","Checkout अभी बंद है",'<div class="gs-timeline"><div class="active"><b>चयन</b><small>Product reference</small></div><div><b>Offer</b><small>Price + seller</small></div><div><b>Checkout</b><small>Serviceability</small></div><div><b>Fulfil</b><small>Pack / dispatch</small></div><div><b>Close</b><small>Delivery / support</small></div></div>')+card("वास्तविक ऑर्डर की स्थिति उपलब्ध नहीं है","केवल अभ्यास",'<p class="gs-muted">यह पेज वास्तविक ऑर्डर या भुगतान की स्थिति नहीं देख सकता।</p><div class="gs-action-row">'+link("अभ्यास थैला देखें","#/workspace/customer/cart","primary")+link("सहायता केंद्र","#/workspace/customer/support")+'</div>')+'</div>';
         var customerJourney = getCrossRoleJourney();
         if (customerJourney && customerJourney.cart_preview) html += renderCustomerLifecyclePanel();
-        else html+=empty("अभी कोई वास्तविक order नहीं","Seller listing, authorised price, stock और serviceability जुड़ने के बाद ही यहाँ वास्तविक order आएगा। Cart का non-submitted demo preview अलग से जोड़ा जा सकता है।","▣");
+        else html+=empty("कोई अभ्यास ऑर्डर नहीं जुड़ा है","अभ्यास थैले से इस पेज पर ऑर्डर का अभ्यास जोड़ सकते हैं।","▣");
       } else if(sub==="wishlist") {
         html+='<div class="gs-toolbar"><select class="gs-field" id="gs-customer-save-select" aria-label="पसंद सूची में product reference चुनें">'+(recs.length?recs.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.id+" · "+r.name)+'</option>').join(""):'<option value="">कोई संदर्भ उपलब्ध नहीं</option>')+'</select>'+roleDemoButton("पसंद में जोड़ें","ws-save-item","customer","","primary")+'</div>';
         html+=demo.saved.length?'<div class="gs-grid two">'+demo.saved.map(function(id){var p=(state.catalogue?.records||[]).find(x=>x.id===id);return roleDemoRecord(p?p.name:id,"Product reference only · no offer",id,"SAVED_IN_SESSION","यह browser-session wishlist है, cart या purchase नहीं।",roleDemoButton("हटाएँ","ws-remove-item","customer",id,"ghost"));}).join("")+'</div>':empty("आपकी session wishlist खाली है","ऊपर से कोई catalogue reference चुनकर पसंद सूची में जोड़ें।","♡");
       } else if(sub==="cart") {
         html += renderCustomerCart();
       } else if(sub==="addresses") {
-        html+=mpScopeSelector(demo.area.district,"Area preference preview",true,true,"customer");
+        html+=mpScopeSelector(demo.area.district,"Area preference preview",true,true,"customer",demo.area.block,demo.area.subdistrict);
         html+='<div class="gs-card"><h3>क्षेत्रीय preference</h3><p class="gs-muted">असली घर का पता, फोन या निजी जानकारी दर्ज न करें।</p><div class="gs-form-field"><label for="gs-customer-area-city">शहर / कस्बा (नमूना)</label><input class="gs-field" id="gs-customer-area-city" aria-label="शहर या कस्बे का नमूना नाम" placeholder="जैसे उज्जैन"></div><div class="gs-action-row">'+roleDemoButton("Preference जाँचें","ws-area-save","customer","","primary")+'</div><p class="gs-form-note">'+esc(demo.area.status)+" · "+esc(demo.area.district)+'</p></div><div class="gs-image-warning">यह service-area preference है। इससे delivery coverage या delivery promise नहीं बनता।</div>';
       } else {
-        html+='<div class="gs-card"><h3>सहायता अनुरोध preview</h3><p>फोन, पता, भुगतान या संवेदनशील दस्तावेज़ न डालें।</p><div class="gs-form-field"><label>विषय</label><select class="gs-field" id="gs-customer-support-topic" aria-label="सहायता अनुरोध का विषय चुनें"><option>Product जानकारी</option><option>Producer application</option><option>Website सहायता</option><option>Privacy / policy</option></select></div><div class="gs-form-field"><label for="gs-customer-support-reference">Product reference (optional)</label><input class="gs-field" id="gs-customer-support-reference" aria-label="वैकल्पिक product reference ID" placeholder="MP-0001"></div><div class="gs-action-row">'+roleDemoButton("Support preview बनाएँ","ws-support-preview","customer","","primary")+'</div></div>';
+        html+='<div class="gs-card"><h3>सहायता अनुरोध preview</h3><p>फोन, पता, भुगतान या संवेदनशील दस्तावेज़ न डालें।</p><div class="gs-form-field"><label for="gs-customer-support-topic">विषय</label><select class="gs-field" id="gs-customer-support-topic" aria-label="सहायता अनुरोध का विषय चुनें"><option>Product जानकारी</option><option>Producer application</option><option>Website सहायता</option><option>Privacy / policy</option></select></div><div class="gs-form-field"><label for="gs-customer-support-reference">Product reference (optional)</label><input class="gs-field" id="gs-customer-support-reference" aria-label="वैकल्पिक product reference ID" aria-describedby="gs-customer-support-error" placeholder="MP-0001"><p id="gs-customer-support-error" class="gs-form-note" role="alert"></p></div><div class="gs-action-row">'+roleDemoButton("Support preview बनाएँ","ws-support-preview","customer","","primary")+'</div></div>';
         html+=demo.support.length?'<div class="gs-grid two">'+demo.support.map(x=>roleDemoRecord("Support preview",x.topic,x.id,"LOCAL_PREVIEW_ONLY",x.reference||"कोई product reference नहीं","")).join("")+'</div>':empty("कोई support preview नहीं","Button दबाने पर session-only preview बनेगा, server ticket नहीं।","?");
       }
     } else if(role==="producer") {
@@ -1967,7 +2063,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       } else if(sub==="settlements") {
         html+='<div class="gs-grid three">'+metric("Settlement rows","0","कोई payment data नहीं","₹")+metric("Gross / net amount","Not shown","Approved terms नहीं","⇄")+metric("Reconciliation","Not run","कोई gateway event नहीं","◷")+'</div>'+roleDemoChecklist(role,[{id:"producer-settlement-listing",title:"Approved seller listing",note:"Producer attribution and seller authority"},{id:"producer-settlement-order",title:"Order and invoice snapshot",note:"वास्तविक order event"},{id:"producer-settlement-payment",title:"Payment reconciliation",note:"Verified gateway webhook"},{id:"producer-settlement-tax",title:"Tax / deduction mapping",note:"Contract and applicable rules"},{id:"producer-settlement-audit",title:"Human settlement approval",note:"Append-only audit"}]);
       } else {
-        html+='<div class="gs-grid two">'+card("Verification dimensions","हर दावा अलग",roleDemoChecklist(role,[{id:"producer-check-identity",title:"Applicant identity",note:"Private reviewer workflow"},{id:"producer-check-organisation",title:"Organisation authority",note:"Legal / representative evidence"},{id:"producer-check-site",title:"Site and locality",note:"Physical operating location"},{id:"producer-check-origin",title:"Origin and activity",note:"Activity-stage proof"},{id:"producer-check-product",title:"Product compliance",note:"Category-specific safety"}]))+card("Human review boundary","AI suggestion approval का विकल्प नहीं",'<div class="gs-image-warning">Seller identity, origin, GI, safety और compliance approvals जिम्मेदार human reviewer करेंगे।</div>')+'</div>';
+        html+='<div class="gs-grid two">'+card("जाँच के विषय","हर दावा अलग",roleDemoChecklist(role,[{id:"producer-check-identity",title:"आवेदक की पहचान",note:"पहचान के प्रमाण की निजी समीक्षा"},{id:"producer-check-organisation",title:"संगठन का प्रतिनिधित्व",note:"प्रतिनिधित्व के अधिकार का प्रमाण"},{id:"producer-check-site",title:"उत्पादन स्थल और क्षेत्र",note:"उत्पादन कहाँ होता है"},{id:"producer-check-origin",title:"उत्पत्ति और उत्पादन का चरण",note:"कहाँ और किस चरण का काम होता है, इसका प्रमाण"},{id:"producer-check-product",title:"उत्पाद के लागू नियम",note:"श्रेणी-विशेष सुरक्षा"}]))+card("मानवीय समीक्षा","अंतिम निर्णय ज़िम्मेदार समीक्षक करेंगे",'<div class="gs-image-warning">पहचान, उत्पत्ति, भौगोलिक संकेत (GI), सुरक्षा और नियमों के पालन के लिए अलग-अलग प्रमाण जाँचे जाते हैं। आवेदन की स्थिति या AI का सुझाव इनकी स्वीकृति नहीं देता।</div>')+'</div>';
       }
     } else if(role==="seller") {
       if(sub==="overview") {
@@ -2011,7 +2107,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       }
     } else if(role==="franchise") {
       if(sub==="overview") {
-        html+='<div class="gs-grid">'+metric("Requested territory","0","No territory submitted","⌖")+metric("Active stores","0","No agreement","⌂")+metric("Service modules","0","No operation activated","▤")+metric("Commercial terms","Pending","No fee / ROI promise","₹")+metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : 0),"LGD reference master","⌖")+metric("Development blocks",String(state.mpMaster ? state.mpMaster.summary.blocks : 0),"District mapped reference data","▦")+'</div>';
+        html+='<div class="gs-grid">'+metric("Requested territory","0","No territory submitted","⌖")+metric("Active stores","0","No agreement","⌂")+metric("Service modules","0","No operation activated","▤")+metric("Commercial terms","Pending","No fee / ROI promise","₹")+metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : "उपलब्ध नहीं"),"LGD reference master","⌖")+metric("Development blocks",String(state.mpMaster ? state.mpMaster.summary.blocks : "उपलब्ध नहीं"),"District mapped reference data","▦")+'</div>';
         html+=mpScopeSelector(demo.territory.district,"Franchise owner का प्रस्तावित operating area",true,true,"franchise");
         html+='<div class="gs-grid two">'+card("Territory approval gates","Request से assignment नहीं बनता",roleDemoChecklist(role,[{id:"franchise-boundary",title:"Territory boundary",note:"Real territory master and overlap check"},{id:"franchise-capacity",title:"Local service capacity",note:"Store, collection, fulfilment and support"},{id:"franchise-unit-economics",title:"Unit economics",note:"Verified cost and demand"},{id:"franchise-legal",title:"Legal agreement",note:"Owner review and signatures"}]))+card("Explore model","Operating levels",'<div class="gs-action-row">'+link("Territory request","#/workspace/franchise/territories","primary")+link("Operations","#/workspace/franchise/operations")+'</div>')+'</div>';
       } else if(sub==="territories") {
@@ -2028,6 +2124,291 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }
     html+='<div class="gs-role-demo-footer"><span>Session activity: '+String(demo.events.length)+'</span><span>Independent synthetic role fixture · shared journey/cart अलग</span>'+roleDemoButton("इस भूमिका का demo reset करें","ws-role-demo-reset",role,"","ghost",'data-testid="role-demo-reset"')+'</div></div>';
     return html;
+  }
+
+  function stagingApplicationKindsForRole(role) {
+    if (role === "producer") return ["PRODUCER"];
+    if (role === "seller") return ["SELLER"];
+    if (role === "partner") return ["PARTNER","DELIVERY"];
+    if (role === "franchise") return ["FRANCHISE"];
+    return [];
+  }
+  function stagingApplicationStatus(status) {
+    var map = {
+      SUBMITTED:{label:"आवेदन जमा हुआ",note:"प्रारंभिक समीक्षा की प्रतीक्षा में",tone:"info"},
+      UNDER_REVIEW:{label:"समीक्षा जारी",note:"आवेदन reviewer के पास है",tone:"warn"},
+      NEEDS_INFORMATION:{label:"अतिरिक्त जानकारी चाहिए",note:"आवेदन में जानकारी जोड़ने की आवश्यकता है",tone:"warn"},
+      APPROVED_IN_PRINCIPLE:{label:"सैद्धांतिक स्वीकृति",note:"अंतिम सत्यापन / अनुबंध / role activation बाकी",tone:"success"},
+      REJECTED:{label:"स्वीकृत नहीं",note:"निर्णय दर्ज किया गया है",tone:"danger"},
+      WITHDRAWN:{label:"वापस लिया गया",note:"आवेदन बंद है",tone:"muted"}
+    };
+    return map[String(status || "").toUpperCase()] || {label:"स्थिति उपलब्ध नहीं",note:"Status code: "+String(status || "UNKNOWN"),tone:"muted"};
+  }
+  function stagingApplicationsForRole(role) {
+    var kinds = stagingApplicationKindsForRole(role);
+    return (state.stagingApplications || []).filter(function(row){return kinds.indexOf(String(row.application_type || "").toUpperCase()) >= 0;});
+  }
+  function stagingApplicationDate(value) {
+    var date = new Date(value);
+    if (!Number.isFinite(date.getTime())) return "तारीख उपलब्ध नहीं";
+    return date.toLocaleString("hi-IN",{dateStyle:"medium",timeStyle:"short"});
+  }
+  function loadStagingApplications(force) {
+    if (!legacyStagingEnabled()) return Promise.resolve([]);
+    var requestedUserId = String(window.__gsStagingUserId || "");
+    if (!requestedUserId) {
+      state.stagingApplications = [];
+      state.stagingApplicationsUserId = "";
+      state.stagingApplicationsLoading = false;
+      state.stagingApplicationsLoaded = true;
+      state.stagingApplicationsError = "";
+      return Promise.resolve([]);
+    }
+    if (state.stagingApplicationsLoading) return Promise.resolve(state.stagingApplications);
+    if (!force && state.stagingApplicationsLoaded && state.stagingApplicationsUserId === requestedUserId) {
+      return Promise.resolve(state.stagingApplications);
+    }
+    state.stagingApplicationsLoading = true;
+    state.stagingApplicationsError = "";
+    var requestToken = (Number(state.stagingApplicationsRequestToken) || 0) + 1;
+    state.stagingApplicationsRequestToken = requestToken;
+
+    function failLookup(message) {
+      if (requestToken !== state.stagingApplicationsRequestToken) return [];
+      var sameApplicant = String(window.__gsStagingUserId || "") === requestedUserId;
+      state.stagingApplications = [];
+      state.stagingApplicationsUserId = sameApplicant ? requestedUserId : "";
+      state.stagingApplicationsLoaded = sameApplicant;
+      state.stagingApplicationsError = sameApplicant ? message : "";
+      return [];
+    }
+
+    return listMyRegistrationIntakes().then(function(result){
+      // A live staging lookup can return an empty result before a refresh
+      // succeeds. Retry once while the same applicant still owns this request.
+      if (requestToken === state.stagingApplicationsRequestToken &&
+          String(window.__gsStagingUserId || "") === requestedUserId &&
+          result && String(result.userId || "") === requestedUserId &&
+          Array.isArray(result.rows) && !result.rows.length) {
+        return listMyRegistrationIntakes();
+      }
+      return result;
+    }).then(function(result){
+      if (requestToken !== state.stagingApplicationsRequestToken) return [];
+      var activeUserId = String(window.__gsStagingUserId || "");
+      var resultUserId = result && result.userId ? String(result.userId) : "";
+      if (activeUserId !== requestedUserId || resultUserId !== requestedUserId) {
+        return failLookup("इस सत्र में आवेदन की स्थिति की पुष्टि नहीं हुई।");
+      }
+      state.stagingApplicationsUserId = resultUserId;
+      state.stagingApplications = result && Array.isArray(result.rows) ? result.rows : [];
+      state.stagingApplicationsLoaded = true;
+      return state.stagingApplications;
+    }).catch(function(error){
+      return failLookup(String(error && error.message || error || "Application status could not be loaded"));
+    }).finally(function(){
+      if (requestToken !== state.stagingApplicationsRequestToken) return;
+      state.stagingApplicationsLoading = false;
+      scheduleRender();
+    });
+  }
+  function renderStagingApplicationsPanel(role) {
+    if (!legacyStagingEnabled() || !stagingApplicationKindsForRole(role).length) return "";
+    var rows = stagingApplicationsForRole(role);
+    var target = role === "producer" ? "#/apply/producer" : role === "seller" ? "#/apply/seller" : role === "partner" ? "#/apply/partner" : "#/apply/franchise";
+    var html = '<section class="gs-card gs-staging-applications" data-testid="staging-applications-panel" aria-live="polite">' +
+      '<div class="gs-staging-applications-head"><div><p class="gs-kicker">NEON STAGING · MY APPLICATIONS</p><h3>मेरे पंजीकरण आवेदन</h3><p class="gs-muted">यह सूची केवल इस signed-in account के read-only application status दिखाती है। कोई approval या profile activation यहाँ नहीं होता।</p></div><button type="button" class="gs-action" data-gs-staging-applications-refresh>Refresh</button></div>';
+    if (state.stagingApplicationsLoading) {
+      html += '<div class="gs-staging-applications-empty" role="status">आपके आवेदन की स्थिति लोड हो रही है…</div>';
+    } else if (state.stagingApplicationsError) {
+      html += '<div class="gs-image-warning" role="status">आवेदन स्थिति अभी लोड नहीं हुई। Neon connection / permission की जाँच करें। <small>'+esc(state.stagingApplicationsError)+'</small></div>';
+    } else if (!state.stagingApplicationsUserId) {
+      html += '<div class="gs-staging-applications-empty" role="status">पहले ऊपर अपने verified Neon staging account से login करें।</div>';
+    } else if (!rows.length) {
+      html += '<div class="gs-staging-applications-empty" role="status">इस account के लिए अभी कोई '+(role==="producer"?"उत्पादक":role==="seller"?"विक्रेता":role==="partner"?"पार्टनर":"फ्रेंचाइज़")+' application नहीं मिला।</div>';
+    } else {
+      html += '<div class="gs-staging-application-list">'+rows.map(function(row){
+        var info=stagingApplicationStatus(row.application_status);
+        return '<article class="gs-staging-application-row"><div class="gs-staging-application-main"><div><b>'+esc(row.application_type)+'</b><small>'+esc(row.form_schema_version || "Schema version unavailable")+' · '+esc(stagingApplicationDate(row.submitted_at))+'</small></div><span class="gs-pill '+esc(info.tone)+'">'+esc(info.label)+'</span></div><p>'+esc(info.note)+'</p><small class="gs-staging-application-reference">Reference: '+esc(row.id)+'</small></article>';
+      }).join("")+'</div>';
+    }
+    html += '<div class="gs-staging-applications-foot"><span class="gs-muted">आवेदन जमा होना, seller verification या public listing की स्वीकृति नहीं है।</span><a class="gs-action" href="'+target+'">नया / जारी आवेदन देखें →</a></div></section>';
+    return html;
+  }
+
+  function loadStagingReviewQueue(force) {
+    if (!legacyStagingEnabled()) return Promise.resolve([]);
+    if (state.stagingReviewLoading) return Promise.resolve(state.stagingReviewQueue || []);
+    if (!force && state.stagingReviewLoaded) return Promise.resolve(state.stagingReviewQueue || []);
+    state.stagingReviewLoading = true;
+    state.stagingReviewError = "";
+    state.stagingReviewDiagnostic = null;
+    var token = (Number(state.stagingReviewRequestToken) || 0) + 1;
+    state.stagingReviewRequestToken = token;
+    return listRegistrationReviewQueueStaging(100).then(function(result) {
+      if (token !== state.stagingReviewRequestToken) return [];
+      var activeUserId = String(window.__gsStagingUserId || "");
+      var resultUserId = result && result.userId ? String(result.userId) : "";
+      if (!resultUserId || (activeUserId && activeUserId !== resultUserId)) {
+        throw new Error("REVIEWER_SESSION_CHANGED");
+      }
+      state.stagingReviewUserId = resultUserId;
+      state.stagingReviewQueue = result && Array.isArray(result.rows) ? result.rows : [];
+      state.stagingReviewLoaded = true;
+      return state.stagingReviewQueue;
+    }).catch(function(error) {
+      if (token !== state.stagingReviewRequestToken) return [];
+      state.stagingReviewQueue = [];
+      state.stagingReviewUserId = "";
+      state.stagingReviewLoaded = true;
+      var code = [
+        "AUTH_REQUIRED","REVIEW_QUEUE_AUTH_REQUIRED","REVIEWER_REQUIRED","REVIEWER_SESSION_CHANGED"
+      ].find(function(known) { return error?.code === known || error?.message === known; });
+      state.stagingReviewError = code || "REVIEW_QUEUE_UNAVAILABLE";
+      state.stagingReviewDiagnostic = code === "REVIEW_QUEUE_AUTH_REQUIRED" ? error.queueDiagnostic : null;
+      return [];
+    }).finally(function() {
+      if (token !== state.stagingReviewRequestToken) return;
+      state.stagingReviewLoading = false;
+      scheduleRender();
+    });
+  }
+
+  function stagingReviewDate(value) {
+    var date = new Date(value);
+    return Number.isFinite(date.getTime())
+      ? date.toLocaleString("hi-IN",{dateStyle:"medium",timeStyle:"short"})
+      : "तारीख उपलब्ध नहीं";
+  }
+
+  function renderStagingReviewPanel() {
+    if (!legacyStagingEnabled()) return "";
+    var rows = Array.isArray(state.stagingReviewQueue) ? state.stagingReviewQueue : [];
+    var html = '<section class="gs-card gs-staging-applications" data-testid="staging-review-queue" aria-live="polite">' +
+      '<div class="gs-staging-applications-head"><div><p class="gs-kicker">NEON STAGING · ROLE-GATED REVIEW</p><h3>वास्तविक staging आवेदन कतार</h3><p class="gs-muted">यह panel केवल authenticated VERIFIER / OPERATIONS_ADMIN / SUPER_ADMIN role को RPC से उपलब्ध होगा। कोई public listing या seller activation नहीं होता।</p></div>' +
+      '<button type="button" class="gs-action" data-gs-staging-review-refresh' + (state.stagingReviewLoading ? ' aria-disabled="true"' : '') + '>Queue refresh</button></div>';
+    if (state.stagingReviewLoading) {
+      html += '<div class="gs-staging-applications-empty" role="status">Neon की reviewer queue लोड हो रही है…</div>';
+    } else if (state.stagingReviewError) {
+      var message = state.stagingReviewError;
+      var denied = /REVIEWER_REQUIRED|permission denied|42501/i.test(message);
+      var authRequired = /AUTH_REQUIRED|session|not authenticated/i.test(message);
+      var queueAuthRequired = message === "REVIEW_QUEUE_AUTH_REQUIRED";
+      var diagnostic = queueAuthRequired && state.stagingReviewDiagnostic;
+      var sessionChanged = message === "REVIEWER_SESSION_CHANGED";
+      var decisionConflict = message === "REVIEW_IDEMPOTENCY_KEY_CONFLICT";
+      html += '<div class="gs-image-warning" role="status">' +
+        (denied ? '<b>इस account को reviewer role नहीं दिया गया है।</b><p>Queue access default-deny है। केवल project owner द्वारा अधिकृत reviewer account ही इसे खोल सकता है।</p>' :
+         sessionChanged ? '<b>समीक्षक सत्र बदल गया।</b><p>सही खाता जाँचकर Queue refresh करें।</p>' :
+         decisionConflict ? '<b>पिछला निर्णय अलग जानकारी के साथ दर्ज है।</b><p>नया निर्णय लेने से पहले Queue refresh करें।</p>' :
+         queueAuthRequired ? '<b>Staging सत्र मिला, लेकिन कतार ने अनुरोध स्वीकार नहीं किया।</b><p>Queue refresh करें। आवेदन की जानकारी तब तक नहीं दिखाई जाएगी।</p>' :
+         authRequired ? '<b>पहले staging account से sign in करें।</b><p>Credentials और OTP केवल browser में दर्ज करें।</p>' :
+         '<b>Reviewer queue अभी लोड नहीं हुई।</b><p>Neon connection, migration और access configuration जाँचें।</p>') +
+        '<small>'+esc(message)+'</small>' +
+        (diagnostic ? '<p class="gs-muted" data-testid="staging-review-diagnostic">HTTP '+esc(diagnostic.status)+
+          ' · कतार के अनुरोध '+esc(diagnostic.reads)+' · '+esc(diagnostic.checkedAt)+'</p>' : '') + '</div>';
+    } else if (!state.stagingReviewUserId) {
+      html += '<div class="gs-staging-applications-empty" role="status">पहले staging account से sign in करें; फिर server reviewer role जाँचेगा।</div>';
+    } else if (!rows.length) {
+      html += '<div class="gs-staging-applications-empty" role="status">इस reviewer scope में अभी कोई pending application नहीं है।</div>';
+    } else {
+      html += '<div class="gs-grid two">'+rows.map(function(row) {
+        var status = String(row.application_status || "SUBMITTED");
+        var id = String(row.intake_id || "");
+        var buttons = "";
+        if (["SUBMITTED","NEEDS_INFORMATION"].includes(status)) {
+          buttons += opsAction("Review शुरू करें","ops-review-started",id);
+        }
+        if (["SUBMITTED","UNDER_REVIEW","NEEDS_INFORMATION","APPROVED_IN_PRINCIPLE"].includes(status)) {
+          buttons += ' <select class="gs-field" aria-label="आवश्यक प्रमाण श्रेणी" data-gs-review-evidence="'+esc(id)+'">' +
+            '<option value="ORIGIN_ACTIVITY">Origin / activity</option>' +
+            '<option value="IDENTITY_AUTHORITY">Identity / authority</option>' +
+            '<option value="PRODUCT_SPECIFICATION">Product specification</option>' +
+            '<option value="COMPLIANCE">Compliance</option>' +
+            '<option value="MEDIA_RIGHTS">Media rights</option>' +
+            '<option value="CAPACITY">Capacity</option>' +
+            '<option value="OTHER">Other</option></select> ' +
+            opsAction("जानकारी माँगें","ops-review-needs-information",id);
+          buttons += ' ' + opsAction("प्रारंभिक समीक्षा पूरी","ops-review-approved-in-principle",id);
+        }
+        return '<article class="gs-card gs-ops-record" data-ops-record="'+esc(id)+'" data-search="'+esc((row.application_type+" "+id+" "+status).toLowerCase())+'">' +
+          '<div class="gs-ops-record-head"><div><p class="gs-kicker">APPLICATION · '+esc(id)+'</p><h3>'+esc(row.application_type || "APPLICATION")+'</h3>' +
+          '<p>'+esc(row.form_schema_version || "Schema unavailable")+' · '+esc(stagingReviewDate(row.submitted_at))+'</p></div>'+opsStatus(status)+'</div>' +
+          '<p class="gs-ops-note">यह review action application status और immutable review/audit event बदलेगा। यह organisation, producer/seller profile, listing, price, stock या order create नहीं करेगा।</p>' +
+          '<div class="gs-action-row">'+buttons+'</div></article>';
+      }).join("")+'</div>';
+    }
+    html += '<p class="gs-muted">Reviewer decisions auditable और idempotent हैं। “प्रारंभिक समीक्षा पूरी” वास्तविक KYC, seller verification या marketplace publication नहीं है।</p></section>';
+    return html;
+  }
+
+  function reviewerActionKey(intakeId,eventType,decisionCode) {
+    var storageKey = "gramsetu.reviewer-action.v1:"+intakeId+":"+eventType+":"+decisionCode;
+    var key = "";
+    try { key = sessionStorage.getItem(storageKey) || ""; } catch (error) {}
+    if (!key) {
+      key = (window.crypto && typeof window.crypto.randomUUID === "function")
+        ? window.crypto.randomUUID()
+        : "qa-"+Date.now()+"-"+Math.random().toString(16).slice(2);
+      try { sessionStorage.setItem(storageKey,key); } catch (error) {}
+    }
+    return { storageKey: storageKey, key: key };
+  }
+
+  function runStagingReviewAction(btn,key) {
+    var intakeId = String(btn.getAttribute("data-ops-id") || "");
+    var mapping = {
+      "ops-review-started": { eventType:"STARTED_REVIEW", decisionCode:"REVIEW_STARTED" },
+      "ops-review-needs-information": { eventType:"NEEDS_INFORMATION", decisionCode:"ORIGIN_EVIDENCE_REQUIRED" },
+      "ops-review-approved-in-principle": { eventType:"APPROVED_IN_PRINCIPLE", decisionCode:"PRELIMINARY_REVIEW_PASSED" }
+    };
+    var action = mapping[key];
+    if (!action || !intakeId || !legacyStagingEnabled()) {
+      showToast("यह reviewer action केवल authenticated Neon staging पर उपलब्ध है।");
+      return;
+    }
+    var payload = {};
+    if (action.eventType === "NEEDS_INFORMATION") {
+      var selector = document.querySelector('[data-gs-review-evidence="'+CSS.escape(intakeId)+'"]');
+      var category = selector ? selector.value : "OTHER";
+      payload = {
+        requested_evidence_categories:[category],
+        review_checklist_version:"gramsetu-review-checklist/1.0"
+      };
+    }
+    var idempotency = reviewerActionKey(intakeId,action.eventType,action.decisionCode);
+    var reviewerUserId = state.stagingReviewUserId;
+    state.stagingReviewBusyId = intakeId+":"+action.eventType;
+    btn.disabled = true;
+    reviewRegistrationStaging(intakeId,action.eventType,action.decisionCode,idempotency.key,payload).then(function(result) {
+      try { sessionStorage.removeItem(idempotency.storageKey); } catch (error) {}
+      if (reviewerUserId !== state.stagingReviewUserId) return;
+      state.stagingReviewBusyId = "";
+      state.stagingReviewLoaded = false;
+      showToast("Review event सुरक्षित हुआ · "+String(result && result.application_status || "RECORDED"));
+      return loadStagingReviewQueue(true);
+    }).catch(function(error) {
+      if (reviewerUserId !== state.stagingReviewUserId) return;
+      state.stagingReviewBusyId = "";
+      var message = String(error && error.message || error);
+      var code = String(error && error.code || "");
+      var accessRequired = /REVIEWER_REQUIRED|AUTH_REQUIRED|permission denied|42501|28000/i;
+      var decisionConflict = code === "REVIEW_IDEMPOTENCY_KEY_CONFLICT" || message === "REVIEW_IDEMPOTENCY_KEY_CONFLICT";
+      if (decisionConflict) {
+        try { sessionStorage.removeItem(idempotency.storageKey); } catch (error) {}
+      }
+      if (decisionConflict || accessRequired.test(code) || accessRequired.test(message)) {
+        state.stagingReviewRequestToken += 1;
+        state.stagingReviewQueue = [];
+        state.stagingReviewUserId = "";
+        state.stagingReviewLoading = false;
+        state.stagingReviewLoaded = true;
+        state.stagingReviewError = decisionConflict ? "REVIEW_IDEMPOTENCY_KEY_CONFLICT" :
+          /AUTH_REQUIRED|28000/i.test(code+" "+message) ? "AUTH_REQUIRED" : "REVIEWER_REQUIRED";
+      }
+      showToast("Reviewer action लागू नहीं हुआ: "+message);
+      scheduleRender();
+    });
   }
 
   function rolePage(role, sub) {
@@ -2047,6 +2428,40 @@ function renderRoleDemo(role,sub,district,region,recs) {
     out += pageHead(role.toUpperCase() + " / " + sub, title, "चुना क्षेत्र: " + district + " · " + region + ". यह स्क्रीन वास्तविक उत्पाद-प्रवाह का डेमो है; कोई लाइव account या लेन-देन नहीं।", chip("UI Simulation", "info"));
     out += banner("तालिकाएँ, फ़ॉर्म, फ़िल्टर और पृष्ठ-नेविगेशन वास्तविक उत्पाद की तरह चलेंगे। नमूना डेटा को वास्तविक ग्राहक, विक्रेता, स्टॉक या ऑर्डर न समझें।");
     out += renderCrossRoleJourneyPanel(role, sub, recs);
+    if (role === "partner" && sub === "tasks") out += '<section data-gs-assisted-request></section>';
+    if (assistedIntakeFixtureEnabled() && ((role === "partner" && sub === "tasks") || (role === "customer" && sub === "support"))) {
+      out += '<section data-gs-assisted-intake-fixture></section>';
+    }
+    if (gaonCollectiveQuotesEnabled(role, sub)) out += '<section class="gs-card" data-gaon-collective-quotes></section>';
+    if (gaonLifecycleFixtureEnabled(role, sub)) out += '<section data-gs-gaon-lifecycle-fixture></section>';
+    if (cityInboundFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-inbound-fixture></section>';
+    if (cityPosReviewEnabled(role,sub)) out += '<section class="gs-card" data-gs-city-pos-review></section>';
+    if (cityPosFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-pos-fixture></section>';
+    if (cityVariantFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-variant-fixture></section>';
+    if (cityVariantEvidenceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-city-variant-evidence-fixture="' + (sub === "media-review" ? "media" : "work") + '"></section>';
+    if (pickupOperationsFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-operations></section>';
+    if (codShiftFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-cod-shift="' + role + '"></section>';
+    if (pickupFinanceFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-finance="' + sub + '"></section>';
+    if (franchiseReturnWorkFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-return-work></section>';
+    if (franchiseOrdersFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-orders-fixture></section>';
+    if (pickupRatingsFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-pickup-ratings></section>';
+    if (wholesaleRfqFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-wholesale-rfq-fixture></section>';
+    if (franchisePickupFixtureEnabled(role, sub)) out += '<section class="gs-card" data-gs-franchise-pickup-fixture></section>';
+    if (transferReconciliationFixtureEnabled() &&
+        ((role === "partner" && sub === "deliveries") || (role === "franchise" && sub === "operations"))) {
+      out += '<section data-gs-transfer-reconciliation-fixture></section>';
+    }
+    if (role === "ops" && sub === "orders" && supportTriageFixtureEnabled()) {
+      out += '<section data-gs-support-triage-fixture></section>';
+    }
+    if (role === "ops" && sub === "orders" && returnCustodyFixtureEnabled()) {
+      out += '<section data-gs-return-custody-fixture></section>';
+    }
+    if (listingQueueFixtureEnabled()) {
+      if (role === "seller" && sub === "products") out += '<section data-gs-listing-queue-fixture="AUTHOR"></section>';
+      if (role === "ops" && sub === "verification") out += '<section data-gs-listing-queue-fixture="REVIEWER"></section>';
+    }
+    if (role !== "customer" && role !== "ops" && (sub === "overview" || sub === "application" || sub === "profile" || sub === "delivery-application" || (role === "producer" && sub === "verification"))) out += renderStagingApplicationsPanel(role);
     if (role === "ops") out += renderSharedOpsJourneyPanel(sub);
     if (role === "customer" && sub === "support" && getCrossRoleJourney() && getCrossRoleJourney().cart_preview) out += renderCustomerLifecyclePanel();
 
@@ -2075,7 +2490,9 @@ function renderRoleDemo(role,sub,district,region,recs) {
       }
     } else if (role === "producer") {
       if (sub === "overview") {
-        out += '<div class="gs-grid">' + metric("प्रोफ़ाइल स्थिति","शुरू नहीं","आवेदन जमा नहीं हुआ","◉") + metric("स्वीकृत उत्पाद","0","कोई live listing नहीं","▤") + metric("उत्पत्ति जाँच","लंबित","प्रमाण workflow जुड़ना बाकी","⌖") + metric("सेटलमेंट","0","कोई भुगतान/हिसाब record नहीं","₹") + '</div>';
+        var latestProducerApplication=stagingApplicationsForRole("producer")[0] || null;
+        var producerApplicationInfo=latestProducerApplication ? stagingApplicationStatus(latestProducerApplication.application_status) : null;
+        out += '<div class="gs-grid">' + metric("पंजीकरण स्थिति",latestProducerApplication ? producerApplicationInfo.label : "शुरू नहीं",latestProducerApplication ? "Reference "+String(latestProducerApplication.id) : "अभी आवेदन जमा नहीं हुआ","◉") + metric("स्वीकृत उत्पाद","0","कोई live listing नहीं","▤") + metric("उत्पत्ति जाँच","लंबित","प्रमाण workflow जुड़ना बाकी","⌖") + metric("सेटलमेंट","0","कोई भुगतान/हिसाब record नहीं","₹") + '</div>';
         out += '<div class="gs-grid two">' + card("जुड़ने की प्रक्रिया","साफ़ जानकारी से शुरुआत करें",checks([{title:"व्यक्ति / संगठन प्रकार",note:"किसान, SHG, FPO, कारीगर या निर्माता",done:false},{title:"उत्पादन स्थान",note:"गाँव, ब्लॉक और जिला",done:false},{title:"काम का चरण",note:"उगाना, बनाना, प्रोसेस या पैक",done:false},{title:"प्रमाण और सहमति",note:"सुरक्षित backend workflow बाद में",done:false}])) + card("अभी क्या कर सकते हैं?","डेमो फ़ॉर्म और उत्पाद संदर्भ देखें",'<div class="gs-action-row">' + link("प्रोफ़ाइल तैयार करें","#/workspace/producer/profile","primary") + link("आवेदन देखें","#/workspace/producer/application") + link("उत्पाद जोड़ने का तरीका","#/workspace/producer/products") + '</div>') + '</div>';
       } else if (sub === "profile" || sub === "application") {
         out += renderRegistrationWizard("producer", districts(), "workspace");
@@ -2150,7 +2567,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
     } else if (role === "ops") {
       if (sub === "overview") {
         var recCount = state.catalogue && state.catalogue.records ? state.catalogue.records.length : 1197;
-        out += '<div class="gs-grid">' + metric("Catalogue references",number(recCount),"Seed / discovery data only","▤") + metric("Legacy hosted previews",number(state.legacyImages.length),"पुराने HTML + GitHub","▧") + metric("QA preview images",number(state.images.length),"मौजूदा छवि संग्रह","▤") + metric("Live orderable SKUs","0","Checkout बंद है","▣") + metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : 0),"LGD master loaded","⌖") + metric("Blocks / tehsils",String(state.mpMaster ? state.mpMaster.summary.blocks + " / " + state.mpMaster.summary.subdistricts : "0 / 0"),"Separate LGD levels","▦") + '</div>';
+        out += '<div class="gs-grid">' + metric("Catalogue references",number(recCount),"Seed / discovery data only","▤") + metric("Legacy hosted previews",number(state.legacyImages.length),"पुराने HTML + GitHub","▧") + metric("QA preview images",number(state.images.length),"मौजूदा छवि संग्रह","▤") + metric("Live orderable SKUs","0","Checkout बंद है","▣") + metric("MP districts",String(state.mpMaster ? state.mpMaster.summary.districts : "उपलब्ध नहीं"),"LGD master loaded","⌖") + metric("Blocks / tehsils",String(state.mpMaster ? state.mpMaster.summary.blocks + " / " + state.mpMaster.summary.subdistricts : "उपलब्ध नहीं"),"Separate LGD levels","▦") + '</div>';
         out += '<div class="gs-grid two">' + card("Release readiness","Frontend experience और transaction readiness अलग-अलग हैं",checks([{title:"Public frontend",note:"Static UI और Chromium route QA पास",done:true},{title:"Legacy image matching",note:"579 exact SKU matches; 5 unmatched review-only",done:true},{title:"Accessibility manual review",note:"Axe findings, screen reader और contrast review",done:false},{title:"Backend identity / permissions",note:"Auth, RBAC/RLS और consented profiles",done:false}])) + card("कार्य क्षेत्र","केंद्रीय संचालन के सभी मॉड्यूल",'<div class="gs-action-row">' + link("कैटलॉग","#/workspace/ops/catalogue") + link("MP Admin Master","#/workspace/ops/system","primary") + link("पुरानी 584 image library","#/workspace/ops/legacy-images") + link("Image QA","#/workspace/ops/media-review") + link("Verification","#/workspace/ops/verification") + '</div>') + '</div>';
       } else if (sub === "verification") {
         out += '<div class="gs-grid">' + metric("Verified sellers","0","किसी seller को live approval नहीं","✓") + metric("Origin approvals","0","किसी origin claim की approval नहीं","⌖") + metric("Live listings","0","Listing approval pipeline pending","▤") + '</div>';
@@ -2415,225 +2832,158 @@ function renderRoleDemo(role,sub,district,region,recs) {
     return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
   // GRAMSETU_STOREFRONT_IMAGE_RENDERER_V1_2026-12-16
-  function appendCatalogueImage(node, record, className, usedProductImagePaths, reservedExactImagePaths) {
-    if (!node || !record || node.querySelector(".gs-product-photo,.gs-category-photo")) return;
-    var decorativeImage = className === "gs-category-photo" || className === "gs-division-product-photo";
-    var productPhotoSurface = className === "gs-product-photo";
-    var exactSkuPreview = record.image_type === "SKU_QA_PASS_PREVIEW" || record.image_type === "SKU_MANUAL_REVIEW_PREVIEW";
-    var generatedIllustration = record.image_type === "GENERATED_CATEGORY_ILLUSTRATION";
-    var generatedConcept = record.image_type === "NEON_GENERATED_CONCEPT";
-    var categoryReference = !generatedConcept && (record.image_type === "CATEGORY_REFERENCE" || (!exactSkuPreview && !generatedIllustration));
-    var img = document.createElement("img");
-    img.className = className || "gs-product-photo";
-    img.setAttribute("data-image-decorative", decorativeImage ? "true" : "false");
-    img.setAttribute("data-image-record-id", record.id || "");
-    img.loading = "lazy";
-    img.decoding = "async";
-    var candidates = Array.isArray(record.sources) ? record.sources : [];
-    function sourceAlt(kind) {
-      if (decorativeImage) return "";
-      var name = record.name_hi || record.name || record.category || "उत्पाद";
-      return kind === "CATEGORY_REFERENCE" ? name + " से संबंधित उत्पाद-छवि" : name + " की उत्पाद-छवि";
+  var catalogueImageStatusSequence = 0;
+  function linkCatalogueImageStatus(node, status) {
+    if (!node.matches("a[href]")) return;
+    if (!status.id) status.id = "gs-catalogue-image-status-" + (++catalogueImageStatusSequence);
+    node.setAttribute("aria-describedby", status.id);
+  }
+  function appendCatalogueProductImage(node, record) {
+    if (!node || !record) return;
+    var productId = String(record.product_id || record.id || node.getAttribute("data-product-id") || "");
+    var priorStatus = node.nextElementSibling;
+    if (priorStatus && priorStatus.classList.contains("gs-product-image-status")) {
+      if (node.getAttribute("aria-describedby") === priorStatus.id) node.removeAttribute("aria-describedby");
+      priorStatus.remove();
     }
-    function setGeneratedConceptDisclosure(enabled) {
-      var label = node.querySelector(".gs-generated-concept-disclosure");
-      if (!enabled) {
-        node.classList.remove("gs-generated-concept");
-        if (label) label.remove();
-        return;
-      }
-      node.classList.add("gs-generated-concept");
-      if (!label) {
-        label = document.createElement("span");
-        label.className = "gs-generated-concept-disclosure";
-        label.setAttribute("role", "note");
-        label.setAttribute("aria-label", "AI-generated concept image. Not a seller or lot photograph.");
-        label.textContent = "AI-निर्मित अवधारणा · विक्रेता/लॉट फोटो नहीं";
-        node.appendChild(label);
-      }
-    }
-    function setCandidate(item) {
-      if (!item || !item.src) return false;
-      img.src = item.src;
-      img.setAttribute("data-image-current-type", item.kind || "CATEGORY_REFERENCE");
-      img.setAttribute("data-image-source-sku", item.source_sku || "");
-      node.setAttribute("data-image-match-type", item.kind || "CATEGORY_REFERENCE");
-      if (usedProductImagePaths && productPhotoSurface) usedProductImagePaths[item.src] = (usedProductImagePaths[item.src] || 0) + 1;
-      if (item.kind === "SKU_QA_PASS_PREVIEW" || item.kind === "SKU_MANUAL_REVIEW_PREVIEW") {
-        setGeneratedConceptDisclosure(false);
-        img.removeAttribute("data-image-provenance");
-        node.classList.remove("gs-category-reference-only");
-        node.classList.add("gs-has-legacy-photo");
-      } else if (item.kind === "GENERATED_CONCEPT") {
-        node.classList.remove("gs-category-reference-only");
-        node.classList.remove("gs-has-legacy-photo");
-        img.setAttribute("data-image-provenance", "AI_GENERATED_CONCEPT");
-        setGeneratedConceptDisclosure(true);
-      } else if (item.kind === "CATEGORY_REFERENCE") {
-        setGeneratedConceptDisclosure(false);
-        img.removeAttribute("data-image-provenance");
-        node.classList.add("gs-category-reference-only");
-        node.classList.remove("gs-has-legacy-photo");
-      }
-      img.alt = sourceAlt(item.kind);
-      return true;
-    }
-    img.onerror = function () {
-      var next = Number(img.getAttribute("data-image-fallback-index") || "0");
-      var fallbackCandidates = [];
-      while (next < candidates.length) {
-        var item = candidates[next++];
-        if (productPhotoSurface) {
-          var ownExact = (item.kind === "SKU_QA_PASS_PREVIEW" || item.kind === "SKU_MANUAL_REVIEW_PREVIEW") && (!item.source_sku || item.source_sku === record.id);
-          if (!ownExact && item.kind !== "CATEGORY_REFERENCE") continue;
-          if (reservedExactImagePaths && reservedExactImagePaths[item.src] && !ownExact) continue;
-        }
-        fallbackCandidates.push(item);
-      }
-      img.setAttribute("data-image-fallback-index", String(next));
-      var candidate = fallbackCandidates.find(function (item) { return !usedProductImagePaths || !usedProductImagePaths[item.src] || !productPhotoSurface; }) || fallbackCandidates.reduce(function (leastUsed,item) {
-        if (!leastUsed) return item;
-        return (usedProductImagePaths && usedProductImagePaths[item.src] || 0) < (usedProductImagePaths && usedProductImagePaths[leastUsed.src] || 0) ? item : leastUsed;
-      }, null);
-      if (candidate && setCandidate(candidate)) return;
-      img.onerror = null;
-      setGeneratedConceptDisclosure(false);
-      img.removeAttribute("data-image-provenance");
-      img.src = categoryImageSvg(record);
-      img.setAttribute("data-image-current-type", "GENERATED_CATEGORY_ILLUSTRATION");
-      img.setAttribute("data-image-source-sku", "");
-      node.setAttribute("data-image-match-type", "GENERATED_CATEGORY_ILLUSTRATION");
-      node.classList.add("gs-category-reference-only");
-      node.classList.remove("gs-has-legacy-photo");
-      img.alt = decorativeImage ? "" : (record.name_hi || record.name || record.category || "उत्पाद") + " का उत्पाद चित्र";
-    };
-    var eligible = candidates.filter(function (source) {
-      if (!source || !source.src) return false;
-      if (!productPhotoSurface) return true;
-      if (source.kind === "CATEGORY_REFERENCE") return !(reservedExactImagePaths && reservedExactImagePaths[source.src]);
-      return ((source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW") && (!source.source_sku || source.source_sku === record.id))
-        || (source.kind === "GENERATED_CONCEPT" && source.source_sku === record.id);
-    });
-    var ownExactSource = eligible.find(function (source) { return (source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW") && (!source.source_sku || source.source_sku === record.id); });
-    var ownGeneratedConcept = eligible.find(function (source) { return source.kind === "GENERATED_CONCEPT" && source.source_sku === record.id; });
-    var first = ownExactSource || ownGeneratedConcept || eligible.find(function (source) { return !usedProductImagePaths || !usedProductImagePaths[source.src] || !productPhotoSurface; }) || eligible.reduce(function (leastUsed,source) {
-      if (!leastUsed) return source;
-      return (usedProductImagePaths && usedProductImagePaths[source.src] || 0) < (usedProductImagePaths && usedProductImagePaths[leastUsed.src] || 0) ? source : leastUsed;
-    }, null);
-    if (generatedIllustration || !first) {
-      setGeneratedConceptDisclosure(false);
-      img.removeAttribute("data-image-provenance");
-      img.src = categoryImageSvg(record);
-      img.setAttribute("data-image-current-type", "GENERATED_CATEGORY_ILLUSTRATION");
-      node.setAttribute("data-image-match-type", "GENERATED_CATEGORY_ILLUSTRATION");
-      node.classList.add("gs-category-reference-only");
-      img.alt = decorativeImage ? "" : (record.name_hi || record.name || record.category || "उत्पाद") + " का उत्पाद चित्र";
+    node.innerHTML = "";
+    node.classList.remove("gs-has-legacy-photo","gs-category-reference-only","gs-generated-concept");
+    node.classList.add("gs-product-image-frame");
+    node.setAttribute("data-image-product-id", productId);
+    node.setAttribute("data-image-kind", record.image_kind || "NONE");
+    node.setAttribute("data-image-status", record.image_status || "IMAGE_PENDING");
+    var media = record.image;
+    var kind = record.image_kind;
+    if (!media || !media.url || media.source_product_id !== productId ||
+      media.visible_text_or_brand !== false ||
+      !["EXACT_SKU_PHOTO_PREVIEW","AI_CONCEPT"].includes(kind)) media = null;
+    // UI gate only; packaging/host must independently exclude private media.
+    var restrictedResearchImage=!!(richCity&&richCity.audience!=="protected"&&media&&(
+      media.publication_scope!=="PUBLIC_REFERENCE_APPROVED"||media.public_reference_use_allowed!==true));
+    if(restrictedResearchImage)media=null;
+
+    var credit = media && media.source_credit;
+    var showCredit = record.image_kind === "EXACT_SKU_PHOTO_PREVIEW" && credit &&
+      credit.author && credit.license && /^https:\/\//i.test(credit.page_url);
+    var statusText = "";
+    if (!media) {
+      node.classList.remove("gs-has-product-photo");
+      node.setAttribute("data-image-kind","NONE");
+      node.setAttribute("data-image-status","IMAGE_PENDING");
+      node.classList.add("gs-product-image-pending");
+      node.setAttribute("data-image-match-type","IMAGE_PENDING");
+      statusText = restrictedResearchImage?"संदर्भ चित्र की प्रकाशन अनुमति बाकी · अभी उपलब्ध नहीं":"इस उत्पाद की सही तस्वीर अभी उपलब्ध नहीं है";
     } else {
-      setCandidate(first);
-      img.setAttribute("data-image-fallback-index", String(candidates.indexOf(first) + 1));
+      var image = document.createElement("img");
+      image.className = "gs-product-photo";
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.alt = (record.name_hi || record.product_name || productId) + " की उत्पाद-छवि";
+      image.setAttribute("data-image-current-type", record.image_kind);
+      image.setAttribute("data-image-source-sku", media.source_product_id || "");
+      image.setAttribute("data-image-record-id", productId);
+      image.setAttribute("data-image-match-type", media.match_type || record.image_kind);
+      image.src = media.url;
+      node.appendChild(image);
+      node.classList.add("gs-has-product-photo");
+      node.classList.remove("gs-product-image-pending");
+      node.setAttribute("data-image-match-type", media.match_type || record.image_kind);
+      if(richCity&&record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"){statusText="संदर्भ तस्वीर · विक्रेता/अधिकार पुष्टि बाकी · बिक्री के लिए स्वीकृत नहीं";image.alt=(record.name_hi||record.product_name||productId)+" की संदर्भ तस्वीर";}
+      if (record.image_kind === "AI_CONCEPT") {
+        image.setAttribute("data-image-provenance","AI_GENERATED_CONCEPT");
+        node.classList.add("gs-generated-concept");
+        image.alt = (record.name_hi || record.product_name || productId) + " का AI-निर्मित उदाहरण";
+        statusText = "उदाहरण चित्र · AI-निर्मित अवधारणा · वास्तविक विक्रेता या lot की तस्वीर नहीं";
+        if (media.concept_scope_hi) statusText += " · " + media.concept_scope_hi;
+      }
+      image.onerror = function () {
+        if (!node.isConnected || image.parentElement !== node) return;
+        node.innerHTML = "";
+        node.classList.remove("gs-has-product-photo","gs-generated-concept");
+        node.classList.add("gs-product-image-pending");
+        node.setAttribute("data-image-kind","NONE");
+        node.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
+        node.setAttribute("data-image-match-type","IMAGE_PENDING_SOURCE_UNAVAILABLE");
+        var label = node.nextElementSibling;
+        if (!label || !label.classList.contains("gs-product-image-status")) {
+          label = document.createElement("small");
+          label.className = "gs-product-image-status";
+          label.setAttribute("data-product-id", productId);
+          node.insertAdjacentElement("afterend", label);
+        }
+        var hadDisclosureFocus = label.contains(document.activeElement);
+        label.textContent = "तस्वीर उपलब्ध नहीं · सही स्रोत की प्रतीक्षा";
+        label.setAttribute("data-image-status","SOURCE_UNAVAILABLE");
+        linkCatalogueImageStatus(node, label);
+        if (hadDisclosureFocus) {
+          label.tabIndex = -1;
+          label.focus({preventScroll:true});
+        }
+      };
     }
-    node.classList.add("gs-has-product-photo");
-    if (exactSkuPreview && img.getAttribute("data-image-current-type") !== "CATEGORY_REFERENCE") node.classList.add("gs-has-legacy-photo");
-    if (categoryReference || generatedIllustration || img.getAttribute("data-image-current-type") === "CATEGORY_REFERENCE") node.classList.add("gs-category-reference-only");
-    node.insertBefore(img, node.firstChild);
+    if (statusText || showCredit) {
+      var status = document.createElement("small");
+      status.className = "gs-product-image-status";
+      status.setAttribute("data-product-id", productId);
+      if (showCredit) {
+        status.setAttribute("data-image-status", "PHOTO_SOURCE_CREDIT");
+        status.textContent = "संदर्भ फोटो · " + credit.author + " · ";
+        var original = document.createElement("a");
+        original.href = credit.page_url;
+        original.textContent = "मूल फोटो";
+        original.target = "_blank";
+        original.rel = "noopener noreferrer";
+        status.append(original, " · ");
+        if (/^https:\/\//i.test(credit.license_url)) {
+          var license = document.createElement("a");
+          license.href = credit.license_url;
+          license.textContent = credit.license;
+          license.target = "_blank";
+          license.rel = "noopener noreferrer";
+          status.appendChild(license);
+        } else {
+          status.append(credit.license);
+        }
+        status.append(" · आकार और फ़ॉर्मेट बदले गए");
+        if (credit.scope_hi) status.append(" · " + credit.scope_hi);
+        if(richCity)status.append(" · विक्रेता/अधिकार पुष्टि बाकी · बिक्री के लिए स्वीकृत नहीं");
+      } else {
+        status.setAttribute("data-image-status", record.image_kind === "AI_CONCEPT" && !restrictedResearchImage ? "AI_CONCEPT_DISCLOSURE" : "IMAGE_PENDING");
+        status.textContent = statusText;
+        if(richCity&&record.image_kind==="EXACT_SKU_PHOTO_PREVIEW"&&!restrictedResearchImage)status.setAttribute("data-image-status","RIGHTS_REVIEW_PENDING");
+        if (record.image_kind === "AI_CONCEPT" && !restrictedResearchImage && node.classList.contains("product-detail-art")) {
+          var disclosure = document.createElement("span");
+          var detail = node.closest(".product-detail-hero");
+          var guidance = detail?.querySelector("[data-food-label-status]")
+            ? "सामग्री, पैक, पोषण और एलर्जी की जानकारी के लिए जाँचा लेबल देखें।"
+            : "असली वस्तु की सामग्री, माप और उपयोग की अलग पुष्टि करें।";
+          disclosure.textContent = statusText.trimEnd().replace(/।$/u,"") + "। " + guidance;
+          var listen = document.createElement("button");
+          listen.type = "button";
+          listen.className = "gs-image-disclosure-listen";
+          listen.textContent = "चित्र की जानकारी सुनें";
+          var feedback = document.createElement("span");
+          feedback.setAttribute("role", "status");
+          listen.addEventListener("click", function () {
+            feedback.textContent = readWithLocalHindiVoice(disclosure.textContent)
+              ? ""
+              : "इस डिवाइस पर हिंदी आवाज़ उपलब्ध नहीं है। चित्र की जानकारी ऊपर लिखी है।";
+          });
+          status.replaceChildren(disclosure, listen, feedback);
+        }
+      }
+      node.insertAdjacentElement("afterend", status);
+      linkCatalogueImageStatus(node, status);
+    }
   }
   function decorateCatalogueProductImages() {
-    if (!state.catalogueImageBySku) return;
-    var usedProductImagePaths = Object.create(null);
-    var reservedExactImagePaths = Object.create(null);
-    var productNodes = Array.prototype.slice.call(document.querySelectorAll(".product-art[data-product-id]"));
-    // Reserve every exact-SKU preview visible on this page before assigning category
-    // references, so an earlier reference card cannot consume a later SKU's own photo.
-    productNodes.forEach(function (node) {
-      var record = state.catalogueImageBySku[node.getAttribute("data-product-id")];
-      if (!record || !Array.isArray(record.sources)) return;
-      var exactSource = record.sources.find(function (source) {
-        return (source.kind === "SKU_QA_PASS_PREVIEW" || source.kind === "SKU_MANUAL_REVIEW_PREVIEW")
-          && (!source.source_sku || source.source_sku === record.id) && source.src;
+    if (!state.productImageBySku) return;
+    document.querySelectorAll(".product-art[data-product-id]").forEach(function (node) {
+      var id = String(node.getAttribute("data-product-id") || "");
+      appendCatalogueProductImage(node, state.productImageBySku[id] || {
+        product_id:id,name_hi:id,image_status:"IMAGE_PENDING",image_kind:"NONE",image:null
       });
-      if (exactSource) reservedExactImagePaths[exactSource.src] = true;
     });
-    productNodes.forEach(function (node) {
-      var record = state.catalogueImageBySku[node.getAttribute("data-product-id")];
-      if (record) {
-        // Use only the audited exact-SKU or product-name/type sources stored on this record.
-        // Never borrow arbitrary photos from the broader category group at runtime.
-        appendCatalogueImage(node, record, "gs-product-photo", usedProductImagePaths, reservedExactImagePaths);
-      }
-    });
-    if (hashPath() === "/" || hashPath() === "") return;
-
-    // Category tiles use distinct reference paths not already used by visible products.
-    var usedCategoryImagePaths = Object.create(null);
-    Object.keys(usedProductImagePaths).forEach(function (path) { usedCategoryImagePaths[path] = true; });
-    Object.keys(reservedExactImagePaths).forEach(function (path) { usedCategoryImagePaths[path] = true; });
-    document.querySelectorAll(".category-tile[data-category-group]").forEach(function (node) {
-      if (node.querySelector(".gs-category-photo")) return;
-      var group = node.getAttribute("data-category-group");
-      var picks = state.catalogueImageIndex && state.catalogueImageIndex.category_group_fallbacks
-        ? state.catalogueImageIndex.category_group_fallbacks[group] : [];
-      if (!picks || !picks.length) {
-        var categoryHref = node.getAttribute("href") || "";
-        var fallbackDivision = categoryHref.indexOf("browse/arts-crafts") >= 0 ? "arts-crafts"
-          : categoryHref.indexOf("browse/local-food") >= 0 ? "local-food" : "village-origin";
-        picks = state.catalogueImageIndex && state.catalogueImageIndex.division_fallbacks
-          ? state.catalogueImageIndex.division_fallbacks[fallbackDivision] : [];
-      }
-      var uniquePicks = (Array.isArray(picks) ? picks : []).filter(function (item) {
-        return item && item.src && !usedCategoryImagePaths[item.src];
-      });
-      if (!uniquePicks.length) return;
-      var chosen = uniquePicks.slice(0, 3);
-      chosen.forEach(function (item) { usedCategoryImagePaths[item.src] = true; });
-      var record = {
-        id:"category-" + group,
-        name:group,
-        category:group,
-        image_type:"CATEGORY_REFERENCE",
-        sources:chosen.map(function (item) {
-          return {src:item.src,kind:"CATEGORY_REFERENCE",source_sku:item.source_sku};
-        })
-      };
-      var iconHolder = node.querySelector(".cat-icon");
-      if (!iconHolder) return;
-      iconHolder.textContent = "";
-      appendCatalogueImage(iconHolder, record, "gs-category-photo");
-    });
-  }
-  function decorateLegacyProductImages() {
-    // Legacy image evidence remains available in Operations only. Consumer cards use
-    // the SKU-specific catalogue image index so historical reused paths cannot leak
-    // back into the public grid or masquerade as exact product photographs.
-    return;
-  }
-
-  function decorateHomePhotoStage() {
-    var stage = document.querySelector("[data-gs-home-photo-stage]");
-    var imageIndex = state.catalogueImageIndex;
-    if (!stage || !imageIndex || !Array.isArray(imageIndex.records) || stage.getAttribute("data-gs-photo-ready") === "true") return;
-    var usedPaths = Object.create(null);
-    var divisions = [{key:"village-origin"},{key:"local-food"},{key:"arts-crafts"}];
-    var picks = divisions.map(function (division) {
-      var records = imageIndex.records.filter(function (record) { return record.division === division.key && Array.isArray(record.sources) && record.sources.length; });
-      records.sort(function (a,b) { return (a.image_type === "SKU_QA_PASS_PREVIEW" ? 0 : 1) - (b.image_type === "SKU_QA_PASS_PREVIEW" ? 0 : 1); });
-      var found = null;
-      records.some(function (record) {
-        var source = record.sources.find(function (item) { return item && item.src && !usedPaths[item.src]; });
-        if (!source) return false;
-        usedPaths[source.src] = true;
-        found = {division:division,record:record,source:source};
-        return true;
-      });
-      return found;
-    }).filter(Boolean);
-    if (!picks.length) return;
-    stage.classList.add("gs-home-photo-stage");
-    stage.innerHTML = '<div class="gs-photo-stage-heading"><div><span>GRAMSETU · मध्य प्रदेश</span><b>अपने प्रदेश की उपज, स्वाद और शिल्प</b></div><small>तीन उत्पाद श्रेणियाँ</small></div><div class="gs-photo-stage-grid">' +
-      picks.map(function (item,i) {
-        var label = item.record.name_hi || item.record.name || item.division.key;
-        return '<a class="gs-photo-stage-tile tile-' + (i+1) + '" href="#/browse/' + item.division.key + '" aria-label="' + esc(label) + '"><img src="' + esc(item.source.src) + '" alt="' + esc(label) + '" loading="lazy" decoding="async"></a>';
-      }).join("") + '</div><div class="gs-photo-stage-foot"><span>गाँव की उपज</span><span>स्थानीय स्वाद</span><span>कला और शिल्प</span></div>';
-    stage.setAttribute("data-gs-photo-ready","true");
   }
   function showToast(text) {
     var old = document.querySelector(".gs-toast");
@@ -2680,15 +3030,73 @@ function renderRoleDemo(role,sub,district,region,recs) {
     var names = {customer:"ग्राहक कार्यक्षेत्र",producer:"उत्पादक कार्यक्षेत्र",seller:"विक्रेता संचालन",partner:"स्थानीय सेवा केंद्र",franchise:"क्षेत्रीय संचालन",ops:"केंद्रीय संचालन"};
     return (names[role] || "GramSetu") + " / " + sub;
   }
-  function renderWorkspace() {
+  var supportPreviewScopes = new WeakMap();
+  function renderWorkspace(preserveSupportDraft = false) {
     if (!state.catalogue) return;
     var path = hashPath();
     var parts = path.split("/");
     if (parts[0] !== "workspace" || !parts[1]) return;
     var role = parts[1], sub = parts[2] || "overview";
+    if (role !== "customer" && role !== "ops") loadStagingApplications(false);
     var content = document.querySelector(".workspace-content");
     if (!content) return;
     var existing = document.getElementById("gs-workspace-experience");
+    var supportScope = role === "customer" && sub === "support"
+      ? { account: window.__gsStagingUserId || "", hash: location.hash } : null;
+    var previousScope = supportPreviewScopes.get(existing);
+    var supportDraft = [];
+    if (preserveSupportDraft && supportScope && previousScope?.account === supportScope.account
+      && previousScope.hash === supportScope.hash && content.contains(existing)) {
+      for (var selector of ["#gs-customer-support-topic", "#gs-customer-support-reference"]) {
+        var control = existing.querySelector(selector);
+        if (!control) continue;
+        supportDraft.push({
+          selector: selector, value: control.value, focused: document.activeElement === control,
+          start: control.selectionStart, end: control.selectionEnd, direction: control.selectionDirection
+        });
+      }
+    }
+    var existingProducerEditor = existing?.querySelector('[data-testid="producer-shared-draft-editor"]');
+    var focusedProducerField = existingProducerEditor?.contains(document.activeElement) ? document.activeElement.id : "";
+    var existingAssistedRequest = existing && existing.querySelector("[data-gs-assisted-request]");
+    var existingCollectiveQuotes = existing && existing.querySelector("[data-gaon-collective-quotes]");
+    var existingGaonLifecycleFixture = existing && existing.querySelector("[data-gs-gaon-lifecycle-fixture]");
+    // Hydration may replace the workspace host while the retained receipt form
+    // is being edited. Keep focus only for the same workspace and retained
+    // fixture. An account/session change removes that fixture before rendering.
+    var gaonLifecycleFocus = existing?.dataset.gsRole === role && existing.dataset.gsTab === sub
+      && existingGaonLifecycleFixture?.contains(document.activeElement) ? document.activeElement : null;
+    var existingPickupOperations = existing && existing.querySelector("[data-gs-pickup-operations]");
+    var existingCityPosReview = existing?.querySelector("[data-gs-city-pos-review]");
+    var cityPosReviewFocus = existing?.dataset.gsRole===role && existing.dataset.gsTab===sub
+       && existingCityPosReview?.contains(document.activeElement)?document.activeElement:null;
+    var existingCityPos = existing && existing.querySelector("[data-gs-city-pos-fixture]");
+    var existingCityInbound = existing && existing.querySelector("[data-gs-city-inbound-fixture]");
+    // Catalogue hydration moves the retained form into a new host. Restore its
+    // exact focused control only for the same workspace, never another account/route.
+    var cityInboundFocus = existing?.dataset.gsRole === role && existing.dataset.gsTab === sub
+      && existingCityInbound?.contains(document.activeElement) ? document.activeElement : null;
+    var existingCityVariant = existing && existing.querySelector("[data-gs-city-variant-fixture]");
+    var existingCityVariantEvidence = existing && existing.querySelector("[data-gs-city-variant-evidence-fixture]");
+    var existingCodShift = existing && existing.querySelector("[data-gs-cod-shift]");
+    var existingPickupFinance = existing && existing.querySelector("[data-gs-pickup-finance]");
+    // Catalogue hydration re-parents the retained Finance panel. Keep focus only in the same workspace; session changes remove the panel.
+    var pickupFinanceFocus = existing?.dataset.gsRole === role && existing.dataset.gsTab === sub
+      && existingPickupFinance?.contains(document.activeElement) ? document.activeElement : null;
+    var existingFranchiseReturnWork = existing && existing.querySelector("[data-gs-franchise-return-work]");
+    var existingFranchiseOrdersFixture = existing && existing.querySelector("[data-gs-franchise-orders-fixture]");
+    var existingPickupRatings = existing && existing.querySelector("[data-gs-pickup-ratings]");
+    var pickupRatingFocus = existingPickupRatings?.contains(document.activeElement) ? document.activeElement : null;
+    var existingWholesaleRfqFixture = existing && existing.querySelector("[data-gs-wholesale-rfq-fixture]");
+    var existingFranchisePickupFixture = existing && existing.querySelector("[data-gs-franchise-pickup-fixture]");
+    var existingAssistedFixture = existing && existing.querySelector("[data-gs-assisted-intake-fixture]");
+    var existingCustodyFixture = existing && existing.querySelector("[data-gs-return-custody-fixture]");
+    var existingSupportFixture = existing && existing.querySelector("[data-gs-support-triage-fixture]");
+    var existingTransferFixture = existing && existing.querySelector("[data-gs-transfer-reconciliation-fixture]");
+    var existingListingFixture = existing && existing.querySelector("[data-gs-listing-queue-fixture]");
+    var assistedRequestFocus = existingAssistedRequest && existingAssistedRequest.contains(document.activeElement)
+      ? document.activeElement : null;
+    var reviewerRefreshFocused = existing && document.activeElement === existing.querySelector("[data-gs-staging-review-refresh]");
     if (existing) existing.remove();
     Array.prototype.slice.call(content.children).forEach(function (node) {
       if (!node.classList.contains("workspace-banner") && !node.classList.contains("region-theme-card")) node.hidden = true;
@@ -2701,7 +3109,24 @@ function renderRoleDemo(role,sub,district,region,recs) {
       var warningMarkup = state.dataWarnings && state.dataWarnings.length
         ? '<div class="gs-image-warning" data-testid="workspace-data-warning" role="status">कुछ optional reference / image-review data अभी उपलब्ध नहीं है: ' + esc(state.dataWarnings.join(", ")) + '. मुख्य catalogue और बाकी workspace काम जारी है। Connection लौटने पर पेज refresh करें।</div>'
         : "";
-      host.innerHTML = warningMarkup + rolePage(role, sub);
+      var needsMpRegistrationMaster =
+        (role === "producer" && (sub === "profile" || sub === "application")) ||
+        (role === "seller" && sub === "application") ||
+        (role === "partner" && (sub === "application" || sub === "delivery-application")) ||
+        (role === "franchise" && sub === "application");
+      if (needsMpRegistrationMaster && !state.mpMaster) {
+        var mpMasterUnavailable = (state.dataWarnings || []).indexOf("MP administrative master") >= 0;
+        host.innerHTML = warningMarkup + '<section class="gs-card gs-registration-master-gate" data-testid="' +
+          (mpMasterUnavailable ? "registration-master-unavailable" : "registration-master-loading") +
+          '" role="' + (mpMasterUnavailable ? "alert" : "status") + '"><p class="gs-kicker">MP ADMINISTRATIVE DIRECTORY · LGD</p><h3>' +
+          (mpMasterUnavailable ? "जिला और ब्लॉक सूची उपलब्ध नहीं है" : "जिला और ब्लॉक की आधिकारिक सूची लोड हो रही है") +
+          '</h3><p>' +
+          (mpMasterUnavailable ? "सही प्रशासनिक विकल्पों के बिना आवेदन आगे नहीं बढ़ेगा। सूची फिर लोड करने के लिए retry करें।" : "Producer / Seller / Partner / Franchise आवेदन तभी खुलेगा जब आधिकारिक जिला, विकासखंड और तहसील master पूरी तरह उपलब्ध हो।") +
+          '</p>' + (mpMasterUnavailable ? '<button type="button" class="gs-action primary" data-action="retry-catalogue">Master data फिर लोड करें</button>' : '') +
+          '</section>';
+      } else {
+        host.innerHTML = warningMarkup + rolePage(role, sub);
+      }
     } catch (error) {
       window.__gsExperienceRenderErrors = window.__gsExperienceRenderErrors || [];
       window.__gsExperienceRenderErrors.push({ role: role, sub: sub, message: String(error && error.message || error) });
@@ -2710,7 +3135,151 @@ function renderRoleDemo(role,sub,district,region,recs) {
         '<div class="gs-image-warning gs-render-error" data-gs-render-error="' + esc(role + "/" + sub) + '"><b>इस पृष्ठ का UI अभी तैयार नहीं हुआ।</b><p>' + esc(String(error && error.message || error)) + '</p><small>इस error को QA में पकड़कर ठीक करना बाकी है। कोई backend request या transaction नहीं हुआ।</small></div>' +
         '<div class="gs-action-row"><a class="gs-action" href="#/workspace/ops/overview">Operations overview पर लौटें</a><a class="gs-action" href="#/help">सहायता</a></div>';
     }
+    var assistedRequest = host.querySelector("[data-gs-assisted-request]");
+    if (assistedRequest) {
+      var district = selectedDistrict();
+      if (existingAssistedRequest && existingAssistedRequest.dataset.district === district) {
+        assistedRequest.replaceWith(existingAssistedRequest);
+      } else {
+        mountAssistedRequest(assistedRequest, district);
+      }
+    }
+    var fixture = host.querySelector("[data-gs-assisted-intake-fixture]");
+    if (fixture) {
+      var districtCode = mpDistrictRecord(selectedDistrict())?.code || "";
+      if (existingAssistedFixture?.dataset.fixtureContext === role + ":" + districtCode) {
+        fixture.replaceWith(existingAssistedFixture);
+      } else {
+        mountAssistedIntakeFixture(fixture, role, districtCode, selectedDistrict());
+      }
+    }
+    var collectiveQuotes = host.querySelector("[data-gaon-collective-quotes]");
+    if (collectiveQuotes) {
+      if (existingCollectiveQuotes?.dataset.collectiveRole === role) {
+        collectiveQuotes.replaceWith(existingCollectiveQuotes);
+      } else {
+        mountGaonCollectiveQuotes(collectiveQuotes, role);
+      }
+    }
+    var gaonLifecycleFixture = host.querySelector("[data-gs-gaon-lifecycle-fixture]");
+    var preserveGaonLifecycle = gaonLifecycleFixture && existingGaonLifecycleFixture?.dataset.fixtureRole === role;
+    if (preserveGaonLifecycle) gaonLifecycleFixture.replaceWith(existingGaonLifecycleFixture);
+    var cityInbound = host.querySelector("[data-gs-city-inbound-fixture]");
+    var preserveCityInbound = cityInbound && existingCityInbound?.dataset.fixtureRole===role;
+    if(preserveCityInbound)cityInbound.replaceWith(existingCityInbound);
+    var cityPosReview=host.querySelector("[data-gs-city-pos-review]");
+    var preserveCityPosReview=cityPosReview&&existingCityPosReview?.dataset.fixtureRole===role;
+    if(preserveCityPosReview)cityPosReview.replaceWith(existingCityPosReview);
+    var cityPos = host.querySelector("[data-gs-city-pos-fixture]");
+    if (cityPos && existingCityPos) cityPos.replaceWith(existingCityPos);
+    var cityVariant = host.querySelector("[data-gs-city-variant-fixture]");
+    if (cityVariant && existingCityVariant) cityVariant.replaceWith(existingCityVariant);
+    var cityVariantEvidence = host.querySelector("[data-gs-city-variant-evidence-fixture]");
+    var preserveVariantEvidence = cityVariantEvidence && existingCityVariantEvidence &&
+      cityVariantEvidence.dataset.gsCityVariantEvidenceFixture === existingCityVariantEvidence.dataset.gsCityVariantEvidenceFixture;
+    if (preserveVariantEvidence) cityVariantEvidence.replaceWith(existingCityVariantEvidence);
+    var pickupOperations = host.querySelector("[data-gs-pickup-operations]");
+    if (pickupOperations && existingPickupOperations) pickupOperations.replaceWith(existingPickupOperations);
+    var codShift = host.querySelector("[data-gs-cod-shift]");
+    var preserveCodShift = codShift && existingCodShift?.dataset.gsCodShift === role;
+    if (preserveCodShift) codShift.replaceWith(existingCodShift);
+    var pickupFinance = host.querySelector("[data-gs-pickup-finance]");
+    var preservePickupFinance = pickupFinance && existingPickupFinance &&
+      pickupFinance.dataset.gsPickupFinance === existingPickupFinance.dataset.gsPickupFinance;
+    if (preservePickupFinance) pickupFinance.replaceWith(existingPickupFinance);
+    var franchiseReturnWork = host.querySelector("[data-gs-franchise-return-work]");
+    var preserveFranchiseReturnWork = franchiseReturnWork && existingFranchiseReturnWork?.dataset.fixtureRole === role;
+    if (preserveFranchiseReturnWork) franchiseReturnWork.replaceWith(existingFranchiseReturnWork);
+    var franchiseOrdersFixture = host.querySelector("[data-gs-franchise-orders-fixture]");
+    if (franchiseOrdersFixture && existingFranchiseOrdersFixture) franchiseOrdersFixture.replaceWith(existingFranchiseOrdersFixture);
+    var pickupRatings = host.querySelector("[data-gs-pickup-ratings]");
+    if (pickupRatings && existingPickupRatings) pickupRatings.replaceWith(existingPickupRatings);
+    var wholesaleRfqFixture = host.querySelector("[data-gs-wholesale-rfq-fixture]");
+    var preserveWholesaleRfq = wholesaleRfqFixture && existingWholesaleRfqFixture?.dataset.fixtureRole === role;
+    if (preserveWholesaleRfq) wholesaleRfqFixture.replaceWith(existingWholesaleRfqFixture);
+    var franchisePickupFixture = host.querySelector("[data-gs-franchise-pickup-fixture]");
+    if (franchisePickupFixture && existingFranchisePickupFixture) franchisePickupFixture.replaceWith(existingFranchisePickupFixture);
+    var supportFixture = host.querySelector("[data-gs-support-triage-fixture]");
+    if (supportFixture && existingSupportFixture) supportFixture.replaceWith(existingSupportFixture);
+    var custodyFixture = host.querySelector("[data-gs-return-custody-fixture]");
+    if (custodyFixture && existingCustodyFixture) custodyFixture.replaceWith(existingCustodyFixture);
+    var transferFixture = host.querySelector("[data-gs-transfer-reconciliation-fixture]");
+    var preserveTransfer = transferFixture && existingTransferFixture?.dataset.fixtureContext === role + ":" + sub;
+    if (preserveTransfer) transferFixture.replaceWith(existingTransferFixture);
+    var listingFixture = host.querySelector("[data-gs-listing-queue-fixture]");
+    var preserveListing = listingFixture &&
+      existingListingFixture?.dataset.gsListingQueueFixture === listingFixture.dataset.gsListingQueueFixture;
+    if (preserveListing) listingFixture.replaceWith(existingListingFixture);
+    var producerEditor = host.querySelector('[data-testid="producer-shared-draft-editor"]');
+    if (existingProducerEditor && producerEditor?.dataset.draftId === existingProducerEditor.dataset.draftId
+      && producerEditor.dataset.draftRevision === existingProducerEditor.dataset.draftRevision) {
+      // Catalogue hydration can rerender this workspace while the user is editing.
+      // Carry the inputs only while the committed draft and its revision are identical.
+      for (var field of producerEditor.querySelectorAll("input[id], textarea[id], select[id]")) {
+        var previous = existingProducerEditor.querySelector("#" + field.id);
+        if (previous) field.value = previous.value;
+      }
+    } else {
+      focusedProducerField = "";
+    }
     content.appendChild(host);
+    if (supportScope) supportPreviewScopes.set(host, supportScope);
+    for (var entry of supportDraft) {
+      var restoredControl = host.querySelector(entry.selector);
+      if (!restoredControl) continue;
+      restoredControl.value = entry.value;
+      if (entry.focused && document.activeElement === document.body && !restoredControl.disabled
+        && !restoredControl.closest("[hidden]")) {
+        restoredControl.focus({preventScroll:true});
+        if (typeof entry.start === "number" && typeof entry.end === "number") {
+          restoredControl.setSelectionRange(entry.start, entry.end, entry.direction);
+        }
+      }
+    }
+    if (gaonLifecycleFocus?.isConnected && preserveGaonLifecycle && !gaonLifecycleFocus.disabled
+      && !gaonLifecycleFocus.closest("[hidden]")) gaonLifecycleFocus.focus({preventScroll:true});
+    if(cityPosReviewFocus?.isConnected&&preserveCityPosReview&&!cityPosReviewFocus.closest("[hidden]"))cityPosReviewFocus.focus({preventScroll:true});
+    if (cityInboundFocus?.isConnected && preserveCityInbound && !cityInboundFocus.closest("[hidden]")) cityInboundFocus.focus({preventScroll:true});
+    if (focusedProducerField) producerEditor.querySelector("#" + focusedProducerField)?.focus({preventScroll:true});
+    if (pickupRatingFocus?.isConnected) pickupRatingFocus.focus({preventScroll:true});
+    if (pickupFinanceFocus?.isConnected) pickupFinanceFocus.focus({preventScroll:true});
+    if (existing?.dataset.gsRole === role && existing.dataset.gsTab === sub) {
+      existing.querySelectorAll("[data-p0-intake-queue], [data-p0-role-intake]").forEach(panel => host.append(panel));
+    }
+    void renderP0IntakeQueue("/" + path, host);
+    void renderP0RoleIntake("/" + path, host);
+    if (gaonLifecycleFixture && !preserveGaonLifecycle) mountGaonLifecycleFixture(gaonLifecycleFixture, role);
+    if (cityInbound && !preserveCityInbound) {
+      cityInbound.dataset.fixtureRole=role;
+      mountCityInboundFixture(cityInbound,role);
+    }
+    if(cityPosReview&&!preserveCityPosReview){cityPosReview.dataset.fixtureRole=role;mountCityPosReview(cityPosReview,role);}
+    if (cityPos && !existingCityPos) mountCityPosFixture(cityPos);
+    if (cityVariant && !existingCityVariant) mountCityVariantFixture(cityVariant);
+    if (cityVariantEvidence && !preserveVariantEvidence) mountCityVariantEvidenceFixture(cityVariantEvidence);
+    if (pickupOperations && !existingPickupOperations) mountPickupOperationsFixture(pickupOperations);
+    if (pickupFinance && !preservePickupFinance) mountPickupFinanceFixture(pickupFinance);
+    if (codShift && !preserveCodShift) mountCodShiftFixture(codShift, role);
+    if (franchiseReturnWork && !preserveFranchiseReturnWork) {
+      franchiseReturnWork.dataset.fixtureRole = role;
+      mountFranchiseReturnWorkFixture(franchiseReturnWork, role);
+    }
+    if (franchiseOrdersFixture && !existingFranchiseOrdersFixture) mountFranchiseOrdersFixture(franchiseOrdersFixture);
+    if (pickupRatings && !existingPickupRatings) mountPickupRatingsFixture(pickupRatings);
+    if (wholesaleRfqFixture && !preserveWholesaleRfq) {
+      wholesaleRfqFixture.dataset.fixtureRole = role;
+      mountWholesaleRfqFixture(wholesaleRfqFixture, role);
+    }
+    if (franchisePickupFixture && !existingFranchisePickupFixture) mountFranchisePickupFixture(franchisePickupFixture);
+    if (transferFixture && !preserveTransfer) {
+      transferFixture.dataset.fixtureContext = role + ":" + sub;
+      mountTransferReconciliationFixture(transferFixture);
+    }
+    if (custodyFixture && !existingCustodyFixture) mountReturnCustodyFixture(custodyFixture);
+    if (supportFixture && !existingSupportFixture) mountSupportTriageFixture(supportFixture);
+    if (listingFixture && !preserveListing) mountListingQueueFixture(listingFixture);
+    if (assistedRequestFocus && assistedRequestFocus.isConnected) assistedRequestFocus.focus({ preventScroll: true });
+    if (reviewerRefreshFocused) host.querySelector("[data-gs-staging-review-refresh]")?.focus({ preventScroll: true });
     initializeMpSelectors(host);
   }
   function renderPublicRegistration() {
@@ -2727,7 +3296,24 @@ function renderRoleDemo(role,sub,district,region,recs) {
       division: record.category_group || "विभाग दर्ज नहीं",
       locality: record.district || "स्थान दर्ज नहीं"
     } : null;
-    var renderedKey = kind + "|" + (productContext ? productContext.id : "");
+    var productKey = kind + "|" + (productContext ? productContext.id : "");
+    if (!state.mpMaster) {
+      var masterUnavailable = (state.dataWarnings || []).indexOf("MP administrative master") >= 0;
+      var pendingKey = productKey + "|MP_MASTER_" + (masterUnavailable ? "UNAVAILABLE" : "LOADING");
+      if (host.getAttribute("data-rendered") !== pendingKey) {
+        host.innerHTML = '<section class="gs-card gs-registration-master-gate" data-testid="' +
+          (masterUnavailable ? "registration-master-unavailable" : "registration-master-loading") +
+          '" role="' + (masterUnavailable ? "alert" : "status") + '"><p class="gs-kicker">MP ADMINISTRATIVE DIRECTORY · LGD</p><h3>' +
+          (masterUnavailable ? "जिला और ब्लॉक सूची उपलब्ध नहीं है" : "जिला और ब्लॉक की आधिकारिक सूची लोड हो रही है") +
+          '</h3><p>' +
+          (masterUnavailable ? "सही प्रशासनिक विकल्पों के बिना आवेदन आगे नहीं बढ़ेगा। सूची फिर लोड करने के लिए retry करें।" : "आवेदन खुलने से पहले आधिकारिक जिला, विकासखंड और तहसील master data सत्यापित की जा रही है।") +
+          '</p>' + (masterUnavailable ? '<button type="button" class="gs-action primary" data-action="retry-catalogue">Master data फिर लोड करें</button>' : '') +
+          '</section>';
+        host.setAttribute("data-rendered", pendingKey);
+      }
+      return;
+    }
+    var renderedKey = productKey + "|" + (state.mpMaster.schema_version || "MP_MASTER_READY");
     if (host.getAttribute("data-rendered") === renderedKey) return;
     host.innerHTML = renderRegistrationWizard(kind, districts(), "public", productContext);
     host.setAttribute("data-rendered", renderedKey);
@@ -2761,16 +3347,79 @@ function renderRoleDemo(role,sub,district,region,recs) {
     window.requestAnimationFrame(function () {
       state.scheduled = false;
       decorateHeader();
-      renderWorkspace();
-      renderPublicRegistration();
+      if(!richCity){renderWorkspace(true);renderPublicRegistration();}
       syncLegacyPaginationPortal();
       decorateCatalogueProductImages();
-      decorateHomePhotoStage();
       decoratePublicPage();
     });
   }
 
-  initRegistrationInteractions();
+  window.addEventListener("gramsetu:staging-session-changed", function(){
+    supportPreviewScopes.delete(document.getElementById("gs-workspace-experience"));
+    if (state.crossRoleJourneyKey !== crossRoleJourneyStorageKey()) {
+      document.getElementById("gs-workspace-experience")?.remove();
+    }
+    document.querySelector("[data-gs-assisted-intake-fixture]")?.remove();
+    document.querySelector("[data-gaon-collective-quotes]")?.remove();
+    document.querySelector("[data-gs-gaon-lifecycle-fixture]")?.remove();
+    document.querySelector("[data-gs-pickup-operations]")?.remove();
+    document.querySelector("[data-gs-cod-shift]")?.remove();
+    document.querySelector("[data-gs-pickup-finance]")?.remove();
+    document.querySelector("[data-gs-franchise-return-work]")?.remove();
+    document.querySelector("[data-gs-franchise-orders-fixture]")?.remove();
+    document.querySelector("[data-gs-pickup-ratings]")?.remove();
+    document.querySelector("[data-gs-wholesale-rfq-fixture]")?.remove();
+    document.querySelector("[data-gs-franchise-pickup-fixture]")?.remove();
+    document.querySelector("[data-gs-return-custody-fixture]")?.remove();
+    document.querySelector("[data-gs-support-triage-fixture]")?.remove();
+    document.querySelector("[data-gs-transfer-reconciliation-fixture]")?.remove();
+    document.querySelector("[data-gs-listing-queue-fixture]")?.remove();
+    document.querySelector("[data-gs-city-pos-review]")?.remove();
+    document.querySelector("[data-gs-city-variant-fixture]")?.remove();
+    document.querySelector("[data-gs-city-variant-evidence-fixture]")?.remove();
+    state.stagingApplicationsRequestToken = (Number(state.stagingApplicationsRequestToken) || 0) + 1;
+    state.stagingApplications = [];
+    state.stagingApplicationsUserId = "";
+    state.stagingApplicationsLoading = false;
+    state.stagingApplicationsLoaded = false;
+    state.stagingApplicationsError = "";
+    state.stagingReviewRequestToken = (Number(state.stagingReviewRequestToken) || 0) + 1;
+    state.stagingReviewQueue = [];
+    state.stagingReviewUserId = "";
+    state.stagingReviewLoading = false;
+    state.stagingReviewLoaded = false;
+    state.stagingReviewError = "";
+    state.stagingReviewDiagnostic = null;
+    state.stagingReviewBusyId = "";
+    if (legacyStagingEnabled() && hashPath().indexOf("workspace/") === 0) {
+      if (hashPath().indexOf("workspace/ops/verification") === 0) loadStagingReviewQueue(true);
+      else loadStagingApplications(true);
+    }
+    scheduleRender();
+  });
+  window.addEventListener("gramsetu:registration-submitted", function(){
+    state.stagingApplicationsLoaded = false;
+    if (legacyStagingEnabled() && hashPath().indexOf("workspace/") === 0) loadStagingApplications(true);
+  });
+  document.addEventListener("click", function(event){
+    var refresh = event.target.closest("[data-gs-staging-applications-refresh]");
+    if (refresh) {
+      event.preventDefault();
+      refresh.disabled = true;
+      state.stagingApplicationsLoaded = false;
+      loadStagingApplications(true);
+      return;
+    }
+    var reviewerRefresh = event.target.closest("[data-gs-staging-review-refresh]");
+    if (reviewerRefresh) {
+      event.preventDefault();
+      if (state.stagingReviewLoading || reviewerRefresh.getAttribute("aria-disabled") === "true") return;
+      reviewerRefresh.setAttribute("aria-disabled", "true");
+      loadStagingReviewQueue(true);
+    }
+  });
+
+  if(!richCity)initRegistrationInteractions();
 
   document.addEventListener("error", function (event) {
     var image = event.target;
@@ -2812,6 +3461,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
       return;
     }
     var key = btn.getAttribute("data-gs-action");
+    if(richCity&&(/^(cart-|xj-)/.test(key))){event.preventDefault();showToast("संदर्भ से वास्तविक स्टॉक या ऑर्डर नहीं बनता। वर्तमान उपलब्धता देखें।");return;}
     if (key === "cart-add-reference") {
       var addResult = addCustomerCartReference(btn.getAttribute("data-gs-product-id") || "");
       showToast(addResult.message);
@@ -2915,6 +3565,7 @@ function renderRoleDemo(role,sub,district,region,recs) {
         showToast(customerLifecycleFeedback);
         renderWorkspace();
       } else if (key === "xj-reset") {
+        getCrossRoleJourney();
         state.crossRoleJourney = null;
         state.crossRoleJourneyLoaded = true;
         persistCrossRoleJourney();
@@ -2937,7 +3588,34 @@ function renderRoleDemo(role,sub,district,region,recs) {
       if(key==="ws-save-item"){var sel=document.getElementById("gs-customer-save-select"),sku=sel&&sel.value;if(sku&&demo.saved.indexOf(sku)<0)demo.saved.push(sku);roleDemoLog(role,sku||"NONE","SAVED_REFERENCE_PREVIEW");note="Reference wishlist में session-only जोड़ा गया।";}
       else if(key==="ws-remove-item"){demo.saved=demo.saved.filter(function(x){return x!==id;});roleDemoLog(role,id,"REMOVED_FROM_SESSION_WISHLIST");note="Reference wishlist से हटाया गया।";}
       else if(key==="ws-area-save"){var ds=document.querySelector('[data-role-district="'+role+'"]'),chosen=ds?ds.value:selectedDistrict(),scope=ds?ds.closest("[data-gs-mp-scope]"):null,block=scope&&scope.querySelector('[data-gs-mp-child="blocks"]'),subdistrict=scope&&scope.querySelector('[data-gs-mp-child="subdistricts"]');if(role==="customer")demo.area={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="producer")demo.profile={...demo.profile,district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:""};if(role==="seller")demo.serviceArea={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",status:"PREFERENCE_SAVED_IN_SESSION"};if(role==="partner"){var srv=document.getElementById("gs-partner-service"),capacityNode=document.getElementById("gs-partner-capacity");demo.coverage={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",service:srv?srv.value:"COLLECTION_PREVIEW",capacity:capacityNode?capacityNode.value:"INTEREST_ONLY_PREVIEW",status:"REQUEST_PREVIEW_ONLY"};var sharedPartnerJourney=getCrossRoleJourney();if(sharedPartnerJourney){var sharedExecution=ensurePartnerExecution(sharedPartnerJourney);sharedExecution.coverage={district:chosen,block:block?block.value:"",subdistrict:subdistrict?subdistrict.value:"",service:srv?srv.value:"COLLECTION_PREVIEW",capacity:capacityNode?capacityNode.value:"INTEREST_ONLY_PREVIEW",status:"PROPOSED_COVERAGE_ONLY"};addCrossRoleJourneyEvent(sharedPartnerJourney,"PARTNER_WORKSPACE","PARTNER_COVERAGE_PROPOSAL_SAVED","PROPOSED_COVERAGE_ONLY","Proposed scope: "+chosen+"; capability and capacity are unverified; no serviceability or territory assignment.");}}roleDemoLog(role,chosen,"AREA_PREFERENCE_PREVIEW");note="क्षेत्र preference सहेजी गई; serviceability प्रमाणित नहीं।";}
-      else if(key==="ws-support-preview"){var topic=document.getElementById("gs-customer-support-topic"),ref=document.getElementById("gs-customer-support-reference"),ticket={id:"DEMO-SUPPORT-"+String(demo.support.length+1).padStart(3,"0"),topic:topic?topic.value:"General",reference:ref?ref.value:""};demo.support.unshift(ticket);roleDemoLog(role,ticket.id,"SUPPORT_PREVIEW_CREATED");note="Support preview बना; server ticket नहीं।";}
+      else if(key==="ws-support-preview"){
+        var topic=document.getElementById("gs-customer-support-topic");
+        var referenceInput=document.getElementById("gs-customer-support-reference");
+        var supportError=document.getElementById("gs-customer-support-error");
+        if(!topic||!referenceInput||!supportError)return;
+        var reference=referenceInput.value.trim().toUpperCase();
+        if(reference&&!cartProductRecord(reference)){
+          referenceInput.setAttribute("aria-invalid","true");
+          supportError.textContent=state.catalogue?.records?.length
+            ?"उत्पाद संदर्भ नहीं मिला। सही ID लिखें या यह खाना खाली छोड़ें।"
+            :"उत्पाद सूची अभी उपलब्ध नहीं है। बाद में फिर कोशिश करें या यह खाना खाली छोड़ें।";
+          referenceInput.focus();
+          return;
+        }
+        referenceInput.removeAttribute("aria-invalid");
+        supportError.textContent="";
+        if(demo.support.some(entry=>entry.topic===topic.value&&entry.reference===reference)){
+          showToast("इस विषय और संदर्भ का अभ्यास अनुरोध पहले से मौजूद है।");
+          return;
+        }
+        var ticket={id:"DEMO-SUPPORT-"+String(demo.support.length+1).padStart(3,"0"),topic:topic.value,reference:reference};
+        demo.support.unshift(ticket);
+        roleDemoLog(role,ticket.id,"SUPPORT_PREVIEW_CREATED");
+        renderWorkspace();
+        document.querySelector('[data-gs-action="ws-support-preview"]')?.focus();
+        showToast("अभ्यास अनुरोध बन गया। सहायता केंद्र को कोई टिकट नहीं भेजा गया।");
+        return;
+      }
       else if(key==="ws-shared-draft-search"){var searchNode=document.getElementById("gs-producer-source-search");state.producerSourceQuery=String(searchNode&&searchNode.value||"").trim().slice(0,120);state.producerSourceLimit=48;note="पूरा catalogue search किया गया: "+state.producerSourceQuery+".";}else if(key==="ws-shared-draft-search-reset"){state.producerSourceQuery="";state.producerSourceLimit=48;note="पूरा catalogue source picker reset किया गया।";}else if(key==="ws-shared-draft-more"){state.producerSourceLimit=Math.min(240,(Number(state.producerSourceLimit)||48)+48);note="अगले source references दिखाए जा रहे हैं।";}else if(key==="ws-shared-draft-create"){var sourceNode=document.getElementById("gs-producer-source-reference"),sourceId=sourceNode&&sourceNode.value;var sharedDraftCreated=createOrOpenSharedProductDraft(sourceId);note=sharedDraftCreated.message;}
       else if(key==="ws-shared-draft-open"||key==="ws-shared-draft-review-open"){state.activeProductDraftId=btn.getAttribute("data-draft-id")||id;note="Shared draft "+state.activeProductDraftId+" इसी stable ID से खोला गया।";}
       else if(key==="ws-shared-draft-save"){var producerEditor=btn.closest('[data-testid="producer-shared-draft-editor"]'),producerDraftId=producerEditor&&producerEditor.getAttribute("data-draft-id")||btn.getAttribute("data-draft-id")||id;var savedSharedDraft=updateSharedProductDraftFromForm(producerDraftId,producerEditor);note=savedSharedDraft.message;}
@@ -2969,6 +3647,10 @@ function renderRoleDemo(role,sub,district,region,recs) {
         var sharedOpsFeedback = recordSharedOpsDisposition(key);
         renderWorkspace();
         showToast(sharedOpsFeedback);
+        return;
+      }
+      if (key.indexOf("ops-review-") === 0) {
+        runStagingReviewAction(btn,key);
         return;
       }
       var demo = getOpsDemo();
@@ -3069,54 +3751,125 @@ function renderRoleDemo(role,sub,district,region,recs) {
     }
   });
 
-  window.addEventListener("hashchange", scheduleRender);
+  window.addEventListener("hashchange", function () {
+    supportPreviewScopes.delete(document.getElementById("gs-workspace-experience"));
+    scheduleRender();
+  });
   if (root) {
     var observer = new MutationObserver(scheduleRender);
     observer.observe(root, { childList: true });
   }
   Promise.all([
-    fetch("./catalogue-v0.5.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue " + r.status); return r.json(); }).then(function (catalogue) { state.catalogue = catalogue; return catalogue; }),
+    catalogueReady,
     fetch("./image-review-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Image review manifest unavailable:", error); return { assets: [], __unavailable: true }; }),
     fetch("./legacy-hosted-image-manifest.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("legacy image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Legacy image manifest unavailable:", error); return { assets: [], __unavailable: true }; }),
     fetch("./mp-administrative-master-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("MP administrative master " + r.status); return r.json(); }).catch(function (error) { console.warn("MP administrative master unavailable:", error); return null; }),
     fetch("./catalogue-image-index-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("catalogue image index " + r.status); return r.json(); }).catch(function (error) { console.warn("Catalogue image index unavailable:", error); return null; }),
     fetch("./v26-image-candidates.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("V2.6 image candidate manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("V2.6 image candidate manifest unavailable:", error); return null; }),
-    fetch("./product-media-manifest-v1.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("Neon product media manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Neon product media manifest unavailable:", error); return null; })
+    fetch("./product-image-manifest-v2.json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error("Exact-SKU product image manifest " + r.status); return r.json(); }).catch(function (error) { console.warn("Exact-SKU product image manifest unavailable:", error); return null; })
   ]).then(function (data) {
-    state.catalogue = data[0];
+    if (!state.catalogue && data[0]) {
+      state.catalogue = data[0];
+      state.catalogueSource = "STATIC_GITHUB";
+    }
     state.dataWarnings = [];
     if (data[1].__unavailable) state.dataWarnings.push("Image review manifest");
     if (data[2].__unavailable) state.dataWarnings.push("Legacy image archive");
-    if (!data[3]) state.dataWarnings.push("MP administrative master");
+    state.mpMaster = usableMpDirectory(data[3]) ? data[3] : null;
+    if (!state.mpMaster) state.dataWarnings.push("MP administrative master");
     if (!data[4]) state.dataWarnings.push("Catalogue image index");
     if (!data[5]) state.dataWarnings.push("V2.6 candidate manifest");
-    state.mediaManifest = data[6] && data[6].schema_version === "gramsetu-product-media-manifest/1.0" && Array.isArray(data[6].records) ? data[6] : null;
-    if (!state.mediaManifest) state.dataWarnings.push("Neon product media manifest");
+    var productImageManifest = data[6];
+    state.productImageManifest = productImageManifest && productImageManifest.schema_version === "gramsetu-product-image-manifest/2.0" && Array.isArray(productImageManifest.records) ? productImageManifest : null;
+    if (!state.productImageManifest) state.dataWarnings.push("Exact-SKU product image manifest");
+    var imageBySku = Object.create(null);
+    (state.productImageManifest && state.productImageManifest.records || []).forEach(function (record) {
+      var id = record && record.product_id;
+      if (typeof id !== "string" || !id) return;
+      // A conflicting manifest entry must leave the SKU without a selected image.
+      imageBySku[id] = Object.hasOwn(imageBySku, id) ? null : record;
+    });
+    state.productImageBySku = imageBySku;
     state.images = Array.isArray(data[1].assets) ? data[1].assets : [];
     state.legacyImages = Array.isArray(data[2].assets) ? data[2].assets : [];
-    state.mpMaster = data[3] && data[3].schema_version === "gramsetu-mp-administrative-master/1.0" ? data[3] : null;
-    state.catalogueImageIndex = data[4] && data[4].schema_version === "gramsetu-catalogue-image-index/1.0" && data[4].version === "2.7.0" && Array.isArray(data[4].records) ? data[4] : null;
     var v26Data = data[5] && Array.isArray(data[5].assets) ? data[5] : null;
     state.v26Images = v26Data ? v26Data.assets : [];
     state.v26AggregationExceptions = v26Data && Array.isArray(v26Data.aggregation_exceptions) ? v26Data.aggregation_exceptions : [];
-    state.catalogueImageBySku = Object.fromEntries((state.catalogueImageIndex && Array.isArray(state.catalogueImageIndex.records) ? state.catalogueImageIndex.records : []).map(function (x) { return [String(x.id), x]; }));
-    if (state.mediaManifest) state.mediaManifest.records.forEach(function (media) {
-      if (!media || !media.product_id || !media.image || media.image.provenance !== "AI_GENERATED_CONCEPT" || !media.image.url) return;
-      var id = String(media.product_id);
-      var record = state.catalogueImageBySku[id] || { id: id, name: media.product_name || id, name_hi: media.name_hi || media.product_name || id, sources: [] };
-      record.sources = Array.isArray(record.sources) ? record.sources.slice() : [];
-      record.sources.unshift({ kind: "GENERATED_CONCEPT", src: media.image.url, source_sku: id });
-      record.image_type = "NEON_GENERATED_CONCEPT";
-      record.name_hi = media.name_hi || record.name_hi;
-      state.catalogueImageBySku[id] = record;
-    });
     setMpAdministrativeMaster(state.mpMaster);
     state.legacyImageBySku = Object.fromEntries(state.legacyImages.filter(function (x) { return x.catalogue_match; }).map(function (x) { return [x.sku, x]; }));
+    catalogueMetadataReady = true;
+    if (!state.catalogue) showToast("कैटलॉग अभी उपलब्ध नहीं है। सूची के पेज पर फिर कोशिश करें।");
+    maybeLoadCatalogueOverlay();
     scheduleRender();
   }).catch(function (error) {
     console.error("GramSetu experience data:", error);
     showToast("कुछ demo data अभी लोड नहीं हुआ।");
   });
+
+  function maybeLoadCatalogueOverlay() {
+    // The normal public site remains on the static GitHub catalogue. Only the
+    // trusted staging Preview may overlay it with the read-only Neon discovery
+    // projection. Any error or incomplete page set fails back to the static file.
+    if (!catalogueMetadataReady || !state.catalogue || catalogueOverlayStarted || !legacyStagingEnabled()) return;
+    catalogueOverlayStarted = true;
+    listPublicDiscoveryCatalogue().then(function (databaseRows) {
+      var sourceById = new Map((state.catalogue.records || []).map(function (record) {
+        return [String(record.id), record];
+      }));
+      var databaseIds = new Set();
+      var mergedRecords = databaseRows.map(function (databaseRecord) {
+        var id = String(databaseRecord.source_record_id || "");
+        var sourceRecord = sourceById.get(id);
+        if (!id || !sourceRecord || databaseIds.has(id)) {
+          throw new Error("NEON_DISCOVERY_SOURCE_CROSSWALK_MISMATCH");
+        }
+        databaseIds.add(id);
+        var merged = Object.assign({}, sourceRecord, {
+          // Source names, descriptions and their evidence are one editorial
+          // record. The discovery view supplies staging state only.
+          seller_verified: false,
+          listing_status: databaseRecord.listing_state,
+          price_status: databaseRecord.price_state,
+          database_discovery: {
+            state: databaseRecord.product_state,
+            seller_verification: databaseRecord.seller_verification_state,
+            listing: databaseRecord.listing_state,
+            price: databaseRecord.price_state,
+            inventory: databaseRecord.inventory_state,
+            orderability: databaseRecord.orderability_state,
+            media_review: databaseRecord.media_review_state,
+            source_version: databaseRecord.seed_source_version
+          }
+        });
+        return merged;
+      });
+      if (mergedRecords.length !== 1196 || databaseIds.size !== 1196) {
+        throw new Error("NEON_DISCOVERY_SOURCE_SET_INCOMPLETE");
+      }
+      var categoryCounts = Object.create(null);
+      mergedRecords.forEach(function (record) {
+        var group = String(record.category_group || "uncategorised");
+        categoryCounts[group] = (categoryCounts[group] || 0) + 1;
+      });
+      state.catalogue = Object.assign({}, state.catalogue, {
+        record_count: mergedRecords.length,
+        records: mergedRecords,
+        summary: Object.assign({}, state.catalogue.summary || {}, {
+          total_catalogue_records: mergedRecords.length,
+          category_group_counts: categoryCounts,
+          source_of_truth: "NEON_DEVELOPMENT_PUBLIC_DISCOVERY_VIEW",
+          orderable_records: 0
+        })
+      });
+      state.catalogueSource = "NEON_DEV_PUBLIC_DISCOVERY";
+      scheduleRender();
+    }).catch(function (error) {
+      console.warn("Neon discovery overlay unavailable; static catalogue retained:", error);
+      state.catalogueSource = "STATIC_GITHUB_FALLBACK";
+      state.dataWarnings.push("Neon development discovery read unavailable; static catalogue fallback is active.");
+      scheduleRender();
+    });
+  }
   scheduleRender();
 })();
 

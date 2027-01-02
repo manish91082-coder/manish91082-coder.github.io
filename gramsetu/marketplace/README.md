@@ -1,9 +1,29 @@
+## Latest staging execution checkpoint — 18 December 2026
+
+**Tested application SHA:** `dca118a0dc8ade8b480851e499a771b4c2ad6f1c`  
+**PR #47:** OPEN / DRAFT / UNMERGED. Main remains `1839676b3c22fd730c07df63256f8748e64b4bed`.
+
+- Exact-head Browser QA [50235893426](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426): **202 passed, 0 failed** (196 Chromium desktop/mobile + 6 WebKit). Artifact [17200252482](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893426/artifacts/17200252482).
+- Exact-head Image Normalization [50235893302](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302): **SUCCESS**. Artifact [17199941484](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50235893302/artifacts/17199941484).
+- Browser suite includes the role-gated staging reviewer inbox boundary and the Neon public discovery overlay boundary.
+- Vercel exact tested-code deployment `dpl_FBZUm3uYv5ZEmoV1oxb4S5JSq9J4` is READY. Stable branch Preview: https://gramsetu-marketplace-preview-git-gramse-ac415e-manish91082-1603.vercel.app/gramsetu/marketplace/ . SSO remains enabled.
+- Neon development branch `br-fancy-credit-bitdm3xt` has migrations `0001–0010`. The public-safe discovery view exposes 1,196 reference rows and zero orderable rows. Reviewer queue and decisions are server-side role-gated; no real reviewer role is provisioned.
+- Synthetic applicant/reviewer integration tests were completed and cleaned. One existing owner QA `PRODUCER / SUBMITTED` intake remains preserved. No real organisation/profile/listing/price/stock/order was created.
+- Current images remain preview-only: 66 exact-SKU WebPs; 1 separate AI concept; 1,129 products pending; rights-cleared 0; production-eligible 0.
+- TinyFish is prohibited and was not used.
+
+**What this means:** the feature Preview has a real isolated development backend for applicant intake, applicant-owned status, public-safe catalogue discovery and role-gated reviewer workflow. It is not a production commerce launch. Public seller profiles, verified product publication, seller pricing/inventory, checkout, payments, orders, fulfilment and notifications remain gated or not implemented.
+
+**Outstanding release gates:** owner browser verification on the current stable Preview, explicit reviewer authorisation before any live reviewer role is assigned, physical Android/iOS and screen-reader acceptance, Hindi/contrast/focus/task usability, and independent media-rights review. `production_ready=false`.
+
+---
+
 # GramSetu Marketplace Workspace
 
-## Current release checkpoint — 16 December 2026
+## Current release checkpoint — 17 December 2026 (PR #47 staging)
 
 **Live marketplace:** https://manish91082-coder.github.io/gramsetu/marketplace/  
-**Current main SHA:** `2d5dbd50797a4137d782c0c2cc7df3db0086e83f`
+**Current main SHA:** `1839676b3c22fd730c07df63256f8748e64b4bed`
 
 - PR #38 added consent-aware public Producer/Seller directory/detail routes and deterministic role-demo reset isolation.
 - PR #39 expanded the real Pages smoke suite to cover public-profile empty states, local-draft non-disclosure and reset preservation.
@@ -372,3 +392,181 @@ This section supersedes older execution notes that predate the shared journey an
 - Then FE-05 Partner/Delivery + Franchise, FE-06 Operations/Admin, FE-07 route/control matrix, FE-08 accessibility/offline/slow-network and human-condition validation, FE-09 owner acceptance.
 - Five registration journeys; MP LGD 55 districts / 313 blocks / 445 sub-districts; 17 public/dynamic route families. Frontend completion remains unaccepted; `production_ready=false`.
 - Do not start backend/API/database/auth/real KYC/live price/stock/serviceability/orders/payments/refunds/notifications/courier or production AI until FE-G01..FE-G14 are accepted. Preserve `gramsetu/index.html` and V7 image-operations workflows.
+
+
+## Parallel delivery update — 17 December 2026
+
+The historic frontend-first restriction above is superseded only for the new isolated development increment. Frontend image work and the Neon registration backend now proceed in parallel on `gramsetu-parallel-delivery-20261217`; `main` remains unchanged. Neon migrations 0004–0006 are applied only to `marketplace-schema-dev`. The optional registration flow appears only under `?gs_backend=staging` on the exact marketplace route and accepts fictional test data only. The ordinary public experience remains preview-only.
+
+Product cards use `product-image-manifest-v2.json`: 133 exact-SKU source candidates, 1 disclosed AI concept and 1,062 image-pending records. Category/cross-SKU image fallback is disabled for product cards. The intended image output is 720×540 WebP (4:3), but normalized binary outputs and OCR review remain pending. No image has been newly rights-cleared or production-approved. Keep `production_ready=false`.
+
+
+## PR #47 parallel delivery checkpoint — 17 December 2026
+
+Feature branch `gramsetu-parallel-delivery-20261217` passed exact-head browser QA: **182 Chromium desktop/mobile tests + 6 WebKit tests** in run [50059664263](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50059664263). Exact-SKU image normalization/publisher run [50059664118](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50059664118) also passed.
+
+The feature branch contains 66 unique 720×540 WebP exact-SKU staging previews. Manifest: 1,196 catalogue records, 66 exact previews, one AI concept and 1,129 pending. Normalizer: 70 review outputs, 63 automatic rejects/failures and four additional manual holds. No category/cross-SKU fallback. Rights-cleared, production-eligible and main-published counts remain zero.
+
+Neon development migrations 0001–0007 and force-RLS/privilege audit pass; email OTP and fictional registration RPC behavior remain untested. Public registration and production commerce remain disabled. `production_ready=false`.
+
+PR #47 remains draft. Next: sync feature history with main without merging, rerun exact-head CI, complete OTP/RPC behavior tests, owner device/screen-reader/Hindi acceptance and image-rights review.
+
+
+## PR #47 synchronized checkpoint — 17 December 2026
+
+Feature branch `gramsetu-parallel-delivery-20261217` is synchronized with current main `1839676b3c22fd730c07df63256f8748e64b4bed`, has zero commits behind and 55 ahead. Synced merge commit `4b5a68367569ee059001d4fa276ac38be6dfae50`; latest continuity/status checkpoint commit `e6eff6039db4b372370db62960da797cf0f7e552`.
+
+Synced-head browser run [50062702446](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50062702446) passed **182 Chromium desktop/mobile tests + 6 WebKit tests**. Normalizer/publisher run [50062702453](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50062702453) passed.
+
+The contact sheet contains 70 normalized review artifacts, including four manual holds; it is not the approved storefront gallery. The feature branch has 66 unique 720×540 WebP exact-SKU staging previews, one AI concept and 1,129 pending products. The 70 normalized outputs include 63 automatic rejects/failures and four manual holds. Rights-cleared, production-eligible and main-published counts remain zero.
+
+Neon development migrations 0001–0007 and force-RLS/privilege audit pass; OTP and fictional registration RPC behavior remain untested. PR #47 remains draft and unmerged. `production_ready=false`.
+
+Remaining gates: authorized OTP/RPC behavioral tests, physical device/screen-reader/Hindi owner acceptance, source-rights review, and V7 Code Preflight on the exact current main SHA before the fresh bounded V31 10-SKU image-discovery canary. Do not dispatch the historical paused retry trigger or enable production commerce.
+
+
+## Exact application-head checkpoint — 17 December 2026
+
+The latest PR #47 application code head `c276ce059918eeab1673abce6067f5f25b2aabed` passed [browser QA #50064612556](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612556): 182 Chromium desktop/mobile tests and 6 WebKit tests. The image normalization run [#50064612608](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50064612608) also passed.
+
+Current feature-only image state: 1,196 catalogue products; 133 exact-SKU source candidates; 66 unique 720×540 WebP exact-SKU staging previews; 70 total normalization review outputs; 63 automatic rejects/failures; four manual holds; one separate AI concept; 1,129 image-pending products. All 66 previews remain rights-review pending. Rights-cleared, production-eligible and published-to-main counts are zero. No category or cross-SKU fallback is used on product cards.
+
+Neon dev branch migrations 0001–0007 and the live RLS/privilege audit pass. Both registration tables are FORCE-RLS protected; direct authenticated intake writes and anonymous reads/submissions are denied. The email OTP and fictional registration RPC behavioral roundtrips have not run; the tables remain empty. Public registration, KYC, profiles, seller activation, live commerce, payment and fulfilment remain disabled.
+
+PR #47 remains draft and unmerged. Source-browser QA is not deployed-origin QA: the Live Pages workflow has main-push/workflow-dispatch triggers only. Keep `production_ready=false` pending live-origin QA, exact-main V7 preflight, Neon behavioral tests, owner device/screen-reader/Hindi acceptance and image-rights clearance.
+
+
+## Neon dev behavioural check — 17 December 2026
+
+A rollback-only synthetic test on the isolated `marketplace-schema-dev` branch passed: registration RPC submission, idempotency replay, applicant-only visibility, `VERIFIER` access, append/read review event, direct-write denial, anonymous-read denial and review-event UPDATE/DELETE denial. The transaction was fully rolled back and counts returned to zero. This is database behavioural evidence, not email OTP evidence or real-user acceptance. Email OTP still needs an authorised QA mailbox. Production remains disabled and untouched.
+
+
+
+
+
+## 2026-12-17 Neon Auth staging incident: diagnosis and correction
+
+**Observed UI error:** `Failed to retrieve user session` in the staging auth status banner after account creation/login. The screenshot's six-digit OTP is treated as exposed and must not be reused; request a fresh code for the next owner test.
+
+**Root cause:** `backend.js` imported `@neon/neon-js@0.10.3/supabase`. The Supabase compatibility adapter calls Better Auth `signUp.email()` and then insists on immediately retrieving a session. This branch has mandatory email verification, so a newly registered user is not supposed to have a session until the verification step is complete. The adapter converted this expected pending-verification state into `Failed to retrieve user session`. The old `verifyOtp({ type: "email" })` mapping was also the passwordless email-OTP sign-in path, not the signup email-verification API.
+
+**Feature-branch correction committed:**
+- Import the default/native Better Auth client from `https://esm.sh/@neon/neon-js@0.10.3` rather than the `/supabase` subpath.
+- Use `auth.signUp.email({ email, password, name })`; signup success does not require an immediate authenticated session.
+- Use `auth.emailOtp.verifyEmail({ email, otp })` for the sign-up verification code.
+- Use `auth.signIn.email({ email, password })` for password login.
+- Normalize `getSession()` as the native `{ user, session }` object, rather than expecting the Supabase nested session shape.
+- Add a Playwright regression assertion for the native auth adapter, correct OTP verification method and session shape.
+
+**Commits:** implementation `f8b477fe674d91d30c7bd3f4792b6a649cc4a361`; regression test `d962e2ebd3a212657cf4ac13fd29baa91dc4086c`. These are isolated feature-branch commits only. PR #47 remains draft/unmerged and production `main` is unchanged.
+
+**Configuration findings:** Neon Auth's exact stable Vercel origin was already trusted; email/password sign-up and required OTP verification are enabled. The auth endpoint's last-24-hour log query returned no records. Neon uses its shared mail provider (`auth@mail.myneon.app`). The provider's administrative test-email endpoint explicitly rejects the shared provider with `INVALID_EMAIL_PROVIDER_TYPE`; that test endpoint is unsupported and does not establish a mail-delivery failure or prove an OTP reached the mailbox. Actual owner mailbox delivery and browser verification remain pending.
+
+**Verification state:** Neon development branch only; registration tables remain empty (0 intake, 0 review-event rows). Real OTP, login/session restoration and fictional registration submission still require an owner-driven browser test after the Preview serves the patched commit. Never ask for or record the password or OTP. Do not submit real personal, identity, bank or document data. Production Neon remains untouched and `production_ready=false`.
+
+
+## Native Neon Auth fix — regression QA passed; Preview OAuth authorization pending (17 Dec 2026)
+
+- Corrected staging Auth adapter/API in `gramsetu/marketplace/backend.js`: native Neon Better Auth client; `signUp.email`; `emailOtp.verifyEmail`; `signIn.email`; native `{user, session}` parsing. The old Supabase compatibility adapter incorrectly demanded an immediate session while signup email verification was still pending.
+- Added Playwright regression test: `Neon staging Auth uses native Better Auth email-verification semantics`.
+- Exact feature-head browser QA run [50103999294](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999294) completed SUCCESS. Job: Chromium desktop + mobile acceptance. Browser artifact [17140447277](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999294/artifacts/17140447277).
+- Exact feature-head image normalization run [50103999165](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999165) completed SUCCESS. Review artifact [17141305704](https://github.com/manish91082-coder/manish91082-coder.github.io/actions/runs/50103999165/artifacts/17141305704). This remains review-only, not image rights approval.
+- Current branch head: `b99e295bf1e43d49ed00ed8c20b70c66e21db88e`; 91 commits ahead, 0 behind unchanged production `main` `1839676b3c22fd730c07df63256f8748e64b4bed`.
+- The stable Preview alias still points to deployment `dpl_4dTCpQrMmKA2u2Q5qXSULgYAaMRQ` built from old app SHA `91cde54a425ce97bdb19792ced3847d5038a789a`. New API Git deployments fail `git_info_fail` because Vercel's team/account has no GitHub Login Connection / linked project. Attempts did not alter the stable alias.
+- Owner action: open [Vercel Account Authentication Settings](https://vercel.com/account/settings/authentication), sign into the Vercel account owning `gramsetu-qa-preview`, connect GitHub account `manish91082-coder`, complete OAuth consent, and ensure the Vercel GitHub App has access to repository `manish91082-coder/manish91082-coder.github.io`. Do not share tokens, passwords or OTPs in chat.
+- After authorization: create/reuse the Git-linked preview for `gramsetu-parallel-delivery-20261217`, deploy current HEAD as Preview, verify `backend.js` returns the native Auth implementation, then assign the stable QA alias only after smoke tests pass.
+- Neon dev branch remains isolated. Registration intake/review rows = 0. Actual owner OTP/browser login/session restoration and fictional registration E2E remain pending. `main` unchanged; PR #47 draft/unmerged; `production_ready=false`.
+
+
+
+## New Git-connected staging Preview — 17 December 2026
+
+GitHub authorization is now active for Vercel team `manish91082-1603`; Vercel resolves the GitHub namespace `manish91082-coder` and the canonical repository. A separate Git-linked Vercel project `gramsetu-marketplace-preview` (`prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9`) was created. It is isolated from the pre-existing `gramsetu-qa-preview` project and from production Pages/main. The project repository root is preserved so GramSetu remains under `/gramsetu/marketplace/`; a first root-directory misconfiguration that exposed the repository-root Ghost Hunter page was corrected before the owner QA alias was assigned.
+
+Current owner QA alias: https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/
+Producer staging route: https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer
+
+The alias `gramsetu-marketplace-preview-manish91082-1603.vercel.app` is assigned to READY Vercel deployment `dpl_GFcmR8nV2tFryn9CAXLmz5QDCxXT`, built from feature branch `gramsetu-parallel-delivery-20261217`, commit `debe3e7bc2e0c133abb0286a4a4e470b42e1a043`. The deployed Hindi marketplace HTML, `backend.js`, `experience.js`, `styles.css`, product-image manifest and registration schema were independently fetched and returned HTTP 200. Deployed `backend.js` contains native Neon Better Auth APIs (not the Supabase compatibility adapter), the `/gramsetu/marketplace/` path guard, and the exact new staging-origin allowlist.
+
+Neon development branch `br-fancy-credit-bitdm3xt` now includes the exact owner QA origin in Better Auth trusted origins and Data API CORS:
+`https://gramsetu-marketplace-preview-manish91082-1603.vercel.app`.
+Existing GitHub Pages and historical QA origins were retained; no wildcard origin was added.
+
+Exact feature-head browser QA run `50109457010` and image normalizer run `50109456937` are in progress. Prior native-Auth correction run `50103999294` and normalization run `50103999165` both passed. Do not record the newer runs as passed until terminal. Actual owner OTP delivery, sign-in, session restore/sign-out and one fictional registration RPC test are still pending owner browser action.
+
+PR #47 stays DRAFT / UNMERGED. Current main SHA `1839676b3c22fd730c07df63256f8748e64b4bed` remains untouched; current feature branch is 98 commits ahead and 0 behind. No production Pages domain, production Neon branch, public registration, KYC, payments, orders or fulfilment were activated. `production_ready=false`.
+
+
+## Owner staging login and Neon session verification — 17 December 2026
+
+The owner completed password login in the isolated GramSetu Producer staging UI. Browser tab content shows the authenticated-session label and `Staging login सफल।`; this matches the owner screenshot. No password or OTP is stored in project files.
+
+**Independent Neon development-branch read-only verification** (`wild-glitter-21378769` / `br-fancy-credit-bitdm3xt`):
+- Auth user rows: 2 total; verified user rows: 1.
+- Password accounts: 2.
+- Sessions: 2 total; active unexpired sessions: 2; sessions created in the last 30 minutes: 2.
+- Recent sessions associated with verified users: 2; verified users with a recent session: 1.
+- Latest session timestamp: `2026-12-17T17:15:39.467Z`; expiry: `2026-12-24T17:15:39.467Z`.
+- Neon Auth logs query returned 0 records in the selected last-hour window; this is not treated as proof of no auth activity.
+- Registration intake rows: 0; registration review-event rows: 0.
+- Both registration tables have RLS and FORCE RLS enabled.
+- `marketplace.submit_registration(p_application_type text, p_form_schema_version text, p_intake_payload jsonb, p_consent_snapshot jsonb, p_idempotency_key uuid)` exists and is SECURITY DEFINER.
+- Privilege checks: authenticated EXECUTE = true; anonymous EXECUTE = false.
+
+**Interpretation:** Owner-facing login succeeded and Neon contains an active session associated with a verified test user. A deliberate page reload/sign-out/sign-in cycle remains part of final owner acceptance. The registration RPC has been structurally and privilege-checked but has not received a persisted test intake.
+
+**Next owner step:** On the authenticated Producer form at `https://gramsetu-marketplace-preview-manish91082-1603.vercel.app/gramsetu/marketplace/?gs_backend=staging#/apply/producer`, submit exactly one clearly fictional test application using invented non-identifying details and the explicit staging consent. Do not upload files or real personal, identity, bank or address data. This browser submission tests the actual authenticated token, applicant ownership, idempotency key and restricted RPC path. Afterwards verify intake count = 1, applicant-only reads, reviewer permissions and anonymous/direct-write denials.
+
+**Release boundary:** PR #47 stays draft/unmerged. Production `main` and production Neon were not touched. No real seller, listing, public profile, KYC document, payment or order was activated. `production_ready=false`.
+
+
+## Staging registration draft persistence + fictional demo autofill — deployed 17 December 2026
+
+**Owner problem:** Producer form was blank after reload/login although Neon Auth session remained active. Root cause was no draft persistence; the route wizard is re-rendered and its inputs are regenerated.
+
+**Code and safety behavior (feature commit `91f1bc28ea3a029734515fd0063393c38fceeb87`):**
+- Staging-only per-user browser-local draft storage, keyed by exact origin, Neon Auth user ID, application type and product context. 14-day expiry.
+- Saves non-sensitive field values, current step and RPC idempotency key. Restores them after route re-render, reload and after authenticated session refresh.
+- Excludes password, OTP/token, email, phone/mobile/WhatsApp, private address, identity/bank/document and consent values. Auth email is rehydrated from the current Neon session, not written to localStorage. Address field is reset to the fixed non-private staging placeholder.
+- Failed submission keeps draft and idempotency key. Confirmed successful submission clears the draft and records only a local non-sensitive reference receipt to prevent an accidental duplicate.
+- Adds a staging-only Test Data Toolkit with per-step demo fill, all-five-step autofill and clear-draft controls. The script uses obvious `DEMO TEST ONLY` values, never auto-submits, and never checks mandatory consent boxes.
+- Draft restore, account scoping, sensitive-field exclusion, step persistence, demo fill, consent exclusion and clear-draft Playwright test added.
+- User data drafts remain in this browser profile only; no server/Neon/GitHub draft sync.
+
+**Deployment:** Git-linked Vercel Preview project `gramsetu-marketplace-preview` (`prj_ZVmZKHnX6QPj1g39qA25X4LuExZ9`). Deployment `dpl_CSVopxFJU6dNJYWuZmgwv8PsaW3g` is READY from exact feature SHA `91f1bc28ea3a029734515fd0063393c38fceeb87`. Stable owner QA alias `https://gramsetu-marketplace-preview-manish91082-1603.vercel.app` is now assigned to it. Live fetch checks: Hindi Producer staging page HTTP 200; `registrations.js` HTTP 200 and contains draft manager + autofill controls; `experience.css` HTTP 200 and contains draft toolkit styles.
+
+**QA as of checkpoint:** Image normalization run `50120227829` = SUCCESS, review-only. Browser QA run `50120227845` remains IN_PROGRESS at `Run published-site acceptance tests`, with no failure reported as of this checkpoint. Do not report this browser run as green until it reaches a terminal SUCCESS. Deployment-specific smoke checks are complete. Stable alias was assigned despite the still-running browser job so the owner can use the feature; revert it to the previous verified deployment `dpl_GFcmR8nV2tFryn9CAXLmz5QDCxXT` if a concrete regression is found.
+
+**Owner next action:** Hard refresh stable staging URL once (Ctrl+Shift+R), confirm login label, then use `सभी 5 चरण Auto-fill` for an entirely fictional test application. Review all fields, step backwards/forwards as needed (autosave is automatic), manually check all three mandatory consent boxes only after review, and submit once. It is not an approved seller profile or commercial onboarding. Do not enter real phone/address/Aadhaar/PAN/bank details or upload documents.
+
+**Release boundary:** PR #47 remains draft/unmerged. Production `main` and production Neon untouched; `production_ready=false`. No public registration, real KYC, profile/listing, payment, order or fulfilment activated.
+
+
+## Browser QA correction: isolate local draft harness from Neon origin security — 17 December 2026
+
+Browser QA run `50120227845` reported 184 passed and 2 failed. Both failures were the new draft/autofill test on desktop and mobile: the test expected the toolkit panel on local Playwright origin `http://127.0.0.1:4173`, but the application correctly gates the real staging UI to the exact approved Vercel/GitHub origins. The failure is a test-harness origin mismatch, not a runtime failure on the deployed Vercel staging domain.
+
+Correction:
+- Added a separate explicit local-only draft QA mode requiring all three: a Playwright-injected `window.__gsRegistrationDraftTestScope`, loopback hostname (`127.0.0.1` or `localhost`), and exact staging query/path.
+- This mode renders only the client-side draft/demo toolkit. It does not render Neon Auth controls, does not call `getStagingSession`, does not make `isBackendStagingEnabled()` true, and does not enable the registration RPC.
+- Actual backend/auth submission still uses only `isBackendStagingEnabled()` and its exact allow-listed HTTPS origins.
+- Playwright now explicitly asserts `isBackendStagingEnabled() === false` on loopback and verifies no Neon Auth/Data API/SDK network requests occur during draft/autofill tests.
+
+The two failing tests were therefore caught by the intended origin guard. They are being rerun after this test-harness isolation correction. Keep stable owner staging alias on the deployed app only; PR #47 remains draft/unmerged; production main and production Neon remain untouched; `production_ready=false`.
+
+
+## Owner-submitted Producer intake independently verified in Neon — 18 December 2026
+
+Owner screenshot showed staging confirmation reference `865cbc39-0a74-457d-9475-097468697d76`. Read-only verification against Neon project `wild-glitter-21378769`, development branch `marketplace-schema-dev` (`br-fancy-credit-bitdm3xt`), database `neondb` confirmed:
+- Exactly one row exists for that reference: application type `PRODUCER`, status `SUBMITTED`, schema `gramsetu-registration/1.2`.
+- Applicant user FK resolves to an existing Neon Auth user with verified email.
+- Exactly one distinct idempotency key and one intake row; no duplicate record for that idempotency key.
+- All three mandatory server consent flags are true and the retained payload consent fields match the consent snapshot.
+- One audit event exists: `REGISTRATION_SUBMITTED`.
+- No review events, new organisations or seller listings were created by this intake. That is the correct pending-approval boundary.
+- Registration intake and review-event tables have RLS enabled and FORCE RLS. Applicant/reviewer SELECT and scoped policies are present. Anonymous role does not exist on this Neon branch; the submit RPC ACL is only owner + authenticated, and is SECURITY DEFINER.
+- Sensitive contact values were not copied into this continuity file. The record is the user's fictional staging test, not a production registration.
+
+**Current test correction:** browser run `50122644307` had 184 passed and two failures. The new local draft test had omitted the required `representative_role=SELF` selection before trying to advance step 1. This was a test-fixture mistake: the live form correctly blocked navigation because the required role was missing. Added that field to the fixture and expanded matrix coverage to all five application types (producer, seller, partner, delivery, franchise), including demo autofill, required-step progression, step-5 reload restore, no-consent autoaccept, local-only persistence and zero Neon network calls.
+
+Keep live staging application intact. Do not delete or re-submit it. PR #47 stays draft/unmerged; production main and production Neon unchanged; `production_ready=false`.

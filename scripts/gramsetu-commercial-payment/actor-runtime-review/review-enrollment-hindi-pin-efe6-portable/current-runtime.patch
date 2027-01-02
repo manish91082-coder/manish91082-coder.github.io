@@ -1,0 +1,23 @@
+--- a/gramsetu/marketplace/city-commercial-enrollment.js
++++ b/gramsetu/marketplace/city-commercial-enrollment.js
+@@ -9,6 +9,9 @@
+ const titles={BUYER:"खरीदार",PRODUCER:"उत्पादक",SELLER:"विक्रेता",FRANCHISE:"शहर फ़्रेंचाइज़",DISTRIBUTOR:"वितरक",DELIVERY:"डिलीवरी पार्टनर"};
+ const ids=/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
+ const hashes=/^[0-9a-f]{64}$/;
++// Same Hindi keyboard convenience as guest/checkout, without changing the exact PIN.
++// Do not remove spaces, letters, punctuation or a leading zero.
++const canonicalHindiPin=value=>value.replace(/[०-९]/g,d=>String(d.charCodeAt(0)-0x0966));
+ const verbs={
+   read_city_commercial_enrollment_policy:1,read_my_city_commercial_enrollments:1,
+   read_my_city_commercial_actor_activations:1,submit_city_commercial_enrollment:1,
+@@ -128,6 +131,10 @@
+       f.querySelector("[data-terms]").textContent=approved.termsText;
+       f.querySelector("[data-privacy]").textContent=approved.privacyText;
+       body.append(f);
++      // Normalize only Hindi decimal digits before native form pattern validation.
++      // Preserve caret and all other input; invalid PINs remain invalid.
++      const pinField=f.elements.namedItem("pincode");
++      if(pinField){const normalizePin=()=>{const before=pinField.value,after=canonicalHindiPin(before);if(after===before)return;const start=pinField.selectionStart,end=pinField.selectionEnd;pinField.value=after;if(start!==null&&end!==null)pinField.setSelectionRange(start,end);};pinField.addEventListener("input",normalizePin);pinField.addEventListener("change",normalizePin);}
+       f.addEventListener("submit",async event=>{
+         event.preventDefault();if(!f.checkValidity()||busy||!safe(version))return;
+         let payload;try{payload=role==="BUYER"?null:buildPayload(role,f,policy.privacy_version);}catch{status.textContent="सभी जरूरी जानकारी भरें।";return;}

@@ -1,0 +1,13 @@
+--- historical/native-test-session-entry.mjs
++++ current/native-test-session-entry.mjs
+@@ -3,8 +3,8 @@
+  * assets. Actual default export remains closed until reviewed bootstrap exists. */
+ import{createHash,createHmac,createPublicKey,verify,randomBytes}from'node:crypto';
+ import{readFile}from'node:fs/promises';import{resolve}from'node:path';import{pathToFileURL}from'node:url';
+-const SOURCE='24f90fa1c862282dc8ea7815de2285e454f6de0c';
+-const AUTH_PINS=Object.freeze({'neon-auth.mjs':'7d6d8d4a210840fc4ca5d7f7ee53daf89923c8612c4a1d404da44af49de7778e','auth-proxy.mjs':'88ed2fa5519c455642800a6ebf582f7d058d0581b76b67022055ed7e750ab739'});
++const SOURCE='43bc2b3b698447d15c9e02df5b4d678cc2a95f84';
++const AUTH_PINS=Object.freeze({'neon-auth.mjs':'7d6d8d4a210840fc4ca5d7f7ee53daf89923c8612c4a1d404da44af49de7778e','auth-proxy.mjs':'bfc9626c1879fd0a4edac27ba22f1d38cb61defe7af8fcaff991ca2b9ee79f46'});
+ const SHA=/^[a-f0-9]{64}$/,UUID=/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/,BR=/^br-[a-z0-9-]{5,100}$/,SLUG=/^[a-z0-9]{1,20}$/,DB=/^gramsetu_stock_test_[a-f0-9]{12}$/;
+ const HOST_SUFFIX=/^\.compute\.(?:c-[0-9]+\.)?(?:us-east-1|us-east-2|eu-central-1|ap-southeast-1)\.aws\.neon\.tech$/;
+ const need=x=>{if(!x)throw Error('GS_NATIVE_TEST_CLOSED')},hash=x=>createHash('sha256').update(x).digest('hex');

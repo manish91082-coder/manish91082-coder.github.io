@@ -1,0 +1,47 @@
+--- prior/host-binder/rich-reviewed-host-binding.mjs
++++ current/host-binder/rich-reviewed-host-binding.mjs
+@@ -16,7 +16,7 @@
+ const exact=(x,k)=>x&&Object.getPrototypeOf(x)===Object.prototype&&Object.keys(x).length===k.length&&k.every(n=>Object.hasOwn(x,n));
+ const originOk=x=>{try{const u=new URL(x);return u.protocol==='https:'&&u.origin===x&&!u.username&&!u.password}catch{return false}};
+ const utf8=new TextDecoder('utf-8',{fatal:true});
+-const closedResult=()=>Object.freeze({enabled:false,verify:async()=>false,admit:async()=>false,paymentAdmission:async()=>false,approvedTextAdmission:async()=>false});
++const closedResult=()=>Object.freeze({enabled:false,verify:async()=>false,admit:async()=>false,paymentAdmission:async()=>false,approvedTextAdmission:async()=>false,guestCollectionAdmission:async()=>false});
+ const deadline=(ms,max)=>{need(Number.isSafeInteger(ms)&&ms>=1&&ms<=max);return ms};
+ const bound=async(fn,ms=1500,parent)=>{
+  const c=new AbortController();let timer,stop;const abort=()=>{c.abort();stop?.(false)};
+@@ -41,7 +41,7 @@
+ /* Read the exact deterministic archive members, including original closed bytes.
+    The resulting candidate bytes differ only in RICH_CITY_BUILD; legacy, operational,
+    all other flags and closed CSP remain unmodified. This is not a deployable archive. */
+-export async function prepareRichTestArtifact({sourceRoot,readClosedAsset,routeManifestJson,origin,paymentApprovalSha256=null,closedAssetDeadlineMs=10000,opsTextApproval=null}){
++export async function prepareRichTestArtifact({sourceRoot,readClosedAsset,routeManifestJson,origin,paymentApprovalSha256=null,closedAssetDeadlineMs=10000,opsTextApproval=null,collectionApproval=null}){
+  const {signer,bridge}=await checkedModules(sourceRoot);
+  need(originOk(origin)&&typeof routeManifestJson==='string'&&Buffer.byteLength(routeManifestJson)<=65536&&typeof readClosedAsset==='function');
+  deadline(closedAssetDeadlineMs,10000);const reviewedBytes=await bound(async signal=>{
+@@ -57,13 +57,15 @@
+  // Canonical V8 contract validates entire route inventory and rejects broad/unknown routes. No fetch.
+  await bridge.createVillageCityBrowserBridge({config,origin,fetchImpl:()=>{throw Error('unexpected_network')}});
+  const checkedText=opsTextApproval===null?null:await validateRichTextApproval({sourceRoot,config,approval:opsTextApproval});
++ const checkedCollection=collectionApproval===null?null:(()=>{const a=collectionApproval;need(exact(a,['version','mode','sourceSha','origin','routeReviewSha256','uiReviewSha256','route'])&&a.version==='GS_RICH_COLLECTION_UI_V1'&&a.mode==='test'&&a.sourceSha===SOURCE&&a.origin===origin&&SHA.test(a.routeReviewSha256)&&SHA.test(a.uiReviewSha256)&&a.route==='list_city_commercial_pickup_collection_page');return Object.freeze({...a})})();
+  const assets=reviewedBytes;
+  const build=utf8.decode(assets.get('rich-city-build.js'));need((build.match(/^export const RICH_CITY_BUILD=null;$/gm)||[]).length===1);
+  let compiled=build.replace(/^export const RICH_CITY_BUILD=null;$/m,'export const RICH_CITY_BUILD='+JSON.stringify(config)+';');
+  if(checkedText){need((compiled.match(/^export const RICH_CITY_OPS_UI_BUILD=null;$/gm)||[]).length===1);compiled=compiled.replace(/^export const RICH_CITY_OPS_UI_BUILD=null;$/m,'export const RICH_CITY_OPS_UI_BUILD='+JSON.stringify(checkedText)+';');}
++ if(checkedCollection){need((compiled.match(/^export const RICH_CITY_COLLECTION_UI_BUILD=null;$/gm)||[]).length===1);compiled=compiled.replace(/^export const RICH_CITY_COLLECTION_UI_BUILD=null;$/m,'export const RICH_CITY_COLLECTION_UI_BUILD='+JSON.stringify(checkedCollection)+';');}
+  assets.set('rich-city-build.js',Buffer.from(compiled));
+- const manifest={version:'GS_RICH_HOST_TEST_ARTIFACT_V1',mode:'test',sourceSha:SOURCE,origin,closedManifestSha256:CLOSED,routeManifestSha256:config.routeManifestSha256,paymentApprovalSha256,...(checkedText?{approvedTextManifestSha256:checkedText.artifactConfig.manifestSha256}:{}),productionReady:false,deployable:false,files:Object.fromEntries([...assets].map(([n,b])=>[n,hash(b)]))};
+- const result=Object.freeze({manifest:Object.freeze({...manifest,files:Object.freeze(manifest.files)}),manifestSha256:signer.commercialManifestFingerprint(manifest),config,...(checkedText?{opsTextApproval:checkedText}:{}),readAsset:n=>assets.has(n)?Buffer.from(assets.get(n)):null});prepared.add(result);return result;
++ const manifest={version:'GS_RICH_HOST_TEST_ARTIFACT_V1',mode:'test',sourceSha:SOURCE,origin,closedManifestSha256:CLOSED,routeManifestSha256:config.routeManifestSha256,paymentApprovalSha256,...(checkedText?{approvedTextManifestSha256:checkedText.artifactConfig.manifestSha256}:{}),...(checkedCollection?{collectionUiSha256:signer.commercialManifestFingerprint(checkedCollection)}:{}),productionReady:false,deployable:false,files:Object.fromEntries([...assets].map(([n,b])=>[n,hash(b)]))};
++ const result=Object.freeze({manifest:Object.freeze({...manifest,files:Object.freeze(manifest.files)}),manifestSha256:signer.commercialManifestFingerprint(manifest),config,...(checkedText?{opsTextApproval:checkedText}:{}),...(checkedCollection?{collectionApproval:checkedCollection}:{}),readAsset:n=>assets.has(n)?Buffer.from(assets.get(n)):null});prepared.add(result);return result;
+ }
+ function pathFor(lane,n){return ({guest:'/api/gramsetu/rpc/guest/',private:'/api/gramsetu/rpc/private/',operations:'/api/gramsetu/ops/private/',auth:'/api/gramsetu/auth/',payment:'/api/gramsetu/payment/',aftercare:'/api/gramsetu/aftercare/private/',refundStatus:'/api/gramsetu/refund-status/'})[lane]+(lane==='refundStatus'?n.replace('-','/'):n)}
+ /* Runtime receives immutable trusted deployment facts, exact current approval read,
+@@ -100,7 +102,7 @@
+  const validText=req=>{try{const u=new URL(req.url);return u.origin===frozen.origin&&!u.username&&!u.password&&!u.search&&!u.hash&&((req.method==='POST'&&/^\/api\/gramsetu\/ops\/artifacts\/text\/[a-f0-9]{64}$/.test(u.pathname))||(req.method==='GET'&&/^\/gramsetu\/marketplace\/commercial-artifacts\/[a-f0-9]{64}\.txt$/.test(u.pathname)))}catch{return false}};
+ 
+  function validRequest(req){try{const u=new URL(req.url);return req.method==='POST'&&u.origin===frozen.origin&&!u.username&&!u.password&&!u.search&&!u.hash?u.pathname:null}catch{return null}}
+- return Object.freeze({enabled:true,verify:current,admit:async req=>routeSet.has(validRequest(req))&&await current(),approvedTextAdmission:async(req,approvalDigest,artifactDigest)=>textSha!==null&&approvalDigest===textSha&&artifactDigest===frozen.artifactManifestSha256&&validText(req)&&await current(),paymentAdmission:async(req,approvalDigest)=>frozen.paymentApprovalSha256!==null&&approvalDigest===frozen.paymentApprovalSha256&&payments.has(validRequest(req))&&await current()});
++ return Object.freeze({enabled:true,verify:current,admit:async req=>routeSet.has(validRequest(req))&&await current(),approvedTextAdmission:async(req,approvalDigest,artifactDigest)=>textSha!==null&&approvalDigest===textSha&&artifactDigest===frozen.artifactManifestSha256&&validText(req)&&await current(),guestCollectionAdmission:async(req,reviewSha)=>SHA.test(reviewSha||'')&&artifact.collectionApproval?.routeReviewSha256===reviewSha&&manifest.collectionUiSha256===signer.commercialManifestFingerprint(artifact.collectionApproval)&&validRequest(req)==='/api/gramsetu/rpc/guest/list_city_commercial_pickup_collection_page'&&await current(),paymentAdmission:async(req,approvalDigest)=>frozen.paymentApprovalSha256!==null&&approvalDigest===frozen.paymentApprovalSha256&&payments.has(validRequest(req))&&await current()});
+  }catch{return closedResult()}
+ }
+ /* Controlled browser binding using canonical V8 actor/cookie checks and mandatory

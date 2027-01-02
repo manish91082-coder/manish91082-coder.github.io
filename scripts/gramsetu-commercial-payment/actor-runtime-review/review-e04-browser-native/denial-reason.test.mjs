@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createRichShellBinding} from '../rich-shell-binding-v8.mjs';
+const origin='https://fixture.invalid',actor='00000001-1111-4111-8111-111111111111',sourceSha='cb23e980a573659502d0cf682c0fcf4a2587d3f2';
+const op='list_my_city_commercial_catalogue_work',m={version:'GS_VILLAGE_CITY_ROUTE_MANIFEST_V8',mode:'test',origin,sourceSha,audience:'full_synthetic',reviewSha256:'a'.repeat(64),routes:{guest:[],private:[],operations:[op],auth:['session'],payment:[],packet:[],aftercare:[],refundStatus:[]},offerArtifacts:{}};
+const routeManifestJson=JSON.stringify(m),config={enabled:true,rpcMode:'same_origin_village_city_v8',mode:'test',origin,sourceSha,authUrl:origin+'/api/gramsetu/auth',routeManifestJson,routeManifestSha256:createHash('sha256').update(routeManifestJson).digest('hex')};
+const events=[];let denied=0;
+const fetchImpl=async url=>{const session=url.endsWith('/auth/session');if(!session){assert(url.endsWith('/'+op));denied++;}const r=new Response(JSON.stringify(session?{userId:actor,expiresAtMs:Date.now()+60000}:{error:'CLOSED'}),{status:session?200:403,headers:{'content-type':'application/json'}});Object.defineProperty(r,'url',{value:url});return r};
+const shell=await createRichShellBinding({config,origin,fetchImpl,onClearPrivate:reason=>events.push(reason)});
+const v=await shell.bind();assert.equal(v.actor,actor);assert.equal(shell.active().actor,actor);
+await assert.rejects(v.config.callRpc(op,{p_limit:30}));assert.equal(denied,1);assert.equal(events.at(-1),'private_request_denied');assert.equal(shell.active(),null);
+assert.throws(()=>v.config.callRpc(op,{p_limit:30}));assert.equal(denied,1);assert.equal(shell.active(),null);
+console.log('PASS V8 explicit private 403 terminal reason and old-view token invalidation; no auto retry');

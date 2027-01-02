@@ -1,0 +1,66 @@
+name: GramSetu isolated Chromium identity only
+on:
+  pull_request:
+    types: [synchronize]
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: gramsetu-one-attempt-chromium-identity
+  cancel-in-progress: false
+jobs:
+  identity:
+    if: >-
+      github.repository == 'manish91082-coder/manish91082-coder.github.io' &&
+      github.event.pull_request.number == 48 && github.event.pull_request.draft &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.head.ref == 'gramsetu-city-operational-mvp-20261223' &&
+      github.event.before == '9a46c3ee45cb5b6592a308c05c3f97d7cd0445ea' &&
+      github.event.after == github.event.pull_request.head.sha && github.run_attempt == 1
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Check admitted source and dependencies
+        env:
+          EXPECTED: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED"
+          test "$(git show -s --format=%P HEAD)" = 9a46c3ee45cb5b6592a308c05c3f97d7cd0445ea
+          parent=9a46c3ee45cb5b6592a308c05c3f97d7cd0445ea
+          test "$(git rev-parse "$parent^{tree}")" = 8bb5e55588fb97c8c9000b294213e4125c7ac280
+          expected_paths=(.github/workflows/gramsetu-chromium-identity-only.yml scripts/qa/refund-browser-identity-stages/identity.cjs scripts/qa/refund-browser-identity-stages/test.cjs)
+          diff -u <(printf '%s\n' "${expected_paths[@]}") <(git diff --no-renames --name-only "$parent" HEAD | LC_ALL=C sort)
+          for path in "${expected_paths[@]}"; do
+            test "$(git ls-tree HEAD -- "$path" | cut -d" " -f1)" = 100644
+            if git cat-file -e "$parent:$path" 2>/dev/null; then exit 1; fi
+          done
+          echo "0b23c2fcada801db3d9f56f8dc5a15732a7adbcff3895b5ef1524fb8a14502b5  scripts/qa/refund-browser-launch-smoke/SOURCE-PINS" | sha256sum --strict --check
+          sha256sum --strict --check scripts/qa/refund-browser-launch-smoke/SOURCE-PINS
+          echo "ff912e06d30e476aa81db83e9a61123d46d17d1fcfb2908b02f61f22631dc014  .github/workflows/gramsetu-chromium-launch-only.yml" | sha256sum --strict --check
+          echo "47c2029052a1026ad9d2825ef6c2b460c6d8d1b6ba7640b8d3f8cedcc86c8251  scripts/qa/refund-browser-identity-stages/identity.cjs" | sha256sum --strict --check
+          echo "3ffcfc1bdeb2f4508c733b2c249428d761bdc6a781f236a8c65e717ee76f646a  scripts/qa/refund-browser-identity-stages/test.cjs" | sha256sum --strict --check
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12.16'
+          architecture: 'x64'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the historical browser dependencies
+        working-directory: gramsetu/marketplace/e2e
+        run: |
+          set -eu
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm install --no-package-lock --no-audit --no-fund >/dev/null 2>&1 || { echo NODE_SETUP_FAILED; exit 1; }
+          npx --no-install playwright install --with-deps chromium >/dev/null 2>&1 || { echo BROWSER_INSTALL_FAILED; exit 1; }
+          python3 -m venv "$RUNNER_TEMP/gs-launch-smoke" >/dev/null 2>&1 || { echo PYTHON_SETUP_FAILED; exit 1; }
+          "$RUNNER_TEMP/gs-launch-smoke/bin/python" -m pip install --disable-pip-version-check 'playwright==1.62.0' >/dev/null 2>&1 || { echo PYTHON_DEPENDENCY_FAILED; exit 1; }
+      - name: Verify fixed receipt classifications offline
+        run: node --test scripts/qa/refund-browser-identity-stages/test.cjs
+      - name: Emit exactly the measured identity or fixed failure stage
+        run: node scripts/qa/refund-browser-identity-stages/identity.cjs

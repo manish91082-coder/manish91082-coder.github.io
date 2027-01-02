@@ -1,0 +1,665 @@
+{
+  "commit": "7b8e179e8fdbce47b08e1633dc6b1db4e3424154",
+  "files": [
+    {
+      "path": "migrations/0001_marketplace_core.sql",
+      "sha256": "543607a61bf95727dfd12848bc30b2e4dff123067a689a28e060a3299fffb439",
+      "git_blob": "f0a87beadb6441fc23e602a3daa4168ab69f7c8f"
+    },
+    {
+      "path": "migrations/0002_public_listing_release_gates.sql",
+      "sha256": "73e57d17786733218ac0377b2818e58d74de31d4630f65b49eaac1b475fc7c04",
+      "git_blob": "ebc5754e13c7206a71e1adfe5b05aa4f4bb0b762"
+    },
+    {
+      "path": "migrations/0003_migration_ledger.sql",
+      "sha256": "35c6ffd8ae44ebb912e712b3c9c02bfeb67835f1886165173af9eb16bd648a77",
+      "git_blob": "766585bbd9a7262bb6cba114ef51c2d584189a0f"
+    },
+    {
+      "path": "migrations/0004_registration_intake.sql",
+      "sha256": "bd05d9f26be2f3ff1738f8d1f02c05dde4fa9382ec71f6be2c6b283c09e92f6f",
+      "git_blob": "dd69f5aa968ba289cd61dbdeeed5b888734a20e2"
+    },
+    {
+      "path": "migrations/0005_registration_submission_rpc.sql",
+      "sha256": "8ecfefd349f6e668258d84ad36362778c2c293029c595c39419dd2f474fd1df9",
+      "git_blob": "ffc85df712576c577af2b03d8cef75625b69cc6a"
+    },
+    {
+      "path": "migrations/0006_registration_form_allowlist_alignment.sql",
+      "sha256": "693f5d1101ce931597875e97891e2db9645e8018cd72d94a906bed660bd4d61a",
+      "git_blob": "569c8488c19df146e6eb52435853248155cc0bdb"
+    },
+    {
+      "path": "migrations/0007_registration_consent_snapshot_binding.sql",
+      "sha256": "480ee429342c22f22f7d7e43295f1601389bc0043883d3440995fa5f3c6144e7",
+      "git_blob": "dc92ea6f52dab855856c14fd829d231f089b6e28"
+    },
+    {
+      "path": "migrations/0008_public_discovery_catalogue.sql",
+      "sha256": "dcd2709b842dc743c631782e6eee9c7dfe2968901e4d94071866b1c5cd9e9f55",
+      "git_blob": "e75ad81eafe863d489d7dbec0ce8d1bbb7a06931"
+    },
+    {
+      "path": "migrations/0009_reviewer_queue_and_decision_rpc.sql",
+      "sha256": "d5ff53c70860345e236abf30f0d26f52dfdb690aa918b1e83d34dcfd392ab0c9",
+      "git_blob": "be600edfc29b35791c6de46bf604e7e0d36f170f"
+    },
+    {
+      "path": "migrations/0010_rls_auth_identity_helper.sql",
+      "sha256": "49946f6440ef3df0197e1a640806e1fa97ac1b2641aab369445dbc77f2184739",
+      "git_blob": "02123245c496a56918aec49d6003756665bfea7a"
+    },
+    {
+      "path": "proposed/0011_stock_reservations.sql",
+      "sha256": "5f3d1bb2da632c78e2c2dbfded2bf95b13b1ca93f0cc6c93b2e3c1103a9c4227",
+      "git_blob": "f4ea05965ffab270862937553724c186350c28e7"
+    },
+    {
+      "path": "proposed/0012_fulfilment_candidate_selection.sql",
+      "sha256": "aadcbaa9e9128f537bbe37ad923d9ed37fdbbc0edcc134b195ddec9d025468f3",
+      "git_blob": "2e9ba565a2619eaff2368d178f9eca4d8c775401"
+    },
+    {
+      "path": "proposed/0013_atomic_fulfilment_holds.sql",
+      "sha256": "6b778ce093c949d46a68694698e01cb1c0ef43153e610ae2e470466faadc3108",
+      "git_blob": "0df3f9d70c26fe236870c1f78f406b4987aeac37"
+    },
+    {
+      "path": "proposed/0014_sandbox_payment_event_reconciliation.sql",
+      "sha256": "ce7a449f5b2983a263e0d7cff2f5169bf28896adad1760e5d348f34a6dffbf96",
+      "git_blob": "405265e7550777e44df0ca859227c20c3e2a2a7b"
+    },
+    {
+      "path": "proposed/0015_sandbox_capture_journal.sql",
+      "sha256": "ff667bc8063b6cd03bfd03042c03779802dcdae7b1459eff4c92c4a5da6aae48",
+      "git_blob": "d279c890ca166f212e3fa3805c4053763aa7362c"
+    },
+    {
+      "path": "proposed/0016_sandbox_refund_reconciliation.sql",
+      "sha256": "34a1ef8cf65f89ca1c684407b86e54d848efe489dda0a10897d148f66e6f354f",
+      "git_blob": "075d262e25732b07c204d5fec30735cb4ef4fd3d"
+    },
+    {
+      "path": "proposed/0019_return_receipt_quarantine.sql",
+      "sha256": "a67a94b1a31e8095508995ff0e06522cbbdecd9d50af623f73ffd981d21220f2",
+      "git_blob": "55cabea3c4f87dad2918719c04d410803252f25c"
+    },
+    {
+      "path": "proposed/0021_inventory_transfer_custody.sql",
+      "sha256": "b19636ac9804be3edc89b0a63ac151d85f1adeceda775ee1cc5cbf6d26906841",
+      "git_blob": "6b1c9d211a2dc60e8940b32e4deb63b82c3715a0"
+    },
+    {
+      "path": "proposed/0022_assisted_pickup_handover.sql",
+      "sha256": "1396ae772007dce6a78fff53b0c0e881e8906dbbe7ccdfaf18288e4e234afd34",
+      "git_blob": "4d902fde920877a762d0be021f06da004e1e8eaf"
+    },
+    {
+      "path": "proposed/0024_partner_pickup_allocation.sql",
+      "sha256": "8ed2f4c3d93283c180da1af61d31ac22e4b7ecc3eb751816f1ba32453a7f5863",
+      "git_blob": "cb2dd64ddb74138432560459a8ccee70748e94e1"
+    },
+    {
+      "path": "proposed/0025_gaon_saathi_request_eligibility.sql",
+      "sha256": "b3614cfa4ceead3e856099c4fb8f3c7ba86885f542cb4cdb8b22b376da09ee3c",
+      "git_blob": "788710edc65e860eb797fa45e2eef43c626f4000"
+    },
+    {
+      "path": "proposed/0026_gaon_saathi_consented_draft.sql",
+      "sha256": "5fe381924cc809edb740bc1a40f079cc0594994d62e94032d269f3b589c14fff",
+      "git_blob": "674d24d0e2c9345a7c8d2b0c1e71dc37ffe76430"
+    },
+    {
+      "path": "proposed/0032_listing_draft_review.sql",
+      "sha256": "803e24fbc6bf3b4075d9e8a44de9205eccc7fe36149edd87287cac5be3adcffd",
+      "git_blob": "f0e3b0b2d9c1349bc38afec2403354ef2ed9a537"
+    },
+    {
+      "path": "proposed/0033_listing_draft_queue.sql",
+      "sha256": "e2f5e74204dbafb1878b24eff36b02bef7dbf58293c61b734146e648f93b4948",
+      "git_blob": "9c03ab7cd4525363414b7ece7f17ef7f8a7e9d8c"
+    },
+    {
+      "path": "proposed/0034_listing_draft_site_roster.sql",
+      "sha256": "a92ff4563cff3a54da55ef43efc218c406e2ba74b85d3bb7142f794179c403f2",
+      "git_blob": "14a1b6ae55ef4b52cc7ddac659eb652e98ce6c2d"
+    },
+    {
+      "path": "proposed/0035_listing_review_selection.sql",
+      "sha256": "dd2273a5ee99e52d4e5b29c291403d3dc9bcaf6b2ff5e9266b394f7e2bace316",
+      "git_blob": "698a968d7368ad0e1aa18407d4ce9229c0e71337"
+    },
+    {
+      "path": "proposed/0036_listing_correction_selection.sql",
+      "sha256": "a41d6caa5bf9a700693760dd3c8f3dc5c7418f5e6888d2daf28727b09e6b1ee1",
+      "git_blob": "9e27f3765e8b5dd76dee2a611292a4a2b4dde814"
+    },
+    {
+      "path": "proposed/0043_sandbox_pickup_capture_readiness.sql",
+      "sha256": "c7bd4f7bec36220b36dff6b91fd1c1a2e6ba895298412fad908b4f16e440d125",
+      "git_blob": "74096816817c4c707732518747646a832a576d29"
+    },
+    {
+      "path": "proposed/0044_gaon_saathi_checkout_review.sql",
+      "sha256": "e4d0b3db75771d91222bbe46188d1863c83e8cc8ef82cb7a678ea588317f2e18",
+      "git_blob": "f7f86c1a72c5250ba6888d91808ba9ed1e1dccf5"
+    },
+    {
+      "path": "proposed/0045_gaon_saathi_order_draft_handoff.sql",
+      "sha256": "bc3e8cca57c206c42ecbf831a3ab2f765255014dc82c26c87592f57c70d52cbf",
+      "git_blob": "ddbe9b0b502659f13efeae52a1db557683505897"
+    },
+    {
+      "path": "proposed/0046_gaon_saathi_sandbox_order_submission.sql",
+      "sha256": "a639b03dd4b1e4b50b3cea5eed429f1f214dd19a1f4c9640f1dfe7530cb73456",
+      "git_blob": "51b004c01d183bd8206b1b6b44e8628669cdcd82"
+    },
+    {
+      "path": "proposed/0050_franchise_sandbox_pickup_quote.sql",
+      "sha256": "741578dee57b9b8a33d9d4698d1dde4c5d645024bb9241c9c0106ca87009048a",
+      "git_blob": "0637ef4a2d7af0e9ce019e6bb214d89027ade521"
+    },
+    {
+      "path": "proposed/0066_checkout_current_price.sql",
+      "sha256": "ab8ac9a1696398b87bb3afdc3db609742796870606bfd6acbcd491b9b22e973b",
+      "git_blob": "127bed983f9dee92e245b652170a7159c91e6925"
+    },
+    {
+      "path": "proposed/0067_checkout_current_seller_compliance.sql",
+      "sha256": "8b43bbdff3c479304551e09cff1b595d8856e75faaf38ac4661164901eba43b8",
+      "git_blob": "a36db06fa73b740baff685bf0a3207577ef1559a"
+    },
+    {
+      "path": "proposed/0068_franchise_checkout_current_origin.sql",
+      "sha256": "fafd405e7c60faa4ea8b3aedb2010cbe67f193c425b22b7fa8908a8093652cfe",
+      "git_blob": "ea6e4259e38f4b263fa3d8d3c5b28c67604d3110"
+    },
+    {
+      "path": "proposed/0069_pickup_current_product_specification.sql",
+      "sha256": "7c305c303aa8c7724c03ff2a00e6c6e45f5af203faa853b3ca05e7321df0a783",
+      "git_blob": "3112143f0407e9f15dff641404fe95089dc6d2b5"
+    },
+    {
+      "path": "proposed/0048_gaon_saathi_sandbox_lifecycle.sql",
+      "sha256": "8f33278ccc4f10e36e276258c7df1c100ad5ffe7262756ec15f0ee938a180b67",
+      "git_blob": "41bf5023b3a1564417e3998c5c4881495af8748e"
+    },
+    {
+      "path": "proposed/0070_sandbox_payment_aware_stock_expiry.sql",
+      "sha256": "d268cc9e421736b72211e36dc39a6217d35d6c97057c198db4f587197801b461",
+      "git_blob": "56b401193df9f34f7fe28dea2653b16ea09a3caf"
+    },
+    {
+      "path": "proposed/0051_franchise_sandbox_pickup_submission.sql",
+      "sha256": "ff86ad1a6541b0013dd79a9f6d084c822c060fa58a9cb9c29fb7f30ed1022ee9",
+      "git_blob": "ed5d23502b1b89d28b4b722326393822915b5acd"
+    },
+    {
+      "path": "proposed/0053_franchise_sandbox_pickup_lifecycle.sql",
+      "sha256": "43a47b2934f8900450158a0b795ad0db90eb98f45c06989365f5c5a8c5e20b9c",
+      "git_blob": "14ec975f90013ae1cfcb52f2a5cf481c459b40ed"
+    },
+    {
+      "path": "proposed/0087_franchise_reviewed_listing_handoff.sql",
+      "sha256": "ab43430f80237a61620bb9948e74425b5964c8a5f0fa5501cddab97ccebdb229",
+      "git_blob": "2a07092ccb68bb08fdac3619f99d34d52f44854f"
+    },
+    {
+      "path": "proposed/0088_franchise_pickup_work_lookup.sql",
+      "sha256": "fae2ee27f5fe7fd5ee4fc042c9f63007680258714e6b3cb3608758d01253755d",
+      "git_blob": "d78ac181be79aab31b346f95ebf7e7037fe4732a"
+    },
+    {
+      "path": "proposed/0093_franchise_p0_mvp.sql",
+      "sha256": "7e0f0e7489518bbea378273072b21d7d083f96a422a79329ebc485aee5d0b69a",
+      "git_blob": "53d70e929cd47abb880027fbcbf5d3681ff76ac4"
+    },
+    {
+      "path": "proposed/0102_p0_catalogue_packs.sql",
+      "sha256": "8431741a16e3d7a8b3d5115796fc0ef7c5d427a1cdd34269247bcd58f107caa1",
+      "git_blob": "17d3776c542bc14cecda15c476615a5645a58dd7"
+    },
+    {
+      "path": "proposed/0094_franchise_p0_intake_documents.sql",
+      "sha256": "7211041af479c81e4075d40b3a2e4345a1004e69f2aba16158837cc7cdb26fa3",
+      "git_blob": "f5006b676d9108fb9e808d5273e5857be71c806b"
+    },
+    {
+      "path": "proposed/0095_franchise_p0_workspaces.sql",
+      "sha256": "7bff8ac8902547150e7df43bfeda5f7bf0cfb0f440280e83f6e41f7ca1365186",
+      "git_blob": "751965d1df22d73606cc7327a9de9ad78152d5bf"
+    },
+    {
+      "path": "proposed/0054_franchise_sandbox_pickup_returns.sql",
+      "sha256": "545ef95ca01851a01add9859b637258d1fd75e91ff32795a1009176cc5099ad8",
+      "git_blob": "6eaa2c6f8f7e7916833984657d0e8055369f664c"
+    },
+    {
+      "path": "proposed/0055_franchise_sandbox_return_work_queue.sql",
+      "sha256": "b5062a9b578254d07a04591451e906f1726f028973d0679193b19de5803f3652",
+      "git_blob": "c645fb278964b5290a6622b9380ff4fded1d0b12"
+    },
+    {
+      "path": "proposed/0065_public_catalogue_current_price.sql",
+      "sha256": "9d93d7af356830067f60b1537a3a970dcf1f9236f5c25c339224ecd94b7c00aa",
+      "git_blob": "78baef0188b747657f17705291532901a2710937"
+    },
+    {
+      "path": "proposed/0124_city_p0_seller_admission.sql",
+      "sha256": "b0a3af03bddd360d84f2218ee7cbd9cefa59b23b2d6e48d642194ac8ecebc95c",
+      "git_blob": "bb18f1a20975459f3503aabec8db658c3f5be827"
+    },
+    {
+      "path": "proposed/0126_city_p0_seller_admission_workqueue.sql",
+      "sha256": "65987f160efb7bf3fb1b00a40c5e514ac7e2ded92588c20723e853a0f6d0c080",
+      "git_blob": "c3ea05ad874b794a6601c6a91da49349fe853b27"
+    },
+    {
+      "path": "proposed/0127_city_p0_seller_draft_site.sql",
+      "sha256": "d8699ed257901fcf369100fa0e8aaa66db1178baa99694432a64a6a1d3391044",
+      "git_blob": "bad24ca1aab5baa061187a96846aa5022dd192a3"
+    },
+    {
+      "path": "proposed/0128_city_p0_reviewed_variant_draft.sql",
+      "sha256": "265e370fa9ddf571049f8048eeb8563304fbeae6b3ba13d0f564aaedfd44e8ce",
+      "git_blob": "9d638bc29aeff815868bd676ecf721bf2130d8a0"
+    },
+    {
+      "path": "proposed/0129_city_p0_draft_site_workflow.sql",
+      "sha256": "585868b7517f2b60d69e8e7bf0224256bad15b6de3bf947041f776a4f0c45018",
+      "git_blob": "cd58ef46c40c6f54cb33ae17f7bcae9ba1cac2cc"
+    },
+    {
+      "path": "proposed/0130_city_p0_variant_evidence_publication.sql",
+      "sha256": "314c51208600ca63e069ce9c9c5c2409e0c52ab2cbc3b2dedf8e744ab5c9e715",
+      "git_blob": "83fbf6d3904ce8a9e8d6e29c04de1669697d0f1f"
+    },
+    {
+      "path": "proposed/0131_city_p0_inbound_inventory.sql",
+      "sha256": "65dbd98ef10bc949a9fd721afdb3c039060b7b4d46331ce7abdeef1d204424d1",
+      "git_blob": "3251ea3bd889f1515700ba831c21a9ff211b3fdb"
+    },
+    {
+      "path": "proposed/0132_city_p0_variant_workqueue.sql",
+      "sha256": "f128f5aa6849fa95455486d3c43c8392ca7fb9e6e0589184563766b9e1252948",
+      "git_blob": "0478e6823c5043b770254c85d864319554867bf9"
+    },
+    {
+      "path": "proposed/0133_city_p0_variant_evidence_workqueue.sql",
+      "sha256": "8f7891c0b9ec82ecbc3dd02b1e66747796e89b2c7bf088ee2880c74053ceb1f6",
+      "git_blob": "5427b912d681ce373bdcc2695225a1c68e68ecee"
+    },
+    {
+      "path": "proposed/0134_city_p0_inbound_workqueue.sql",
+      "sha256": "5465813710592a9758c8f76b7c23edceeda472579c2a1319c766a7a6d20f4c1d",
+      "git_blob": "2e472805be2182e4c0ef4dfc36920209d72c7993"
+    },
+    {
+      "path": "proposed/0135_city_p0_multi_variant_handoff.sql",
+      "sha256": "bd1726b284b59e3322ffd52dd2c9a1c1014e51569b7dc6be5eaa3d51e3d13855",
+      "git_blob": "863e4c577b4a5bee328c044cc219137df1e810ee"
+    },
+    {
+      "path": "proposed/0136_city_p0_dynamic_operational_catalogue.sql",
+      "sha256": "bcdeac96bb3a46b2cc4cc04ec917cc8586a8496ec311715e6768473743916f95",
+      "git_blob": "5806fdc6c91003d7cd1e27411d4007894b49ef4a"
+    },
+    {
+      "path": "proposed/0137_city_p0_franchise_admission.sql",
+      "sha256": "9107be55fdc9234d626f69d04e7a98dee6420d211fb61476a94db3af6b33fbf7",
+      "git_blob": "e87f919fd4a6998b00d6097a52dfa5f935882ad2"
+    },
+    {
+      "path": "proposed/0138_city_p0_test_payment_statement.sql",
+      "sha256": "e7efda9a2f4ea6cab2c0a936f5bf02de947515d4d9b510c5220538474cef4722",
+      "git_blob": "aa04edf5cc8bef4bf8719cbfcd375f5fc6640bd3"
+    },
+    {
+      "path": "proposed/0139_city_p0_franchise_workqueue.sql",
+      "sha256": "320e2fd50a96b95c6bf1bcbaf8236f0f116bdc742941e93ff5926b9f9191abd3",
+      "git_blob": "cef631022fe8c63653b9b62944eacc47895ea7e5"
+    },
+    {
+      "path": "proposed/0140_city_p0_distributor_pending_admission.sql",
+      "sha256": "76f7fb507f31be28fc173a293eac44971179f970148bae4a2c66ebfd4a10ec9f",
+      "git_blob": "227248edff9a8ec466f13a2c6e078253d260dbce"
+    },
+    {
+      "path": "proposed/0030_inventory_transfer_discrepancies.sql",
+      "sha256": "3cd73b60d51e02b04578f47d4b38d3fa1bf0367ad65d50cb850a825e61c0ee54",
+      "git_blob": "5f881661c4f13b5fcc46b33266af8495fabbb7ea"
+    },
+    {
+      "path": "proposed/0031_inventory_transfer_reconciliation.sql",
+      "sha256": "9782b23abd98381c623013cc2c357b05e99f3d578c06549876700fcf5cd4768f",
+      "git_blob": "a0a2cb5ddac58ef655296355e34f3edcd909396b"
+    },
+    {
+      "path": "proposed/0143_city_commercial_enrollment.sql",
+      "sha256": "63db81dc64157625e0b11dee1b6d7689b2d4beebf2717a542832fcff09b47aba",
+      "git_blob": "2ee01bfe7c0da5d2ceba0f547bb659a959a41bd8"
+    },
+    {
+      "path": "proposed/0144_commercial_payment_bridge.sql",
+      "sha256": "ac245f410bcdbd7416f1ab4430633a5e0b6e2c57bc55a0785af6081efe76db19",
+      "git_blob": "0fe26a48a4fab4093832f176e1dc958ce83010cb"
+    },
+    {
+      "path": "proposed/0145_city_inventory_custody_gateway.sql",
+      "sha256": "870319fb6b850c95835f0f490705f8985742f26298b459a722bdd3048f765db6",
+      "git_blob": "6f9c3c1311e901e9de5ff8ffccdd0dc36ba6b6cb"
+    },
+    {
+      "path": "proposed/0146_city_commercial_actor_activation.sql",
+      "sha256": "3d4e1dbbc2950899244cd99a859046216de92e37535cacd761d74fee0d0b7af1",
+      "git_blob": "9769fadbffcf009c57d682ab8887a1c67eafc6d8"
+    },
+    {
+      "path": "proposed/0147_city_commercial_pickup_lifecycle.sql",
+      "sha256": "e045a6dc3f2f8a35acd68fe760597724eef369ca4655ae09250246bc7ef26162",
+      "git_blob": "ce0972b3eabda984cbff20da54a1a3f8cf6f0e15"
+    },
+    {
+      "path": "proposed/0148_city_commercial_offer_scope.sql",
+      "sha256": "b86ee11f52000358d7ea9a4a09d1ef702eda0336396d5fad289f653ec11066db",
+      "git_blob": "64031a40926ba61a102a2e389a36bcade6039222"
+    },
+    {
+      "path": "proposed/0149_city_commercial_pickup_checkout.sql",
+      "sha256": "38075d3a8486d575989135042761f86b4f1c5dd177f579bada1581d5c702b235",
+      "git_blob": "1da410f30f6207df65a6f014c06f60a7fd8c650b"
+    },
+    {
+      "path": "proposed/0150_city_commercial_pickup_operator_workqueue.sql",
+      "sha256": "ab415fd98552b2e0aa35716dc215a575b5c40e39565ac207706721ae2c8264f6",
+      "git_blob": "a9bf65cf122e3b1cb0bde1989b0a91c70c7b6c93"
+    },
+    {
+      "path": "proposed/0151_commercial_payment_runtime_boundary.sql",
+      "sha256": "793efdef35e6e6214039fe54ab195e01aa6a027599cbee23370f3611fc298367",
+      "git_blob": "0ba90f652c7686c088981f149c4161e25dfb1b0f"
+    },
+    {
+      "path": "proposed/0152_city_commercial_pickup_returns.sql",
+      "sha256": "d96b1124236eefa8d4dcaf3a19da239f847f9eb834131df1a8014c4a805a479d",
+      "git_blob": "559003c46ab1b5f2949e85aea12fad6fba21edd1"
+    },
+    {
+      "path": "proposed/0153_city_commercial_refund_authorization.sql",
+      "sha256": "dabb90b30ded4b72560688d2db9ea1935db2727517985fa131daf9ccdd241021",
+      "git_blob": "fe00f2209b7f56d49a48b33b1394bcc6523fdf4c"
+    },
+    {
+      "path": "proposed/0154_city_commercial_franchise_retail_scope.sql",
+      "sha256": "f2b2b3f398cade058bb26a8c1d3739ca4bf48b9aefd1d33076e6489e383f7c88",
+      "git_blob": "381ddfa9650592c23ac2ccff061066715aad6ddb"
+    },
+    {
+      "path": "proposed/0155_city_commercial_buyer_workflow.sql",
+      "sha256": "f887a6b2c72fbe1a396926b4f21e3669af8b8c9783226e40d3e5a0d5b60f3bf3",
+      "git_blob": "0a953a862dcb40fc90f911b33cb791af14f73c02"
+    },
+    {
+      "path": "proposed/0156_city_commercial_wholesale_title.sql",
+      "sha256": "4c67be6d921a5f771bab27aa9ff317a558c4bb0a7b5218a454fa721b5ce4f64c",
+      "git_blob": "150c79b97a39995e297034cc3c3418f3cdec91ba"
+    },
+    {
+      "path": "proposed/0157_city_commercial_return_workqueue.sql",
+      "sha256": "98c04b3ffc09dc39ff47e7489cee2a2208a782d9fd9b877816417638504d0c54",
+      "git_blob": "646a2c0fe2f0ffd8b679666b13518127ccee1ac0"
+    },
+    {
+      "path": "proposed/0158_commercial_runtime_rate_limits.sql",
+      "sha256": "168cf1e5d9bc641896a29af6748cab0ac735df097c0f42fa2dc05c6d309c1407",
+      "git_blob": "4d6e75d6a986d66e5e1723fea65743c4f3b29e9f"
+    },
+    {
+      "path": "proposed/0159_city_commercial_franchise_owned_retail.sql",
+      "sha256": "eed4255c1ea0625524b85b2daf468daf74d8340b25d4b68c1f22ccde90d54e42",
+      "git_blob": "e52eb4d4d7b15d645f74c9b7e861c900bc1daded"
+    },
+    {
+      "path": "proposed/0027_support_ticket_triage.sql",
+      "sha256": "f1cd9bee6f191668014ab935b7543586499bc8c3fa73c01d1c87ba8c84910a18",
+      "git_blob": "8ff67326fdd8c1918ec16eeb4f391cca53d0e8f7"
+    },
+    {
+      "path": "proposed/0123_city_offline_pos_stock_allotment.sql",
+      "sha256": "32d4b76a87af2e2009f6ec04b300cb59a19df11296f2af0b5593e4b30e78852c",
+      "git_blob": "5a8e15c7745f9953c636891a491667b3e375c03b"
+    },
+    {
+      "path": "proposed/0125_city_pos_terminal_reconciliation.sql",
+      "sha256": "77f34e087f4ac86ecc3f6f22b62b4595f76fe321a9ccb8cf67b41d6eff404091",
+      "git_blob": "95c54249ed410cde8f497f85dc71b44739a5ef8d"
+    },
+    {
+      "path": "proposed/0142_city_pos_test_reconciliation_work.sql",
+      "sha256": "9115f0ccd5bf9367eba9318ed93570fbb7382a6287dc13d8fa31b1ff99481779",
+      "git_blob": "6e6ac16b1fa512cc971834d816c1fd8dee6c8d3e"
+    },
+    {
+      "path": "proposed/0160_city_commercial_pickup_cancellation.sql",
+      "sha256": "3914076bc930dde18865aaa2fd5dd5131505155462a965abb26ddf2229fb4d2f",
+      "git_blob": "e469bfe5f98f944801157d0b759e51a0967a7e15"
+    },
+    {
+      "path": "proposed/0161_city_commercial_catalogue_publication.sql",
+      "sha256": "5279a96d188e1485dde8d00ca0a5bc57b2ff0b9eb5866648af24299e0b0c5430",
+      "git_blob": "b3f16fe070b971a6a84fd72e9df23327e4fe1f3d"
+    },
+    {
+      "path": "proposed/0162_city_commercial_stock_dashboard.sql",
+      "sha256": "e1eaa8edda26c72ed32701f393d89b0da1e4b3e7aaab9852d546a3177be43219",
+      "git_blob": "f2ad0757e2a0de357de8bea2d1d9ae8234705303"
+    },
+    {
+      "path": "proposed/0163_city_commercial_catalogue_authorized_context.sql",
+      "sha256": "a7730b3214a82abc581b24e1de4293f32fda83bf69bd94d4938421118c602864",
+      "git_blob": "4a7dc8b57f05a7688df8eef16721b8a94f8afba5"
+    },
+    {
+      "path": "proposed/0164_city_commercial_cancel_refund_authorization.sql",
+      "sha256": "d37ccf1980398e463e3228db1ee0b07fc0d3d7fe4578b42f24bcae5c8646ddca",
+      "git_blob": "c5987fdcad552206a60fc0164e1a6cb458e14201"
+    },
+    {
+      "path": "proposed/0165_city_commercial_delivery_admission.sql",
+      "sha256": "b24c0b64d6351a6511a783bd7399bb1b805c6ebc5bed65f843188a3be7b74ea5",
+      "git_blob": "937d38fabb185f98bae27c83b6bcee201ea3a12d"
+    },
+    {
+      "path": "proposed/0166_city_commercial_settlement_accounting.sql",
+      "sha256": "fba19b4107860ff11032219217ea7bf98f1f694ac0a6da980dd8fd454e8546a4",
+      "git_blob": "5449d0c0a99074e1affe08e78e4deea8b83d0a6f"
+    },
+    {
+      "path": "proposed/0167_city_commercial_pickup_reauth_runtime.sql",
+      "sha256": "b0aa28a37b7eaf74852cdff2028c0fae3b17dccda0b4c3ad7cd67afef3555408",
+      "git_blob": "d9d1d9c9cf7b15cde0a6bd5088cf4473298e47e1"
+    },
+    {
+      "path": "proposed/0168_city_commercial_home_delivery_quote.sql",
+      "sha256": "258dbae0793a29cc0ad1d2e5fa9f0b514c01156f1d59a2cfd21ef691557298bb",
+      "git_blob": "4a11fe577f2a9b89a3d374c79fc309b71fedceb0"
+    },
+    {
+      "path": "proposed/0169_city_commercial_catalogue_evidence_runtime.sql",
+      "sha256": "0efd04ae5426f56c2adfb92ee66359c44db34d6f6ae8f24f7e1131a014e1a391",
+      "git_blob": "c8989a05ef1199d8ac2d9308170a8cdb054306c9"
+    },
+    {
+      "path": "proposed/0170_city_commercial_settlement_review_packets.sql",
+      "sha256": "1a70bb1f529139af9467686470f408fcab8975ee1f8e21643ddbd87e186df4d9",
+      "git_blob": "70389797ecffc65c9800ae0a9497d4c346485442"
+    },
+    {
+      "path": "proposed/0171_city_commercial_home_reservation_test.sql",
+      "sha256": "2e9ada3f3d58fcf3ce80fffd0195f830ca01d8e5bf05974a4d335b677fd2e548",
+      "git_blob": "e59001bb22f145c624a719cc4c8a868883cc06ad"
+    },
+    {
+      "path": "proposed/0172_city_commercial_home_order_provenance.sql",
+      "sha256": "4d7616c40b171683981cc9d542f49d3f10ce06986ee26210ca82d96089c738c5",
+      "git_blob": "d93123fd7222732d2d25b94ce08f3ffd91d9a248"
+    },
+    {
+      "path": "proposed/0173_city_commercial_pickup_batch.sql",
+      "sha256": "8ae94869a9993a5a36458d315f3be9366297567e5e1753df9a2c4a2a7409a7c1",
+      "git_blob": "064a2862e6603fb864a8b5b1f9503d396adff0c9"
+    },
+    {
+      "path": "proposed/0174_city_commercial_home_payment_adapter.sql",
+      "sha256": "e2c2fb7fefbb64bcedab233c4f6908fa8390e0fb33f3117b04035bd65aec024f",
+      "git_blob": "ef6f3e57a32da9c938ddde8bcc6e598f3189ac7f"
+    },
+    {
+      "path": "proposed/0175_city_commercial_home_fulfilment_test.sql",
+      "sha256": "09c95016ef93ea40b9b5af6e35cd2527332ce7aac187eda1221b0614cccc23bc",
+      "git_blob": "4a6436bdbfde3b3b09b9e2b920441a8d2fa0c81e"
+    },
+    {
+      "path": "proposed/0176_city_commercial_public_media.sql",
+      "sha256": "391082498e39c4e2688a0c8db704e21e9e76fe34e0f04f9a9d149917bbd1ce52",
+      "git_blob": "8596a511046eb198a09745254e0734c1e513d661"
+    },
+    {
+      "path": "proposed/0177_city_commercial_home_ui_readback.sql",
+      "sha256": "9e3c189d88ff68a9067f753d2514bb9bd46988d4dc51a9d35b874fcac8d1cda1",
+      "git_blob": "f46e42655ede9f7c6699b549e85747c60b30932e"
+    },
+    {
+      "path": "proposed/0178_city_commercial_home_settlement.sql",
+      "sha256": "a9a768fc0628662ee7627884bc9772964d526d1dc91a0b8be18fe5237bd95d19",
+      "git_blob": "4a43035083bf7d0085136f02cfc3595e90ac4491"
+    },
+    {
+      "path": "proposed/0179_city_commercial_support.sql",
+      "sha256": "74cd5182df015d2e025d2a6e152c0eabab95eacb9059a7e6d659f6d0b41f51f2",
+      "git_blob": "cb975daeaa76b5689a99d84eb209379b068ce279"
+    },
+    {
+      "path": "proposed/0180_city_commercial_home_return_refund.sql",
+      "sha256": "c6137b7d5f24d965a2ac44873ccf059f23b3563d07ea9eacb4ebdfa01247f8d9",
+      "git_blob": "f7124d45e7be6060e03fe960722fa34c3a340729"
+    },
+    {
+      "path": "proposed/0181_city_commercial_title_pos_test.sql",
+      "sha256": "52af7549c91a089a959fa6cb9be3fc80bf224165dcc7b8e617e0bb0d790680c2",
+      "git_blob": "f5b76797f42e930336a6918a6261b6ec2402034e"
+    },
+    {
+      "path": "proposed/0182_city_commercial_membership_documents.sql",
+      "sha256": "4e16ed0d524a56d30f3ff1bd1bb541f4a954e87cd6e26fb4d2b330d189a76b64",
+      "git_blob": "1dbc22f85820290df2fdd86e9463ce61791aa2f1"
+    },
+    {
+      "path": "proposed/0183_city_commercial_center_cash_test.sql",
+      "sha256": "6f2e5d98a13af09a001bce4fc6c53155f69d0ae71dc91b9504735763d26e6c11",
+      "git_blob": "3fa764df1652b06dbd89c957d0fa37c581a4cb7e"
+    },
+    {
+      "path": "proposed/0184_city_commercial_private_evidence_intake.sql",
+      "sha256": "75aca00dc2be3fd75dc32106d80a80b51242332f991a251ed8f775afef2688e1",
+      "git_blob": "823d2198c321b682406cd85a1313367059acab13"
+    },
+    {
+      "path": "proposed/0185_city_commercial_home_return_review_packets.sql",
+      "sha256": "b3bb74f3a2c8d56ae57429a0771e741df18077322c9e3698382c5f4539807460",
+      "git_blob": "22d4913083b46612a285a61d82585f48162acb8e"
+    },
+    {
+      "path": "proposed/0186_city_commercial_center_cash_ui_packets.sql",
+      "sha256": "5a8f89486cecab8bcad72cf95e9e3b9184e1c91302a5b191e9211897c07c39a1",
+      "git_blob": "1fa446c839f610df25f67547bf2e6e33ad35332c"
+    },
+    {
+      "path": "proposed/0187_city_commercial_private_evidence_rate.sql",
+      "sha256": "7c0c21abaf54bfca14720c9bda59d9bc304cd48cfbb9eb8777100f4c1c170b85",
+      "git_blob": "25034b3d70e19dbf75e702da4276828bd9074bd1"
+    },
+    {
+      "path": "proposed/0188_city_commercial_ops_health.sql",
+      "sha256": "b86d1d32fd652a6a2bf2e23a8de9adeb169b6b3d859bb0051a9a41fd1de46441",
+      "git_blob": "adcfa917b00a485fc05c4964009c7005be765f79"
+    },
+    {
+      "path": "proposed/0190_city_commercial_center_cash_release_contract.sql",
+      "sha256": "c356665b08bff119ba1393c3f772267f9849dea3d6d69766e51ae2c95e3dc6cd",
+      "git_blob": "9197bbc37ba52af8a31957b9a326e18ee08b38d2"
+    },
+    {
+      "path": "proposed/0191_city_commercial_home_release_contract.sql",
+      "sha256": "620446f2d91625564bbfe9df91397b63f5ddb5d7a9c0f1647ec334af38e7b2ca",
+      "git_blob": "72215a2765ff193addab3600c8758e15b60cdafa"
+    },
+    {
+      "path": "proposed/0192_city_commercial_public_disclosure.sql",
+      "sha256": "0352fbb9cc980e64a24ebc660d7b1d16af2844aee2502f66b30ce48ce2d136af",
+      "git_blob": "e4122d29320d3dd8627d68e1bc9b8a2da4742d4e"
+    },
+    {
+      "path": "proposed/0193_city_commercial_live_launch_gate.sql",
+      "sha256": "25cae88fca01039f48319bbf89ab2f5ac0ff17385de9da1d452ec26ad52c2c34",
+      "git_blob": "b7303463654a47c6c93a538e6427378bb2358e85"
+    },
+    {
+      "path": "proposed/0194_city_commercial_live_existing_payment_gate.sql",
+      "sha256": "fede53dae2a30818bf26638c68d8e61907cc65348a22de25d3fdd2f9921abea3",
+      "git_blob": "8de46c957943d2e1dbbf9a44b32f587f29158b3a"
+    },
+    {
+      "path": "proposed/0195_city_commercial_customer_receipts.sql",
+      "sha256": "aa9a03c8b3ffa9aad6138bbf679b6ed279e87eaba7afdcbc83696f17ad439823",
+      "git_blob": "c6587344c3d3b169b903f672f69923c96e5ee359"
+    },
+    {
+      "path": "proposed/0196_city_commercial_enrollment_review_workqueue.sql",
+      "sha256": "154b098417a4172dbb86e57f5d1ec2edf134d9c942f29977391803a70aeb9193",
+      "git_blob": "0235d1c0685629812ba456f45556136ddb3cf32b"
+    },
+    {
+      "path": "proposed/0197_city_commercial_pickup_aftercare_recovery.sql",
+      "sha256": "a0dcc35cbb79f116b7296598ed26dea80b7281ab9beb9563fad54e6503f2dfb4",
+      "git_blob": "319d9bb79e1a9f86ef12a67a372939181d924019"
+    },
+    {
+      "path": "proposed/0198_city_commercial_live_pickup_action_packets.sql",
+      "sha256": "2e75fed6da6414fe83da8d89b561c91fde33981ad8238952477e8c7695acc84f",
+      "git_blob": "797271b7910694bf353c14e9a2766406429ab39b"
+    },
+    {
+      "path": "proposed/0199_city_commercial_live_receipt_readback.sql",
+      "sha256": "9969d95cc71cfb57360b5b00498ca80998dbd154592c3f282a89fd1d1cb04780",
+      "git_blob": "e1ab012a313da3d63c228974b4af7e42a0675fd8"
+    },
+    {
+      "path": "proposed/0200_city_commercial_fiscal_qa_contract.sql",
+      "sha256": "d4555b15ddf7bd013433a13bed616060a0a9bb7d5bad188ff79a02cd42825035",
+      "git_blob": "bda81bbe348413c29d2cbb0de5c59c8cbf4ca32e"
+    },
+    {
+      "path": "proposed/0201_city_commercial_owner_aftercare_read.sql",
+      "sha256": "d8c324b3ca891e1016f062ecb788fd6a5a02c3773861af5aea52a3564e9419ed",
+      "git_blob": "707e92e0289d49bb3c75bb15bfd8e91c161ac079"
+    },
+    {
+      "path": "proposed/0202_city_commercial_external_fiscal_admission.sql",
+      "sha256": "d26e633e67b08666a85b340cb5578758824e521f5266decc35bdbb574adf070a",
+      "git_blob": "5779e4b5e3ea7f0ba8198df975e55429ab3690cb"
+    },
+    {
+      "path": "proposed/0203_city_commercial_collection_browse.sql",
+      "sha256": "64d94de51ad96a34433e0080cb2941f9113e43ee0ab4743987904f27b4922605",
+      "git_blob": "8ac568913097250c7386a7da99435c4278981f06"
+    },
+    {
+      "path": "proposed/0204_city_commercial_membership_request_binding.sql",
+      "sha256": "557256bdc966bec14ef726c840d7b633d9f315d37d00e85c98a45d2407d27939",
+      "git_blob": "40437a7b392c4a86c6eeb208b59b57f03992b2a1"
+    }
+  ]
+}

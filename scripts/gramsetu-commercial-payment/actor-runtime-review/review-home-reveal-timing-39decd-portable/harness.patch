@@ -1,0 +1,78 @@
+--- a/scripts/gramsetu-commercial-payment/actor-runtime-review/review-0255/browser-home.mjs
++++ b/scripts/gramsetu-commercial-payment/actor-runtime-review/review-0255/browser-home.mjs
+@@ -15,6 +15,7 @@
+ delete process.env.DEBUG;delete process.env.PWDEBUG;
+ const browser=await chromium.launch({headless:true,executablePath:process.env.GRAMSETU_TEST_CHROMIUM_EXECUTABLE});
+ const origin='https://gramsetu-home-fixture.invalid';
++const exactUuid=x=>typeof x==='string'&&/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(x);
+ const closed=process.env.GS_CLOSED_ROOT,hash=x=>createHash('sha256').update(x).digest('hex');
+ const rawManifest=await readFile(join(closed,'review-manifest.json'));assert.equal(hash(rawManifest),'1a7b80764dc362d9cb1092e5f133789106aa865fd9ca69f0989e09b6483c7f7f');
+ const inventory=JSON.parse(rawManifest),baseAssets=new Map();
+@@ -45,7 +46,7 @@
+   if(stage.order){order??=stage.order;assert.equal(order,stage.order);}
+   if(roles[role])assert.equal(roles[role],actor);else roles[role]=actor;
+   page=await browser.newPage({viewport:{width:role==='BUYER'?1440:390,height:900},serviceWorkers:'block'});
+-  const calls=[],errors=[];let cap=null,writeEnabled=false;const buyerStage=action==='CHECKOUT',viewPath=buyerStage?'/workspace/customer/orders':role==='SELLER'?'/workspace/seller/orders':'/workspace/delivery/deliveries';page.on('pageerror',e=>{errors.push('PAGE_ERROR');console.error('PAGE_ERROR',e.name,String(e.message).slice(0,200))});
++  const calls=[],errors=[];let cap=null,writeEnabled=false,submittedOrder=null,revealGate=null;const buyerStage=action==='CHECKOUT',viewPath=buyerStage?'/workspace/customer/orders':role==='SELLER'?'/workspace/seller/orders':'/workspace/delivery/deliveries';page.on('pageerror',e=>{errors.push('PAGE_ERROR');console.error('PAGE_ERROR',e.name,String(e.message).slice(0,200))});
+   const method={ACCEPT:'accept_city_commercial_home_order',PACK:'pack_city_commercial_home',OFFER:'offer_city_commercial_home_dispatch',RECEIVE:'accept_city_commercial_home_custody',HANDOVER:'handover_city_commercial_home'};
+   await page.route('**/*',async route=>{
+    const q=route.request(),u=new URL(q.url());if(u.origin!==origin)return route.abort();
+@@ -57,7 +58,12 @@
+      if(n==='rich-city-build.js')b=Buffer.from(b.toString().replace('export const RICH_CITY_BUILD=null;','export const RICH_CITY_BUILD='+JSON.stringify(cfg)+';').replace('export const RICH_CITY_HOME_BUYER_WRITE_UI_BUILD=null;','export const RICH_CITY_HOME_BUYER_WRITE_UI_BUILD='+JSON.stringify(writeEnabled&&buyerStage?approval:null)+';').replace('export const RICH_CITY_HOME_STAFF_WRITE_UI_BUILD=null;','export const RICH_CITY_HOME_STAFF_WRITE_UI_BUILD='+JSON.stringify(writeEnabled&&!buyerStage?staffApproval:null)+';'));
+      return route.fulfill({contentType:contentType(n),body:b});
+     }
+-    if(u.pathname==='/api/gramsetu/auth/session'&&q.method()==='POST')return json({userId:actor,expiresAtMs:Date.now()+120000});
++    if(u.pathname==='/api/gramsetu/auth/session'&&q.method()==='POST'){
++     // TEST-only barrier: same current actor, but do not return the session
++     // result until the browser confirms the proof is still absent.
++     const g=revealGate;if(g&&!g.used){g.used=true;g.entered();await g.release;}
++     return json({userId:actor,expiresAtMs:Date.now()+120000});
++    }
+     if(u.pathname.startsWith('/api/gramsetu/local-test/home-'+(buyerStage?'buyer':'staff')+'/')&&q.method()==='POST'){
+      const op=u.pathname.split('/').at(-1),body=q.postDataJSON();console.log('HOME request '+op);assert.equal(q.headers()['x-gramsetu-expected-actor'],actor);
+      if(op==='AUTHORIZE'){
+@@ -67,7 +73,7 @@
+      }
+      assert.deepEqual(body.cap,cap);assert(Date.now()<JSON.parse(cap.payload).expiresAtMs);
+      const name={WORK:'list_my_city_commercial_home_work',ADDRESSES:'list_my_city_commercial_home_address_reviews',OPTIONS:'list_my_city_commercial_home_checkout_options',QUOTE:'read_my_city_commercial_home_quote',SUBMIT:'submit_my_city_commercial_home_checkout',ACCEPT:'accept_city_commercial_home_order',PACK:'pack_city_commercial_home',OFFER:'offer_city_commercial_home_dispatch',RECEIVE:'accept_city_commercial_home_custody',DESTINATION:'read_my_city_commercial_home_destination',HANDOVER:'handover_city_commercial_home'}[op];
+-     assert(name&&!busy);busy=true;try{calls.push(name);proc.stdin.write(JSON.stringify({actor,name,args:body.args})+'\n');const v=await line();assert(Object.hasOwn(v,'value'));return await json(v.value);}finally{busy=false;}
++     assert(name&&!busy);busy=true;try{calls.push(name);proc.stdin.write(JSON.stringify({actor,name,args:body.args})+'\n');const v=await line();assert(Object.hasOwn(v,'value'));if(buyerStage&&op==='SUBMIT'){assert.equal(submittedOrder,null);assert(exactUuid(v.value));submittedOrder=v.value;}return await json(v.value);}finally{busy=false;}
+     }
+     return route.fulfill({status:403});
+    }
+@@ -88,10 +94,31 @@
+    assert.equal(calls.filter(x=>x==='submit_my_city_commercial_home_checkout').length,0);
+    await page.getByLabel(/मैं इस पते, समय, मात्रा और कुल भाव/).check();
+    await b.click();await page.getByText(/टेस्ट ऑर्डर सर्वर पर दर्ज हुआ/).waitFor();
+-   await page.getByRole('button',{name:'अपना एक बार उपयोग वाला प्रमाण देखें'}).click();
+-   const p=await panel.evaluate(el=>({raw:[...el.querySelectorAll('p')].map(x=>x.textContent.trim()).find(x=>/^[a-f0-9]{64}$/.test(x)),order:[...el.querySelectorAll('dd')].map(x=>x.textContent.trim()).find(x=>/^[0-9a-f-]{36}$/.test(x))}));
+-   assert(p&&/^[a-f0-9]{64}$/.test(p.raw)&&/^[a-f0-9-]{36}$/.test(p.order));
+-   order=p.order;raw=p.raw;await page.getByRole('button',{name:'अपना एक बार उपयोग वाला प्रमाण देखें'}).click();await page.waitForFunction(secret=>!document.querySelector('[data-rich-home-buyer-write-test=true]')?.textContent.includes(secret),raw);
++   assert(exactUuid(submittedOrder));
++   // Exact authoritative native submit ID, never a first arbitrary UUID.
++   const card=panel.locator('article').filter({has:page.locator('dd').filter({hasText:new RegExp('^'+submittedOrder+'$')})});
++   await card.waitFor({state:'visible',timeout:20000});assert.equal(await card.count(),1);
++   const cardOrder=await card.evaluate(el=>Array.from(el.querySelectorAll('dt')).filter(x=>x.textContent.trim()==='ऑर्डर').map(x=>x.nextElementSibling?.textContent.trim()));
++   assert.deepEqual(cardOrder,[submittedOrder]);
++   const reveal=card.getByRole('button',{name:'अपना एक बार उपयोग वाला प्रमाण देखें',exact:true}),proof=card.locator('p').filter({hasText:/^[a-f0-9]{64}$/});
++   assert.equal(await reveal.count(),1);assert.equal(await proof.count(),0);
++   // Actual onclick awaits verify(actor). Browser click resolves before async
++   // handlers do. Deterministic session barrier proves old immediate scan races.
++   await page.waitForLoadState('networkidle');
++   let enter,release,timer;
++   const started=new Promise(r=>{enter=r}),released=new Promise(r=>{release=r});
++   revealGate={used:false,entered:enter,release:released};
++   try{
++    await reveal.click();
++    await Promise.race([started,new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('HOME reveal session verification not observed')),10000);})]);
++    assert.equal(await proof.count(),0);
++   }finally{clearTimeout(timer);release();revealGate=null;}
++   await proof.waitFor({state:'visible',timeout:20000});assert.equal(await proof.count(),1);
++   order=submittedOrder;raw=(await proof.textContent()).trim();
++   assert(/^[a-f0-9]{64}$/.test(raw)&&exactUuid(order));
++   await reveal.click();await proof.waitFor({state:'hidden',timeout:20000});
++   await page.waitForFunction(secret=>!document.querySelector('[data-rich-home-buyer-write-test=true]')?.textContent.includes(secret),raw);
++   console.log('PASS bounded exact submitted order proof reveal after current-session verification; hidden before and after');
+    console.log('PASS actual candidate rich shell buyer HOME ordinary route with independently signed capability and scoped native lane');
+    proc.stdin.write(JSON.stringify({actor,name:'fixture-proof-handover',args:{order,raw}})+'\n');
+    assert((await line()).value.testOnly);assert.equal(calls.filter(x=>x==='submit_my_city_commercial_home_checkout').length,1);

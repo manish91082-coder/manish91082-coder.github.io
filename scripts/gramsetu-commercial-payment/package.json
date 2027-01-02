@@ -1,0 +1,11 @@
+{
+  "name": "gramsetu-commercial-private-cloudflare-worker",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "1.2.0"
+  }
+}

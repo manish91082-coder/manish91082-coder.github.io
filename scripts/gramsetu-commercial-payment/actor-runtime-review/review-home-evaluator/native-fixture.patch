@@ -1,0 +1,17 @@
+--- review-0247/gramsetu_city_commercial_home_fulfilment_test.py
++++ review-0247/gramsetu_city_commercial_home_fulfilment_test.py
+@@ -92,6 +92,14 @@
+                     assert row.get('recovery_status')==(state if fixed else None)
+                 assert queue_row(other,'COURIER') is None;assert queue_row(other,'BUYER') is None
+                 trusted();assert finance_snapshot()==initial_snapshot
++                if fixed:
++                    import sys
++                    from pathlib import Path
++                    sys.path.insert(0,str(Path(__file__).resolve().parent.parent/'review-home-evaluator'))
++                    from evaluate_native import exercise_typed_home
++                    exercise_typed_home(db,o,[(buyer,'BUYER'),(seller,'SELLER'),(courier,'COURIER')],state)
++                    trusted();assert finance_snapshot()==initial_snapshot
++
+             actor(courier);rq=uuid4();assert one(recovery,valid,rq)['operation']=='FAILED_ATTEMPT'
+             assert one(recovery,valid,rq)['replayed'] is True
+             verify_recovery('FAILED_HELD')

@@ -1,0 +1,58 @@
+benchmark_id,source_phase,source_feature,approved_overlap_ids,classification,acceptance_status
+A01,P0,"जगह का प्रामाणिक चयन, विस्तार",07 09 55,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+A02,P0,"मात्रा और वर्तनी समझने वाली खोज, नया",,SAFE_TRIAL_ONLY,NOT_VERIFIED_AS_COMPLETE
+A03,P0,"उत्पाद तथ्य कार्ड और प्रति इकाई तुलना, विस्तार",34,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+A04,P0,"अधिकतम तीन उत्पादों की एक जैसी तुलना, नया",,SAFE_TRIAL_ONLY,NOT_VERIFIED_AS_COMPLETE
+A05,P0,"सामान्य/आसान मोड, विस्तार",01 05 107,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+A06,P0,"संदर्भ वाला “पूछें/सुनें”, विस्तार",63 106,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+A07,P0,"सत्यापित स्थान और तैयार स्टॉक के आधार पर खरीद संकेत, विस्तार",09 27 55,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+A08,P0,"वास्तविक फोटो / उदाहरण चित्र नीति, विस्तार",108,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+A09,P1,"मिलते रंग/कारीगरी की फोटो खोज, नया",,LATER_OR_EXPLICIT_REVIEW,NOT_VERIFIED_AS_COMPLETE
+A10,P1,"खरीदार की सूची की फ़ोटो से ड्राफ्ट, नया",,LATER_OR_EXPLICIT_REVIEW,NOT_VERIFIED_AS_COMPLETE
+A11,P1,"जाँचे रिव्यू का वेरिएंट-वार सार, नया",54,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+A12,P1,"छोटी कारीगर कहानी/काम का वीडियो, नया",,LATER_OR_EXPLICIT_REVIEW,NOT_VERIFIED_AS_COMPLETE
+A13,P0,"जाँचा पोषण, एलर्जी और सामान्य मील प्लान, विस्तार",19 20 35,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+A14,P1,"उपयोगी स्थान और उत्पाद/कहानी पेज, विस्तार",25 26,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B01,P0,"अलग ऑफ़र हब और चालू ऑफ़र का सही placement, विस्तार",84,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B02,P0,"ग्राहक खुद ऑफ़र लगाए, विस्तार",110,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B03,P0,"नियम-आधारित ऑफ़र पत्र, विस्तार",77 83 84,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B04,P0,"सामान्य खोज से अलग नई स्थानीय खोज, विस्तार",65 109,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B05,P0,"तैयार और editable बॉक्स; component stock, विस्तार",27 73 76 82,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B06,P1,"मौके पर 3 बॉक्स तक: बजट, जल्दी, स्थानीय, विस्तार",74 82,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B07,P0,"अलर्ट केवल माँगा हुआ और आपकी चुनी निजी सूचना, विस्तार",72 99 112,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B08,P1,"अपने चैनलों के लिए तथ्य-आधारित कंटेंट ड्राफ्ट, विस्तार",70 71,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B09,P1,"त्योहार readiness: स्टॉक × पैकिंग × स्लॉट, नया",83 84,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B10,P1,"अधूरी माँग के कारण, विस्तार",79,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B11,P1,"दोहराई बिक्री का हल्का रास्ता, विस्तार",72,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B12,P0,"थोक माँग का साफ़ RFQ और ≤3 लिखित भाव, विस्तार",61 85,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B13,P1,"Lead inbox: माँग बनाम संभावना बनाम पुराना स्रोत, नया",71,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+B14,P2,"aggregate अभियान परिणाम और repeat economics, नया",87,LATER_OR_EXPLICIT_REVIEW,NOT_VERIFIED_AS_COMPLETE
+B15,गेट,"अपने ब्रांड और चुने बॉक्स की स्पष्ट अलग पहचान, विस्तार",65 73 76,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+C01,P0,"seller फोटो/आवाज़/लिखित ड्राफ्ट और असली preview, विस्तार",02 05 08 58,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+C02,P0,"“कहाँ बना / कहाँ प्रोसेस / कहाँ पैक” का प्रमाण, विस्तार",07 92,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+C03,P0,"identity/site/SKU/batch और revision अलग, विस्तार",21 22 92,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+C04,P0,"सामान्य गलती का सुधार, दोहराव पर सीमित रोक, विस्तार",93,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+C05,P1,"seller/ops के छोटे काम कार्ड, नया",13 16 86,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+C06,P0,"जाँचा स्टॉक, मालिक, जगह, लॉट और आरक्षण, विस्तार",27 40 42,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+C07,P0,"डिलीवरी eligibility और समय पहले, routing बाद में, विस्तार",09 39 55 97,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+C08,P1,"वापसी ट्रिप पर दूसरी दिशा की आपूर्ति, नया",31 46,LATER_OR_EXPLICIT_REVIEW,NOT_VERIFIED_AS_COMPLETE
+C09,P0,"दोनों तरफ़ से पैक/मशीन/रसीद custody, विस्तार",40 46 52,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+C10,P0,"केंद्र स्लॉट, प्रतीक्षा और खराब मशीन का विकल्प, विस्तार",94 95 96,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+C11,P0,"नेटवर्क बंद होने पर सीमित ऑपरेशन, विस्तार",05 27,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+C12,P1,"वैकल्पिक वाहक और reverse-lane readiness, नया",31 45 46,LATER_OR_EXPLICIT_REVIEW,NOT_VERIFIED_AS_COMPLETE
+C13,P1,"समय/स्टॉक/त्योहार का coarse forecast, नया",,LATER_OR_EXPLICIT_REVIEW,NOT_VERIFIED_AS_COMPLETE
+C14,P2,"क्षेत्र विस्तार का serviceability scorecard, नया",31 87 115,LATER_OR_EXPLICIT_REVIEW,NOT_VERIFIED_AS_COMPLETE
+D01,P0,"अलग order, parcel, payment, ledger और case IDs, विस्तार",06 10 27 28 47 48,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+D02,P0,"COD मिलान और शिफ़्ट का हिसाब, विस्तार",11 41,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+D03,P0,"कार्यदिवस डिफ़ॉल्ट, साप्ताहिक payout विकल्प, विस्तार",28 100,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+D04,P0,"रिटर्न policy snapshot और अलग जाँच, विस्तार",43 98 101 102,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+D05,P0,"शिकायत किसी भी समय; इंसान घोषित समय में, विस्तार",12 47 103,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+D06,P0,"भोजन recall का निजी संचालन गेट, विस्तार",21 49 59,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+D07,P0,"संदेह कार्ड; अपने-आप fraud घोषित नहीं, नया",,SAFE_TRIAL_ONLY,NOT_VERIFIED_AS_COMPLETE
+D08,P0,"ऐप से निजी डेटा अनुरोध, केंद्र से केवल दिशा, विस्तार",114,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+D09,P0,"डेटा/मॉडल बाहर न जाना, विस्तार",113,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+D10,P1,"अंदरूनी read-only Ops मददगार, नया",16 56 86,LATER_OR_EXPLICIT_REVIEW,NOT_VERIFIED_AS_COMPLETE
+D11,P1,"model/ज्ञान का मंज़ूर रिलीज़ और fallback, विस्तार",56 111 113,LATER_OR_EXPLICIT_REVIEW,NOT_VERIFIED_AS_COMPLETE
+D12,P1,"खरीदार को AI सुझाव की वजह, नया",74 81 111,LATER_OR_EXPLICIT_REVIEW,NOT_VERIFIED_AS_COMPLETE
+D13,P0,"अपलोड/सिस्टम की रक्षा और role separation, विस्तार",06 22 58 60,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE
+D14,P0,"क्षेत्रवार चालू/रोक/वापसी और सबूत, विस्तार",49 57 115 116 117,APPROVED_RULE_OVERLAP_ONLY,NOT_VERIFIED_AS_COMPLETE

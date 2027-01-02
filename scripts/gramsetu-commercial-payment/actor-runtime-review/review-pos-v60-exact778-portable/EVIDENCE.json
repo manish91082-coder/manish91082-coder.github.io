@@ -1,0 +1,13 @@
+{
+  "source_sha": "77813e1d35cb6e5778e09ac3d8d9ad3f3db41d6d",
+  "source_tree": "c86a2d251a35b70e75f6ff77071ee018ed8eaabc",
+  "archive_sha256": "6ced5b2a80d0218f4acd178ebc5949be728751160d4608f672840cebc6b3fedf",
+  "closed_manifest_sha256": "bcf1dc33bc532455bf284603085c06bc9a1927534c5665d4aefa271a1c163ec2",
+  "actual_browser_rc": 0,
+  "actual_browser_log_sha256": "85f1a9a4a0cbc11f1832dc24593a3c4b0a704f2f9777e1c82e4532ba07df1786",
+  "actual_default_closed_rc": 0,
+  "actual_default_closed_log_sha256": "548a23a536bc01891a77256c7954df6d1c5f22bca5030e2caed117ebbaf4c760",
+  "scope": "synthetic local TLS rich source browser; exact previously joined native source72975 preserved separately",
+  "both_conflicting_flags_zero_POS_requests": true,
+  "hosted_authority": false
+}

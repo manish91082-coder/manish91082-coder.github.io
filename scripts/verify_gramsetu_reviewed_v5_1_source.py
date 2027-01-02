@@ -1,0 +1,56 @@
+"""Fail-closed exact trigger runtime inventory. Generate only from separately reviewed staged index."""
+import argparse,hashlib,json,pathlib,re,subprocess
+PIN='scripts/reviewed-gramsetu-v5-1-source.inventory'
+SINGLE={
+ 'scripts/package_gramsetu_rich_city_closed_v5_1.py','scripts/rich-city-closed-source-allowlist-v5-1.json','scripts/test_gramsetu_rich_city_closed_v5_1.py','scripts/verify_gramsetu_reviewed_v5_1_source.py','scripts/reviewed-gramsetu-v5-source.inventory',
+ 'scripts/package_gramsetu_rich_city_closed_v5.py','scripts/rich-city-closed-source-allowlist-v5.json',
+ 'scripts/package_gramsetu_private_visual_v5.py','scripts/rich-city-private-visual-allowlist-v5.json',
+ 'scripts/test_gramsetu_rich_city_closed_v5.py','scripts/verify_gramsetu_reviewed_v5_source.py',
+ 'scripts/package_gramsetu_rich_city_closed_v4.py','scripts/rich-city-closed-source-allowlist-v4.json',
+ 'scripts/test_gramsetu_rich_city_closed_v4.py','scripts/verify_gramsetu_reviewed_v4_source.sh',
+ 'scripts/reviewed-gramsetu-v4-source.inventory',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/browser-paid-driver-startup-review-v2.py',
+ 'scripts/gramsetu-commercial-payment/actor-runtime-review/review-rich-dispatcher-paid-local/SHA256SUMS-startup-review-v2',
+ '.github/workflows/gramsetu-actor-runtime-closed-review.yml','.github/workflows/gramsetu-rich-shell-integration-qa.yml',
+}
+def included(n):
+ if n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-witness-32eb-detached/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-canonical-effect-fence-detached/'):return True
+ return n in SINGLE or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-v5-v2-portable/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-v5-v3-portable/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-title-32eb-rich-portable/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-receipt-32eb-portable/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-checkout-32eb-portable/') or n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/review-franchise-staff-39decd-portable/') or n.startswith('gramsetu/marketplace/') or (n.startswith('scripts/gramsetu-commercial-payment/') and not n.startswith('scripts/gramsetu-commercial-payment/actor-runtime-review/'))
+def git(repo,*a):return subprocess.check_output(['git','-C',str(repo),*a])
+def hash_blob(repo,oid,mode):
+ if mode not in ('100644','100755'):raise ValueError('nonregular reviewed source: '+oid)
+ return {'mode':mode,'sha256':hashlib.sha256(git(repo,'cat-file','blob',oid)).hexdigest()}
+def collect(repo,sha=None):
+ result={}
+ raw=git(repo,'ls-tree','-rz',sha) if sha else git(repo,'ls-files','--stage','-z')
+ for entry in raw.split(b'\0'):
+  if not entry:continue
+  meta,path=entry.decode().split('\t',1)
+  if not included(path):continue
+  mode,x,y=meta.split()
+  oid=y if sha else x
+  if (sha and x!='blob') or (not sha and y!='0') or path in result:raise ValueError('noncanonical source '+path)
+  result[path]=hash_blob(repo,oid,mode)
+ if not SINGLE<=set(result):raise ValueError('missing V5.1 verification/packager/workflow source')
+ return {'version':'GS_REVIEWED_V5_1_SOURCE_INVENTORY_V1','files':dict(sorted(result.items()))}
+def main():
+ p=argparse.ArgumentParser();p.add_argument('--repo',type=pathlib.Path,default=pathlib.Path('.'));p.add_argument('--sha');p.add_argument('--write-from-index',action='store_true');a=p.parse_args()
+ repo=pathlib.Path(git(a.repo,'rev-parse','--show-toplevel').decode().strip())
+ inv=repo/PIN
+ if a.write_from_index:
+  if a.sha:raise ValueError('index generator and trigger verification mutually exclusive')
+  result=collect(repo)
+  inv.write_text(json.dumps(result,indent=2,ensure_ascii=True)+'\n')
+  print('REVIEW REQUIRED: staged source inventory generated, file count',len(result['files']));return
+ sha=a.sha
+ if not sha or not re.fullmatch('[a-f0-9]{40}',sha) or git(repo,'rev-parse','HEAD').decode().strip()!=sha:raise ValueError('not exact trigger HEAD')
+ # Read committed inventory and compare the current trigger Git bytes, never regenerate in CI.
+ committed=git(repo,'show',sha+':'+PIN)
+ if inv.read_bytes()!=committed:raise ValueError('working inventory differs from committed bytes')
+ expected=json.loads(committed);actual=collect(repo,sha)
+ if actual!=expected:
+  old=expected.get('files',{});new=actual['files']
+  raise ValueError('V5_1_SOURCE_MISMATCH: missing='+str(sorted(set(old)-set(new)))+' extra='+str(sorted(set(new)-set(old)))+' changed='+str(sorted(n for n in set(old)&set(new) if old[n]!=new[n])))
+ git(repo,'diff','--exit-code',sha,'--','gramsetu/marketplace','scripts/gramsetu-commercial-payment',':(exclude)scripts/gramsetu-commercial-payment/actor-runtime-review/**',*sorted(SINGLE),PIN)
+ print('PASS exact V5.1 trigger source inventory,',len(actual['files']),'regular files, trigger',sha)
+if __name__=='__main__':main()

@@ -1,0 +1,23 @@
+# Current rich pickup payment UNKNOWN readback, source-only fix
+Exact original source fb52d76fb79eba6496941f4769e8f3e21df8e4dc tree9e9f7fd7e92e5d5eb184d8c48046ab41b1c55c8a. Current buyer UI previously offered payment start for PAYMENT_PENDING and non-captured rows, and generic failure/dismissal left opening button available after a provider/session/callback ambiguity. This patch replaces that behavior: only fresh seller-accepted NOT_STARTED plus existing independently reviewed local TEST payment group and no local attempt permits opening. Record local attempted order before first call, remove start immediately, no repeat on exception, timeout, callback cancellation/mismatch, unverified confirmation or canonical status absence. Known prepared response must match exact order/amount/currency/test mode and bounded local key/provider order format; callback must match original provider order, valid provider payment ID/signature and fresh expected session/actor, and submitted at most once. Known-confirm response is exact canonical status shape/owner order/amount/currency and allowed state, not inferred from callback or redirect. Closing the test dialog is also readback-only; dialog finish bound to one user decision. No provider token, signature or real credentials stored in UI state/storage.
+
+Existing canonical scoped payment/status route used via exact V8 actor-bound view; independent signed local TEST build approval remains required. Status-only group exposes only typed canonical read route, not start/checkout. Default null remains closed. PENDING/CREATED/AUTHORIZED/FAILED/REVIEW/attempted or already PAYMENT_PENDING are readback only; canonical status 404/mismatch/foreign/unknown never re-enable start. Current same-mount attempted map private in memory, cleared on identity change; actual canonical SQL claim transaction locks order, creates one payment/idempotency key and sets PAYMENT_PENDING before provider operation; after reload current authoritative list blocks start. No claim that a new browser can know a previous request before its DB claim commits (canonical lock/idempotency protects concurrent stale views). Before actual commercial activation independently review actual hosted provider TEST and durable cross-client admission/unknown recovery; no production provider activation in this patch. Slot replacement blocked after local ambiguous payment attempt, existing independent reviewed cancellation retained. Legacy transport does not receive new capability and cannot activate payment via this reviewed rich local path. No new route name, no new runtime asset or null flag; rehash two changed asset bytes for next source packager.
+
+Refund UI remains existing read-only opaque owner/assigned Finance projection; current session checked before and after, malformed/revoked/foreign handle denied, canonical recorded state required, no approval/initiation/refund mutation. Existing refund proof preserved and focused regressions passed.
+
+Actual exact current original shell browser, all static/API transport intercepted synthetic fixture (not genuine hosted auth or provider): 1440/390 × null, status-only, lost start, wrong prepared order, wrong amount, dialog dismissal, wrong callback, late callback after account switch, session expiry during start, lost confirmation, wrong canonical confirmation, known result. Null/independent status-only zero start. Each reviewed attempt start <=1, callback <=1, verify <=1; no new initiation on fresh PAYMENT_PENDING reload. Dedicated status denied wrong order, amount mismatch, unavailable then resumes only read, not new charge. Known result preserves safe continuation and authoritative status. No raw provider identifiers/signature persisted. Existing order recovery, buyer default normal/offline, cancellation, pack validation and refund owner/Finance tests retained. Prior frozen native and UI proofs not modified.
+
+Patch dry-run exact fb52d76 base PASS, source-only package includes two current runtime files and new standalone browser test; no DB changes, no provider API or remote calls, no host or production activation. Add `node rich-pickup-payment-recovery.test.cjs` to next current rich CI (not historical frozen runner). Run:
+```
+cd gramsetu/marketplace/e2e
+export GRAMSETU_TEST_CHROMIUM_EXECUTABLE=/approved/pinned/chromium
+node rich-pickup-payment-recovery.test.cjs
+node city-commercial-buyer-restore.cjs
+node city-commercial-buyer-offline-restore.cjs
+node city-commercial-cancellation-restore.cjs
+node --test city-commercial-buyer-pack-validation.test.mjs
+node rich-pickup-request-recovery.test.cjs
+node city-refund-discovery-local.cjs
+node --test village-city-refund-regression-v8.test.mjs
+node rich-city-original-finance-refund-nav-restore.cjs
+```
