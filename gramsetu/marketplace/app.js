@@ -508,15 +508,16 @@ function searchPage(r){
  // Only known catalogue scope is eligible. Never interpret a malformed/stale
  // URL as an all-district or all-division search. Do not render raw URL text.
  let list=invalidDivision||invalidDistrict?[]:productRecords();
- if(q)list=list.filter(p=>matchesCatalogueQuery(p,q));
  if(division&&divisionKnown)list=list.filter(p=>divFor(p)===division);
  if(districtName&&districtKnown)list=list.filter(p=>p.district===districtName);
+ const scopedCount=list.length;
+ if(q)list=list.filter(p=>matchesCatalogueQuery(p,q));
  const context=[q?`आपने खोजा: “${esc(q)}”`:"सभी उत्पाद-संदर्भ",division&&divisionKnown?esc(DIV[division].short):"",districtName&&districtKnown?esc(catalogueDistrictLabel(districtName)):""].filter(Boolean).join(" · ");
  const invalidStatus=invalidDivision||invalidDistrict?`<p role="status" data-invalid-search-scope class="locality-coverage-note">${invalidDivision?"यह उत्पाद विभाग उपलब्ध नहीं है। ":""}${invalidDistrict?(S.districts.length?"यह जिला निर्देशिका में नहीं मिला। ":"जिला सूची अभी उपलब्ध नहीं है। "):""}सही विकल्प चुनकर फिर खोजें; इस चयन के परिणाम नहीं दिखाए जाएँगे।</p>`:"";
  const retainedFilters=new URLSearchParams();
  if(division&&divisionKnown)retainedFilters.set("division",division);
  if(districtName&&districtKnown)retainedFilters.set("district",districtName);
- const clearTerm=q&&!list.length&&!invalidDivision&&!invalidDistrict&&retainedFilters.size
+ const clearTerm=q&&scopedCount>0&&!list.length&&!invalidDivision&&!invalidDistrict&&retainedFilters.size
   ? `<a class="secondary-button" href="#/search?${esc(retainedFilters.toString())}">खोज शब्द हटाएँ और चुने हुए फ़िल्टर रखें</a>`:"";
  const queryField=`<form id="search-page-form" class="product-toolbar" role="search" aria-label="कैटलॉग में उत्पाद खोजें">
   <input class="field" type="search" name="q" aria-label="कैटलॉग में फिर से खोजें" style="flex:1;min-width:220px" value="${esc(q)}" placeholder="उत्पाद, जिला या स्थानीय नाम">`;

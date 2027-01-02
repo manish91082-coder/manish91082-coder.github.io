@@ -12,6 +12,16 @@ const waitReady=async()=>{await page.waitForFunction(()=>document.querySelector(
 await page.goto(base+'#/search?division=local-food&district=Ujjain');await waitReady();
 const count=await page.locator('.product-card').count();assert(count>0);const ids=await page.locator('.product-card').evaluateAll(x=>x.map(y=>y.dataset.productId));assert(ids.length&&new Set(ids).size===ids.length);assert.equal(await page.locator('#search-page-form select[name=district]').inputValue(),'Ujjain');assert.equal(await page.locator('[data-invalid-search-scope]').count(),0);
 const clearTerm=page.getByRole('link',{name:'खोज शब्द हटाएँ और चुने हुए फ़िल्टर रखें'});
+// Both filters are valid, but this combination has no catalogue products.
+const emptyScope='#/search?division=arts-crafts&district=Niwari';
+for(const hash of [emptyScope,emptyScope+'&q=fictional-no-match-042']){
+ await page.goto(base+hash);await waitReady();
+ await page.getByRole('heading',{name:'कोई उत्पाद-संदर्भ नहीं मिला'}).waitFor();
+ assert.equal(await page.locator('.product-card').count(),0);
+ assert.equal(await clearTerm.count(),0,'empty scope must not offer an ineffective recovery');
+ assert.equal(await page.getByRole('link',{name:'फ़िल्टर साफ़ करें'}).getAttribute('href'),'#/search');
+}
+await page.goto(base+'#/search?division=local-food&district=Ujjain');await waitReady();
 const scopedHash='#/search?division=local-food&district=Ujjain';
 assert.equal(await clearTerm.count(),0);
 await page.goto(base+scopedHash+'&q=fictional-no-match-041&page=7');
