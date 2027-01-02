@@ -66,6 +66,28 @@ for(const i of [2,3,4,0]){
  }
 }
 await categoryPage.close();console.log('PASS product category keyboard navigation, scope and result IDs',width);
+// Distinguish visible details links even when two references share a title.
+const cardPage=await ctx.newPage();
+const cardData=JSON.parse(fs.readFileSync(path.join(root,'catalogue-v0.5.json'),'utf8'));
+cardData.records=cardData.records.map((row,i)=>({
+ id:row.id,name:'Example '+i,name_hi:i<2?'नमूना कपड़ा':'अन्य नमूना',kind:'product',
+ district:'Ujjain',category_group:i<2?'crafts':'grains'
+}));
+await cardPage.route('**/catalogue-v0.5.json',route=>route.fulfill({json:cardData}));
+await cardPage.goto(base+'#/browse/arts-crafts?category=crafts');
+await cardPage.locator('.product-card').nth(1).waitFor();
+for(const row of cardData.records.slice(0,2)){
+ const link=cardPage.getByRole('link',{name:'विवरण देखें → '+row.name_hi+' ('+row.id+')',exact:true});
+ assert.equal(await link.count(),1,'named details link for this exact reference');
+ assert.equal(await link.innerText(),'विवरण देखें →');
+ assert.equal(await link.getAttribute('href'),'#/product/'+encodeURIComponent(row.id));
+}
+const second=cardData.records[1];
+const secondLink=cardPage.getByRole('link',{name:'विवरण देखें → '+second.name_hi+' ('+second.id+')',exact:true});
+await secondLink.focus();await cardPage.keyboard.press('Enter');
+await cardPage.locator('.product-detail-art[data-product-id="'+second.id+'"]').waitFor();
+assert.equal(new URL(cardPage.url()).hash,'#/product/'+encodeURIComponent(second.id));
+await cardPage.close();console.log('PASS distinct accessible product reference links and keyboard destination',width);
 const waitReady=async()=>{await page.waitForFunction(()=>document.querySelector('#search-page-form select[name=district]')?.options.length>=55);};
 await page.goto(base+'#/search?division=local-food&district=Ujjain');await waitReady();
 const count=await page.locator('.product-card').count();assert(count>0);const ids=await page.locator('.product-card').evaluateAll(x=>x.map(y=>y.dataset.productId));assert(ids.length&&new Set(ids).size===ids.length);assert.equal(await page.locator('#search-page-form select[name=district]').inputValue(),'Ujjain');assert.equal(await page.locator('[data-invalid-search-scope]').count(),0);
