@@ -43,6 +43,29 @@ for(const i of [1,2,0]){
  }
 }
 await localityPage.close();console.log('PASS product district keyboard navigation and scope',width);
+// Product category navigation follows the same discovery group as the browse page.
+const categoryPage=await ctx.newPage();
+const categoryData=JSON.parse(fs.readFileSync(path.join(root,'catalogue-v0.5.json'),'utf8'));
+categoryData.records=categoryData.records.map((row,i)=>({
+ id:row.id,name:'Example '+i,name_hi:'नमूना '+i,kind:'product',district:'Ujjain',
+ category_group:i<4?'crafts':i===4?'unlisted':'grains',
+ catalogue_category_review_pending:i===2,is_local_speciality:i===3
+}));
+await categoryPage.route('**/catalogue-v0.5.json',route=>route.fulfill({json:categoryData}));
+for(const i of [2,3,4,0]){
+ await categoryPage.goto(base+'#/product/'+encodeURIComponent(categoryData.records[i].id));
+ await categoryPage.getByRole('heading',{level:1,name:'नमूना '+i,exact:true}).waitFor();
+ const link=categoryPage.locator('.product-detail-hero a[href*="?category="]');
+ assert.equal(await link.count(),i===0?1:0,'product category link count');
+ if(i===0){
+  assert.equal(await link.getAttribute('href'),'#/browse/arts-crafts?category=crafts');
+  assert.equal(await link.innerText(),'कला और हस्तशिल्प श्रेणी देखें');
+  await link.focus();await categoryPage.keyboard.press('Enter');
+  await categoryPage.getByRole('heading',{level:2,name:'कला और हस्तशिल्प',exact:true}).waitFor();
+  assert.deepEqual(await categoryPage.locator('.product-card').evaluateAll(cards=>cards.map(card=>card.dataset.productId)),categoryData.records.slice(0,2).map(row=>row.id));
+ }
+}
+await categoryPage.close();console.log('PASS product category keyboard navigation, scope and result IDs',width);
 const waitReady=async()=>{await page.waitForFunction(()=>document.querySelector('#search-page-form select[name=district]')?.options.length>=55);};
 await page.goto(base+'#/search?division=local-food&district=Ujjain');await waitReady();
 const count=await page.locator('.product-card').count();assert(count>0);const ids=await page.locator('.product-card').evaluateAll(x=>x.map(y=>y.dataset.productId));assert(ids.length&&new Set(ids).size===ids.length);assert.equal(await page.locator('#search-page-form select[name=district]').inputValue(),'Ujjain');assert.equal(await page.locator('[data-invalid-search-scope]').count(),0);
