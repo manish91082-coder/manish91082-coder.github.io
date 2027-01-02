@@ -88,6 +88,27 @@ await secondLink.focus();await cardPage.keyboard.press('Enter');
 await cardPage.locator('.product-detail-art[data-product-id="'+second.id+'"]').waitFor();
 assert.equal(new URL(cardPage.url()).hash,'#/product/'+encodeURIComponent(second.id));
 await cardPage.close();console.log('PASS distinct accessible product reference links and keyboard destination',width);
+// Check product information with a buyer's enlarged text setting.
+const reflowPage=await ctx.newPage();
+const sheet=JSON.parse(fs.readFileSync(path.join(root,'catalogue-v0.5.json'),'utf8'));
+const sample=sheet.records[0];
+Object.assign(sample,{name:'HandwovenTextile',name_hi:'',description_hi:'हाथ से बुना हुआ नमूना कपड़ा।'});
+await reflowPage.route('**/catalogue-v0.5.json',route=>route.fulfill({json:sheet}));
+await reflowPage.goto(base+'#/product/'+encodeURIComponent(sample.id));
+const heading=reflowPage.getByRole('heading',{level:1,name:sample.name,exact:true});
+await heading.waitFor();
+for(const scale of [1,2]){
+ const metrics=await heading.evaluate((h,scale)=>{
+  if(scale===2)h.style.setProperty('font-size',parseFloat(getComputedStyle(h).fontSize)*2+'px','important');
+  const range=document.createRange();range.selectNodeContents(h);
+  const box=h.getBoundingClientRect();
+  const rects=[...range.getClientRects()];
+  return {fits:rects.every(r=>r.left>=box.left-1&&r.right<=Math.min(box.right,innerWidth)+1),width:Math.round(box.width),textRight:Math.round(Math.max(...rects.map(r=>r.right))),boxRight:Math.round(box.right)};
+ },scale);
+ console.log('product title bounds',width,scale,metrics);
+ assert(metrics.fits,'complete enlarged product heading fits its column');
+}
+await reflowPage.close();
 const waitReady=async()=>{await page.waitForFunction(()=>document.querySelector('#search-page-form select[name=district]')?.options.length>=55);};
 await page.goto(base+'#/search?division=local-food&district=Ujjain');await waitReady();
 const count=await page.locator('.product-card').count();assert(count>0);const ids=await page.locator('.product-card').evaluateAll(x=>x.map(y=>y.dataset.productId));assert(ids.length&&new Set(ids).size===ids.length);assert.equal(await page.locator('#search-page-form select[name=district]').inputValue(),'Ujjain');assert.equal(await page.locator('[data-invalid-search-scope]').count(),0);

@@ -1174,7 +1174,7 @@
 .product-detail-hero{grid-template-columns:minmax(230px,.78fr) minmax(0,1.22fr)!important;gap:20px!important}
 .product-detail-art{height:clamp(260px,30vw,340px)!important;min-height:260px!important;max-height:340px!important;border-radius:18px!important}
 .product-detail-art .art-icon{font-size:72px!important}
-.product-detail-hero h1{font-size:clamp(26px,2.5vw,36px)!important;line-height:1.2!important}
+.product-detail-hero h1{overflow-wrap:anywhere;font-size:clamp(26px,2.5vw,36px)!important;line-height:1.2!important}
 @media(max-width:760px){
   .product-info{padding:9px!important}
   .product-meta{font-size:10px!important;line-height:1.4!important}
