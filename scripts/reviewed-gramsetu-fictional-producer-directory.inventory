@@ -10879,7 +10879,7 @@
     },
     "scripts/qa/producer-first-click/check.py": {
       "mode": "100644",
-      "sha256": "794313544eb121cdfc0fa872a35f1bab81472f60f848782d1be679b99bbe6385"
+      "sha256": "7a8d6ecb5d428974792413a52402e10d48dba1d9b984ec7c7789c6ae2b131fed"
     },
     "scripts/qa/producer-first-click/diagnostic.py": {
       "mode": "100644",
@@ -10891,7 +10891,7 @@
     },
     "scripts/qa/producer-first-click/run.py": {
       "mode": "100644",
-      "sha256": "99b255784d42bffc539084aa6d24beb7c6ddbbedad0b569a33cc9e4867362427"
+      "sha256": "3b9ad7e14f4db7044fca880b18b3914c8890580da310821a37f4eb070ec109e4"
     },
     "scripts/qa/producer-first-click/sink-controls.cjs": {
       "mode": "100644",
@@ -11491,7 +11491,7 @@
     },
     "scripts/verify_gramsetu_fictional_producer_directory.py": {
       "mode": "100644",
-      "sha256": "f8791e6087e1f2833fd202dd1a5816d27fa67d39ddf2236b30a2fd1d2cf6bf53"
+      "sha256": "2d01fb2a21e1f4cd3e656bc12cb8a9f235819fd6df2bf87ea6a72b8f4bbb1642"
     },
     "scripts/verify_gramsetu_finance_readback.py": {
       "mode": "100644",

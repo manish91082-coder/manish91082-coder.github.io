@@ -26,11 +26,28 @@ def refine_listing(program):
     rows = ''.join(f"        ({label!r}, {'JOINED_DIAG_STAGE '+label!r}),\n" for label in labels)
     return program.replace(anchor, transform + anchor).replace(summary, rows + summary)
 
+
+NAV_LABEL = 'BOUNDARY_OUTSIDER_NAVIGATION_RETURNED'
+NAV_LINE = "      try { console.error('JOINED_DIAG_STAGE " + NAV_LABEL + "'); } catch { /* observation only */ }\n"
+
+def observe_navigation(program):
+    need(digest(program) == '2b53755846e4bd338345db94647b2458c5d01fcc10a76941a8f8066c776ffae8')
+    anchor = '    return source[:a]+part+source[b:]\ndef transform_stage6'
+    summary = "        ('PRODUCER_BOUNDARY',"
+    old = "      await go(route);\n      const closed=panel.getByRole("
+    new = old.replace('      const closed=', NAV_LINE + '      const closed=')
+    need(program.count(anchor) == program.count(summary) == 1)
+    transform = ("    browser = source[:a]+part+source[b:]\n"
+                 f"    if browser.count({old!r}) != 1: raise ValueError('NAVIGATION_SITE_DRIFT')\n"
+                 f"    return browser.replace({old!r}, {new!r}, 1)\ndef transform_stage6")
+    row = f"        ({NAV_LABEL!r}, {'JOINED_DIAG_STAGE '+NAV_LABEL!r}),\n"
+    return program.replace(anchor, transform).replace(summary, row + summary)
+
 if __name__ == '__main__':
     try:
         program = compose(prepare())
         need(digest(program)=='5f5280a72ced9e2dc9f34594412871df24a81eeaf606a5882f602fc945fc60f6')
-        program = refine_listing(program)
+        program = observe_navigation(refine_listing(program))
         driver = HERE.parents[2] / 'gramsetu/marketplace/e2e/current-enrolled-commerce-journey.py'
         sys.argv = [str(driver)]
         sys.path[0] = str(driver.parent)

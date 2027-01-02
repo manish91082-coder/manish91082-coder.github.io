@@ -76,3 +76,32 @@ for stage in ('BODY_READ','JSON_DECODE','UNKNOWN'):
  label = 'PRODUCER_GATE_LISTING_CAPTURED_'+stage
  need(label+':1' in ns['summarize'](['JOINED_DIAG_STAGE '+label])[0])
 print('PASS first-reload listing body/decode controls, exact browser inverse and fixed summary labels')
+
+nav = runpy.run_path(str(HERE/'run.py'))
+program = nav['observe_navigation'](program)
+nodes = [n for n in ast.parse(program).body if isinstance(n, ast.FunctionDef) and n.name in ('instrument_reload_readback','summarize')]
+exec(compile(ast.Module(nodes,[]), '<navigation-observation>', 'exec'),ns)
+browser = ns['instrument_reload_readback'](original)
+marker = nav['NAV_LINE']
+need(browser.count(marker)==1 and browser.replace(marker,'',1)==updated)
+begin = browser.rindex('      await go(route);',0,browser.index(marker))
+wait = "await closed.or(notAdmitted).first().waitFor({state:'visible'});"
+snippet = browser[begin:browser.index(wait,begin)+len(wait)]
+test = """const assert=require('node:assert/strict');
+(async()=>{for(const mode of ['ok','navigation','view','sink']){
+ const events=[],originalError=Error('synthetic');
+ const view={or(){return this},first(){return this},async waitFor(opts){
+   assert.deepEqual(opts,{state:'visible'});events.push('wait');if(mode==='view')throw originalError;
+ }};
+ const panel={getByRole:()=>view,getByText:()=>view};
+ const go=async()=>{events.push('go');if(mode==='navigation')throw originalError};
+ const console={error(label){assert.equal(label,'JOINED_DIAG_STAGE BOUNDARY_OUTSIDER_NAVIGATION_RETURNED');
+   events.push('marker');if(mode==='sink')throw Error('synthetic sink');
+ }};
+ const route='fictional';let error;try{"""+snippet+"""}catch(e){error=e}
+ assert.deepEqual(events,mode==='navigation'?['go']:['go','marker','wait']);
+ assert.equal(error,['view','navigation'].includes(mode)?originalError:undefined);
+}})().catch(()=>process.exitCode=1);"""
+subprocess.run(['node','--disable-proto=throw','-e',test],check=True)
+need(nav['NAV_LABEL']+':1' in ns['summarize'](['JOINED_DIAG_STAGE '+nav['NAV_LABEL']])[0])
+print('PASS exact browser inverse, four fabricated navigation controls and fixed summary')
