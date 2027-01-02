@@ -8,6 +8,19 @@ const marker='<strong data-gs-query-injection>not-markup</strong>';
 async function run(browser,width){const ctx=await browser.newContext({viewport:{width,height:900},serviceWorkers:'block'});let unexpected=0,errors=[],collectionEnabled=false;
 await ctx.route('**/*',async route=>{const q=route.request(),u=new URL(q.url());if(u.origin!==origin||u.pathname.startsWith('/api/')){unexpected++;return route.abort();}const rel=decodeURIComponent(u.pathname.replace(/^\/gramsetu\/marketplace\//,''))||'index.html';const f=path.join(root,rel==='index.html'?'rich-city-index.html':rel);if(!f.startsWith(root+path.sep)||!fs.existsSync(f)||!fs.statSync(f).isFile())return route.fulfill({status:404,body:''});return route.fulfill({contentType:mime[path.extname(f)]||'application/octet-stream',body:rel==='rich-city-build.js'&&collectionEnabled?String(fs.readFileSync(f)).replace('export const RICH_CITY_COLLECTION_UI_BUILD=null;', 'export const RICH_CITY_COLLECTION_UI_BUILD='+JSON.stringify({version:'GS_RICH_COLLECTION_UI_V1',mode:'test',sourceSha:'a'.repeat(40),origin,routeReviewSha256:'b'.repeat(64),uiReviewSha256:'c'.repeat(64),route:'list_city_commercial_pickup_collection_page'})+';'):(replacements[rel]??fs.readFileSync(f))});});
 const page=await ctx.newPage();page.on('pageerror',e=>errors.push(e.message));
+const detail=await ctx.newPage();
+const catalogue=JSON.parse(fs.readFileSync(path.join(root,'catalogue-v0.5.json'),'utf8'));
+const examples=[['परीक्षण कपड़ा','Sample cloth <blue>'],['एक नाम','एक नाम'],['','Single name']];
+catalogue.records=catalogue.records.map((row,i)=>({...row,name_hi:examples[i]?.[0]??'नमूना',name:examples[i]?.[1]??'Sample'}));
+await detail.route('**/catalogue-v0.5.json',route=>route.fulfill({json:catalogue}));
+for(const [i,[hindi,original]] of examples.entries()){
+ await detail.goto(base+'#/product/'+encodeURIComponent(catalogue.records[i].id));
+ await detail.getByRole('heading',{level:1,name:hindi||original,exact:true}).waitFor();
+ const label=detail.locator('.product-detail-hero [data-catalogue-original-name]');
+ assert.deepEqual(await label.allTextContents(),i===0?['कैटलॉग में मूल नाम: '+original]:[]);
+}
+await detail.close();
+console.log('PASS product detail distinct, duplicate and fallback names',width);
 const waitReady=async()=>{await page.waitForFunction(()=>document.querySelector('#search-page-form select[name=district]')?.options.length>=55);};
 await page.goto(base+'#/search?division=local-food&district=Ujjain');await waitReady();
 const count=await page.locator('.product-card').count();assert(count>0);const ids=await page.locator('.product-card').evaluateAll(x=>x.map(y=>y.dataset.productId));assert(ids.length&&new Set(ids).size===ids.length);assert.equal(await page.locator('#search-page-form select[name=district]').inputValue(),'Ujjain');assert.equal(await page.locator('[data-invalid-search-scope]').count(),0);

@@ -431,6 +431,10 @@ function product(id){
  if(isCatalogueService(p))return serviceReference(p);
  const d=divFor(p),m=DIV[d],referenceOnly=p.marketplace_reference_only===true;
  const has=(value)=>value!==undefined&&value!==null&&String(value).trim()!=="";
+ const originalName=typeof p.name==="string"?p.name.trim():"";
+ const hindiName=typeof p.name_hi==="string"?p.name_hi.trim():"";
+ const alternateName=hindiName&&originalName&&hindiName.normalize("NFC")!==originalName.normalize("NFC")
+  ? `<p data-catalogue-original-name>कैटलॉग में मूल नाम: <bdi>${esc(originalName)}</bdi></p>`:"";
  const descriptionEvidence=descriptionEvidenceFor(p);
  const descriptionStatusLabel=descriptionEvidence.length?"स्रोत-आधारित संदर्भ उपलब्ध":p.description_status==="SOURCE_BACKED"?"स्रोत लिंक अभी उपलब्ध नहीं":p.description_status==="NEEDS_REVIEW"?"विवरण समीक्षा में":"विवरण पर शोध जारी";
  const descriptionResearchMarkup=descriptionEvidence.length?`<div class="description-evidence-panel"><strong>${descriptionStatusLabel}</strong><p>ये स्रोत उत्पाद-परिवार, कला-परंपरा या दर्ज संदर्भ का समर्थन करते हैं। ये इस विशेष वस्तु, निर्माता, गाँव, बैच, सामग्री या विक्रेता की स्वतंत्र पुष्टि नहीं हैं।</p><div class="description-evidence-links">${descriptionEvidence.map(item=>`<span><a href="${esc(item.url)}" target="_blank" rel="noopener noreferrer">${esc(item.title)} ↗</a>${/^\d{4}-\d{2}-\d{2}$/.test(item.checkedOn)?` <small>स्रोत जाँचा <time datetime="${item.checkedOn}">${item.checkedOn}</time></small>`:""}</span>`).join("")}</div></div>`:`<p class="description-status-note">${descriptionStatusLabel}; उत्पाद के वास्तविक विनिर्देश, निर्माता और उपलब्धता की पुष्टि बाकी है।</p>`;
@@ -466,7 +470,7 @@ function product(id){
  ];
  return `<div class="page-shell"><div class="result-line"><a href="#/browse/${d}">← ${m.short} पर लौटें</a><span class="pill pending">सिर्फ खोज-संदर्भ</span></div>
  <div class="split-section product-detail-hero" style="align-items:start"><div class="product-art product-detail-art ${m.tone}" data-product-id="${esc(p.id)}"></div>
- <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(p.name_hi||p.name)}</h1><div class="product-meta"><span>${esc(p.id)}</span>${catalogueProductLocality(p)}</div><span class="status-pending" style="margin:14px 0">${referenceOnly?"केवल जिला संदर्भ":"विक्रेता पुष्टि बाकी"}</span><p style="color:var(--muted)">${esc(p.description_hi||p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
+ <div><p class="eyebrow ${m.tone}">${m.name}</p><h1 style="color:var(--blue);font-size:34px;margin:8px 0 14px">${esc(hindiName||originalName)}</h1>${alternateName}<div class="product-meta"><span>${esc(p.id)}</span>${catalogueProductLocality(p)}</div><span class="status-pending" style="margin:14px 0">${referenceOnly?"केवल जिला संदर्भ":"विक्रेता पुष्टि बाकी"}</span><p style="color:var(--muted)">${esc(p.description_hi||p.description||"इस रिकॉर्ड का विवरण उपलब्ध नहीं।")}</p>
  ${descriptionResearchMarkup}
  ${!referenceOnly&&foodCatalogueGroups.has(p.category_group) ? `<section class="notice-panel" data-food-label-status aria-labelledby="food-label-heading">
   <strong id="food-label-heading">पैक की सामग्री, पोषण और एलर्जी</strong>
